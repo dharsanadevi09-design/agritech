@@ -1,4 +1,5 @@
 import { CropId, CropInfo, DistrictInfo, MarketNode, RiskLevel } from '../types';
+import { getPrimaryRealMandiForDistrict, haversineKm } from './realMandis';
 
 type CropSeed = [
   CropId, 'fruit' | 'vegetable' | 'flower', string, string, string[], string,
@@ -178,18 +179,24 @@ export function buildMarketNodesForDistrict(
   const routeRiskForLong: RiskLevel =
     transportDelayHours >= 12 ? 'high' : transportDelayHours >= 6 ? 'medium' : 'low';
   const allCrops = Object.keys(CROPS) as CropId[];
+  const realLocalMandi = getPrimaryRealMandiForDistrict(district.id);
+  const localLat = realLocalMandi ? realLocalMandi.lat : district.lat + 0.025;
+  const localLng = realLocalMandi ? realLocalMandi.lng : district.lng + 0.032;
+  const localDistKm = realLocalMandi
+    ? haversineKm(district.lat, district.lng, localLat, localLng)
+    : 9;
 
   return [
     {
       id: 'local-mandi',
-      name: district.localMandiName,
+      name: realLocalMandi ? realLocalMandi.name : district.localMandiName,
       type: 'mandi',
-      lat: district.lat + 0.025,
-      lng: district.lng + 0.032,
-      distanceKm: 9,
-      travelHours: 0.5,
+      lat: localLat,
+      lng: localLng,
+      distanceKm: localDistKm,
+      travelHours: Math.max(0.3, Number((localDistKm / 30).toFixed(1))),
       verified: true,
-      rating: 4.3,
+      rating: 4.5,
       phone: '+91 98421 10201',
       pricePerKg: baseLocalPrice,
       arrivalLevel: district.arrivalPressure > 0.12 ? 'high' : 'normal',

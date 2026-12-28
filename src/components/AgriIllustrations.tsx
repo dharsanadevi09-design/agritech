@@ -209,7 +209,7 @@ export const VoiceHeroIllustration: React.FC<IconProps> = ({ className = 'w-full
 
 /** Compact friendly illustrated HTML pin for Leaflet map markers */
 export function buildMapPinHtml(
-  kind: 'farmer' | 'mandi' | 'cold_storage' | 'buyer' | 'fpo',
+  kind: 'farmer' | 'mandi' | 'cold_storage' | 'buyer' | 'fpo' | 'real_mandi' | 'osm_market',
   label: string,
   risk: RiskLevel,
   subLabel?: string
@@ -239,6 +239,16 @@ export function buildMapPinHtml(
       bg: '#0F766E',
       border: '#CCFBF1',
       svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="9" cy="9" r="3" fill="#FFFFFF"/><circle cx="16" cy="10" r="2.5" fill="#CCFBF1"/><path d="M3.5 19C3.5 15.8 6 14 9 14C12 14 14.5 15.8 14.5 19" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/><path d="M14.5 18.5C14.8 16.2 16.2 15 18 15C19.8 15 21 16.2 21 18.5" stroke="#CCFBF1" stroke-width="2" stroke-linecap="round"/></svg>`,
+    },
+    real_mandi: {
+      bg: '#B45309',
+      border: '#FEF08A',
+      svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M2 10L5 4H19L22 10H2Z" fill="#FEF08A"/><path d="M4 10V20H20V10" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/><path d="M9.5 20V14H14.5V20" fill="#FFFFFF"/></svg>`,
+    },
+    osm_market: {
+      bg: '#4F46E5',
+      border: '#E0E7FF',
+      svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" stroke="#FFFFFF" stroke-width="2.2" fill="rgba(255,255,255,0.2)"/><circle cx="12" cy="9.5" r="2.4" fill="#FFFFFF"/></svg>`,
     },
   };
 

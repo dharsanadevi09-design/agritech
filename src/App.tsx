@@ -736,6 +736,7 @@ export default function App() {
           {tab === 'map' && (
             <MapTab
               district={district}
+              activeCropId={input.cropId}
               marketNodes={marketNodes}
               transportDelayHours={input.transportDelayHours}
               lang={lang}
