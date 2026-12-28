@@ -183,6 +183,20 @@ export interface MarketNode {
   routeRisk: RiskLevel;
 }
 
+export type LocationPermissionState = 'prompt' | 'while_using' | 'only_this_time' | 'denied';
+
+export interface BuyerTrustReport {
+  trustScore: number; // 0 - 100
+  verdict: 'real' | 'caution' | 'suspicious';
+  badgeLabel: { en: string; ta: string };
+  checks: {
+    label: { en: string; ta: string };
+    passed: boolean;
+    detail: { en: string; ta: string };
+  }[];
+  warningText?: { en: string; ta: string };
+}
+
 export interface BuyerMatch {
   node: MarketNode;
   score: number;
@@ -191,6 +205,7 @@ export interface BuyerMatch {
   transitLossPct: number;
   tag: { en: string; ta: string };
   reason: { en: string; ta: string };
+  trust: BuyerTrustReport;
 }
 
 export interface ForecastOutput {

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
-import { Phone, Navigation, AlertTriangle } from 'lucide-react';
-import { DistrictInfo, Language, MarketNode } from '../types';
+import { Phone, Navigation, AlertTriangle, MapPin, ShieldCheck, ShieldAlert } from 'lucide-react';
+import { DistrictInfo, Language, LocationPermissionState, MarketNode } from '../types';
 import {
   buildMapPinHtml,
   ColdStorageScene,
@@ -14,6 +14,9 @@ interface MapTabProps {
   marketNodes: MarketNode[];
   transportDelayHours: number;
   lang: Language;
+  locationPerm: LocationPermissionState;
+  userCoords: { lat: number; lng: number } | null;
+  onRequestLocation: () => void;
 }
 
 export const MapTab: React.FC<MapTabProps> = ({
@@ -21,7 +24,11 @@ export const MapTab: React.FC<MapTabProps> = ({
   marketNodes,
   transportDelayHours,
   lang,
+  locationPerm,
+  userCoords,
+  onRequestLocation,
 }) => {
+  const locationEnabled = locationPerm === 'while_using' || locationPerm === 'only_this_time';
   const mapRef = useRef<HTMLDivElement | null>(null);
   const leafletRef = useRef<L.Map | null>(null);
   const layerGroupRef = useRef<L.LayerGroup | null>(null);
@@ -33,9 +40,11 @@ export const MapTab: React.FC<MapTabProps> = ({
   }, [district.id]);
 
   useEffect(() => {
-    if (!mapRef.current || leafletRef.current) return;
+    if (!locationEnabled || !mapRef.current || leafletRef.current) return;
+    const centerLat = userCoords?.lat ?? district.lat;
+    const centerLng = userCoords?.lng ?? district.lng;
     const map = L.map(mapRef.current, {
-      center: [district.lat, district.lng],
+      center: [centerLat, centerLng],
       zoom: 10,
       zoomControl: false,
     });
@@ -52,24 +61,26 @@ export const MapTab: React.FC<MapTabProps> = ({
       leafletRef.current = null;
       layerGroupRef.current = null;
     };
-  }, []);
+  }, [locationEnabled]);
 
   useEffect(() => {
     const map = leafletRef.current;
     const group = layerGroupRef.current;
-    if (!map || !group) return;
+    if (!locationEnabled || !map || !group) return;
 
+    const farmLat = userCoords?.lat ?? district.lat;
+    const farmLng = userCoords?.lng ?? district.lng;
     group.clearLayers();
-    map.setView([district.lat, district.lng], 10);
+    map.setView([farmLat, farmLng], 10);
 
-    // Farmer Home marker (compact illustrated pin)
+    // Farmer Home marker (uses live GPS if available!)
     const farmerIcon = L.divIcon({
       className: 'custom-agri-marker',
-      html: buildMapPinHtml('farmer', district.name, 'low', 'Farm'),
+      html: buildMapPinHtml('farmer', district.name, 'low', userCoords ? 'Live GPS' : 'Farm'),
       iconSize: [0, 0],
       iconAnchor: [0, 0],
     });
-    L.marker([district.lat, district.lng], { icon: farmerIcon })
+    L.marker([farmLat, farmLng], { icon: farmerIcon })
       .bindPopup(`<strong>Your Farm (${district.name})</strong>`)
       .addTo(group);
 
@@ -102,7 +113,9 @@ export const MapTab: React.FC<MapTabProps> = ({
       ).addTo(group);
 
       const shortLabel =
-        node.type === 'cold_storage'
+        !node.verified
+          ? '⚠ Unverified'
+          : node.type === 'cold_storage'
           ? 'Cold Store'
           : node.type === 'fpo'
           ? 'FPO Hub'
@@ -120,7 +133,7 @@ export const MapTab: React.FC<MapTabProps> = ({
 
       const icon = L.divIcon({
         className: 'custom-agri-marker',
-        html: buildMapPinHtml(node.type, shortLabel, node.routeRisk, subLabel),
+        html: buildMapPinHtml(node.type, shortLabel, node.verified ? node.routeRisk : 'high', subLabel),
         iconSize: [0, 0],
         iconAnchor: [0, 0],
       });
@@ -128,7 +141,40 @@ export const MapTab: React.FC<MapTabProps> = ({
       const marker = L.marker([node.lat, node.lng], { icon }).addTo(group);
       marker.on('click', () => setSelected(node));
     });
-  }, [district, marketNodes, filter, selected]);
+  }, [district, marketNodes, filter, selected, locationEnabled, userCoords]);
+
+  // Privacy / Permission Gate: Do NOT show buyer/user pins until Location is turned ON!
+  if (!locationEnabled) {
+    return (
+      <div className="bg-white/95 rounded-3xl border-2 border-emerald-200 p-6 shadow-md text-center flex flex-col items-center gap-3.5 mt-2">
+        <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center">
+          <MapPin className="w-8 h-8" />
+        </div>
+        <div>
+          <h3 className="text-base font-extrabold text-slate-900">
+            {lang === 'ta'
+              ? 'வாங்குபவர் & வரைபடத்தை பார்க்க இருப்பிடம் தேவை'
+              : 'Turn On Location to Unlock Live Map'}
+          </h3>
+          <p className="text-xs text-slate-500 font-medium mt-1 leading-relaxed">
+            {lang === 'ta'
+              ? 'உங்கள் பாதுகாப்பிற்காக, அனுமதி கொடுத்த பிறகு தான் உங்கள் பண்ணை, மண்டி மற்றும் சரிபார்க்கப்பட்ட வாங்குபவர் இடங்கள் வரைபடத்தில் காட்டப்படும்.'
+              : 'For your privacy & security, buyer locations, mandis, and cold-storage routes only appear after you allow location access.'}
+          </p>
+        </div>
+        <button
+          onClick={onRequestLocation}
+          className="w-full py-3.5 rounded-2xl bg-[#123526] hover:bg-[#1B533A] text-white text-xs font-extrabold shadow-lg transition active:scale-95"
+        >
+          {lang === 'ta' ? 'இருப்பிடத்தை அனுமதி' : 'Allow Location Access'}
+        </button>
+        <div className="inline-flex items-center gap-1.5 text-[10.5px] font-bold text-emerald-800">
+          <ShieldCheck className="w-3.5 h-3.5" />
+          {lang === 'ta' ? 'AI பாதுகாப்பு: போலி வாங்குபவர்கள் எச்சரிக்கப்படுவார்கள்' : 'AI Security: Fake/unverified buyers auto-flagged'}
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-3 pb-4">
@@ -268,7 +314,12 @@ export const MapTab: React.FC<MapTabProps> = ({
               ) : (
                 <BuyerHandshakeScene className="w-8 h-8 shrink-0" />
               )}
-              <span className="font-bold text-slate-900 truncate">{n.name}</span>
+                <span className="font-bold text-slate-900 truncate flex items-center gap-1">
+                  {n.name}
+                  {!n.verified && (
+                    <ShieldAlert className="w-3.5 h-3.5 text-red-600 shrink-0" />
+                  )}
+                </span>
             </div>
             <span className="font-extrabold text-slate-600 shrink-0">
               {n.distanceKm} km

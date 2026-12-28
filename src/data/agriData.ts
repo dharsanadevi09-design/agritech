@@ -276,5 +276,21 @@ export function buildMarketNodesForDistrict(
       cropsAccepted: allCrops,
       routeRisk: transportDelayHours >= 8 ? 'medium' : 'low',
     },
+    {
+      id: 'buyer-suspicious-demo',
+      name: 'QuickCash Direct Agent (Unverified)',
+      type: 'buyer',
+      lat: district.lat + 0.055,
+      lng: district.lng - 0.092,
+      distanceKm: 29,
+      travelHours: 1.3,
+      verified: false,
+      rating: 1.9,
+      phone: '+91 99999 99900',
+      pricePerKg: Math.round(baseLocalPrice * 1.62),
+      pickupReady: true,
+      cropsAccepted: allCrops,
+      routeRisk: 'high',
+    },
   ];
 }

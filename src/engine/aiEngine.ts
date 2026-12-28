@@ -11,6 +11,7 @@ import {
   SpoilagePoint,
 } from '../types';
 import { CROPS } from '../data/agriData';
+import { analyzeBuyerTrust } from './aiSecurity';
 
 function clamp(v: number, min: number, max: number) {
   return Math.max(min, Math.min(max, v));
@@ -398,7 +399,7 @@ export function runAgriSenseForecast(
     .filter((b) => b.id !== 'harvest')
     .sort((a, b) => b.lossPct - a.lossPct)[0];
 
-  // 6. Buyer–Seller Matching Score Engine
+  // 6. Buyer–Seller Matching Score Engine + AI Fraud/Trust Security Shield
   const buyerMatches: BuyerMatch[] = marketNodes
     .filter((n) => n.type !== 'cold_storage' && n.cropsAccepted.includes(input.cropId))
     .map((node) => {
@@ -409,36 +410,56 @@ export function runAgriSenseForecast(
       );
       const sellable = Math.round(totalKg * (1 - tLossPct / 100));
       const net = Math.round(sellable * price) - distCost;
+      const trust = analyzeBuyerTrust(node, todayBasePrice);
 
       const profitScore = clamp(((net - todayExpectedNet * 0.7) / (todayExpectedNet * 0.65)) * 45, 5, 48);
       const freshnessScore = clamp(25 - tLossPct * 1.1, 2, 25);
       const trustScore = node.rating * 3.4 + (node.verified ? 5 : 0) + (node.pickupReady ? 5 : 0);
-      const score = Math.round(clamp(profitScore + freshnessScore + trustScore, 42, 98));
+      const rawScore = Math.round(clamp(profitScore + freshnessScore + trustScore, 35, 98));
+      // Penalize suspicious/fake buyers so AI never recommends a scammer as #1!
+      const score = trust.verdict === 'suspicious' ? Math.min(28, rawScore) : rawScore;
 
-      const isUrgentMatch = Boolean(node.pickupReady && node.distanceKm <= 25);
+      const isUrgentMatch = Boolean(node.pickupReady && node.distanceKm <= 25 && trust.verdict === 'real');
       return {
         node,
         score,
         netPayout: net,
         transportCost: distCost,
         transitLossPct: tLossPct,
-        tag: isUrgentMatch
-          ? { en: 'Fast Pickup', ta: 'விரைவு பிக்கப்' }
-          : node.type === 'fpo'
-          ? { en: 'FPO Trusted', ta: 'FPO நம்பகமானது' }
-          : { en: 'Top Rate', ta: 'அதிக விலை' },
-        reason: isUrgentMatch
-          ? {
-              en: `${node.distanceKm} km away • ready pickup keeps spoilage low (${tLossPct}%).`,
-              ta: `${node.distanceKm} கி.மீ • உடனடி பிக்கப், அழுகல் மிகக் குறைவு (${tLossPct}%).`,
-            }
-          : {
-              en: `Offers ₹${price}/kg • net after ${node.distanceKm} km transport & ${tLossPct}% loss.`,
-              ta: `₹${price}/கிலோ • ${node.distanceKm} கி.மீ போக்குவரத்து & ${tLossPct}% இழப்பு போக நிகரம்.`,
-            },
+        trust,
+        tag:
+          trust.verdict === 'suspicious'
+            ? { en: 'Scam Alert', ta: 'மோசடி எச்சரிக்கை' }
+            : isUrgentMatch
+            ? { en: 'Fast Pickup', ta: 'விரைவு பிக்கப்' }
+            : node.type === 'fpo'
+            ? { en: 'FPO Trusted', ta: 'FPO நம்பகமானது' }
+            : { en: 'Top Rate', ta: 'அதிக விலை' },
+        reason:
+          trust.verdict === 'suspicious'
+            ? {
+                en: 'High fake-buyer risk detected — abnormally inflated offer & unverified KYC.',
+                ta: 'சந்தேகத்திற்குரிய போலி வாங்குபவர் — அதிக விலை ஆசை & KYC இல்லை.',
+              }
+            : isUrgentMatch
+            ? {
+                en: `${node.distanceKm} km away • ready pickup keeps spoilage low (${tLossPct}%).`,
+                ta: `${node.distanceKm} கி.மீ • உடனடி பிக்கப், அழுகல் மிகக் குறைவு (${tLossPct}%).`,
+              }
+            : {
+                en: `Offers ₹${price}/kg • net after ${node.distanceKm} km transport & ${tLossPct}% loss.`,
+                ta: `₹${price}/கிலோ • ${node.distanceKm} கி.மீ போக்குவரத்து & ${tLossPct}% இழப்பு போக நிகரம்.`,
+              },
       };
     })
-    .sort((a, b) => b.netPayout - a.netPayout);
+    .sort((a, b) => {
+      // Always rank verified real buyers above suspicious/unverified buyers
+      const rank = { real: 0, caution: 1, suspicious: 2 };
+      if (rank[a.trust.verdict] !== rank[b.trust.verdict]) {
+        return rank[a.trust.verdict] - rank[b.trust.verdict];
+      }
+      return b.netPayout - a.netPayout;
+    });
 
   // 7. Bilingual Plain-Language Headline & Voice Script
   const extraGain = winner.expectedNet - todayScenario.expectedNet;

@@ -15,12 +15,13 @@ import {
   FarmerProfile,
   HarvestInput,
   Language,
+  LocationPermissionState,
   SaleHistoryItem,
   ViewMode,
   WeatherForecastBundle,
   WeatherLive,
 } from './types';
-import { getDistrictById, CROPS } from './data/agriData';
+import { getDistrictById, findNearestDistrict, CROPS } from './data/agriData';
 import { backendApi, LiveMandiPrice } from './api/backendApi';
 import { UI_TEXT } from './i18n';
 import { OnboardingScreen } from './components/OnboardingScreen';
@@ -32,6 +33,7 @@ import { BuyersTab } from './components/BuyersTab';
 import { ProfileTab } from './components/ProfileTab';
 import { VoiceAssistantModal } from './components/VoiceAssistantModal';
 import { AiGuideBar, buildContextualPrompt } from './components/AiGuideBar';
+import { LocationPermissionModal } from './components/LocationPermissionModal';
 import { AnimatedBackground } from './components/AnimatedBackground';
 import { parseVoiceCommand, ParsedCommand } from './engine/voiceParser';
 import { speakText, stopSpeaking } from './services/speech';
@@ -54,6 +56,19 @@ export default function App() {
   const [autoVoiceGuide, setAutoVoiceGuide] = useState(true);
   const [lastAiAction, setLastAiAction] = useState('');
   const [toast, setToast] = useState('');
+  const [locationPerm, setLocationPerm] = useState<LocationPermissionState>(() => {
+    try {
+      const saved = localStorage.getItem('agrisense_location_perm');
+      if (saved === 'while_using') return 'while_using';
+    } catch {
+      // ignore
+    }
+    return 'prompt';
+  });
+  const [showLocModal, setShowLocModal] = useState(false);
+  const [locating, setLocating] = useState(false);
+  const [locError, setLocError] = useState('');
+  const [userCoords, setUserCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [justSaved, setJustSaved] = useState(false);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(
     null
@@ -411,8 +426,66 @@ export default function App() {
     showToast('Thank you! Feedback saved to improve AI accuracy.');
   };
 
+  // Ask native-style Location Permission right after entering the app!
+  useEffect(() => {
+    if (farmer && locationPerm === 'prompt') {
+      const timer = setTimeout(() => setShowLocModal(true), 450);
+      return () => clearTimeout(timer);
+    }
+  }, [farmer?.id, locationPerm]);
+
+  const handleAllowLocation = (mode: 'while_using' | 'only_this_time') => {
+    setLocError('');
+    setLocating(true);
+    const applyGrant = (coords: { lat: number; lng: number } | null) => {
+      setLocationPerm(mode);
+      if (mode === 'while_using') {
+        try {
+          localStorage.setItem('agrisense_location_perm', 'while_using');
+        } catch {
+          // ignore
+        }
+      }
+      if (coords) {
+        setUserCoords(coords);
+        const nearest = findNearestDistrict(coords.lat, coords.lng);
+        if (farmer && nearest.id !== farmer.districtId) {
+          const updated = { ...farmer, districtId: nearest.id, village: nearest.name };
+          backendApi.saveFarmerProfile(updated);
+          setFarmer(updated);
+        }
+      }
+      setLocating(false);
+      setShowLocModal(false);
+      showToast(
+        mode === 'while_using'
+          ? '📍 Location ON — Buyer & Mandi map unlocked!'
+          : '📍 Location ON for this session only!'
+      );
+    };
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => applyGrant({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+        () => applyGrant(null), // fallback to selected district center cleanly
+        { timeout: 5500 }
+      );
+    } else {
+      applyGrant(null);
+    }
+  };
+
+  const handleDenyLocation = () => {
+    setLocationPerm('denied');
+    setShowLocModal(false);
+    showToast('Location OFF — map pins stay locked for privacy.');
+  };
+
   const handleResetFarmer = () => {
     backendApi.clearFarmerProfile();
+    localStorage.removeItem('agrisense_location_perm');
+    setLocationPerm('prompt');
+    setUserCoords(null);
     setFarmer(null);
     setTab('home');
     setViewMode('farmer');
@@ -590,6 +663,9 @@ export default function App() {
               marketNodes={marketNodes}
               transportDelayHours={input.transportDelayHours}
               lang={lang}
+              locationPerm={locationPerm}
+              userCoords={userCoords}
+              onRequestLocation={() => setShowLocModal(true)}
             />
           )}
           {tab === 'match' && (
@@ -598,6 +674,9 @@ export default function App() {
               cropId={input.cropId}
               crates={input.crates}
               lang={lang}
+              baselinePriceKg={
+                activeLivePriceKg ?? Math.round(CROPS[input.cropId].basePriceKg * district.priceMultiplier)
+              }
             />
           )}
           {tab === 'profile' && (
@@ -663,6 +742,16 @@ export default function App() {
           districtName={lang === 'ta' ? district.nameTa : district.name}
           rateSource={liveMandi.source}
           onExecuteCommand={handleVoiceCommand}
+        />
+
+        {/* Native-Style Location Permission Dialog */}
+        <LocationPermissionModal
+          open={showLocModal}
+          lang={lang}
+          locating={locating}
+          errorMsg={locError}
+          onAllow={handleAllowLocation}
+          onDeny={handleDenyLocation}
         />
       </div>
     </div>
