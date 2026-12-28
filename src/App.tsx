@@ -711,6 +711,21 @@ export default function App() {
               }}
               onSavePlan={handleSavePlan}
               justSaved={justSaved}
+              onSelectTenkasiChilli={() => {
+                if (farmer) {
+                  const tenkasi = getDistrictById('tenkasi');
+                  const updated = { ...farmer, districtId: tenkasi.id, village: tenkasi.name };
+                  backendApi.saveFarmerProfile(updated);
+                  setFarmer(updated);
+                }
+                setInput((prev) => ({ ...prev, cropId: 'chilli' }));
+                setViewMode('expert');
+                showToast(
+                  lang === 'ta'
+                    ? 'தென்காசி பச்சை மிளகாய் ML மாதிரி ஏற்றப்பட்டது!'
+                    : 'Loaded Tenkasi Green Chilli ML model!'
+                );
+              }}
             />
           )}
           {tab === 'map' && (

@@ -45,6 +45,7 @@ import { UI_TEXT } from '../i18n';
 import { speakText, stopSpeaking } from '../services/speech';
 import { ProduceArtwork } from './ProduceArtwork';
 import { WeatherForecastCard } from './WeatherForecastCard';
+import { MlBackendCard } from './MlBackendCard';
 import { tCategory, tRisk, tSeason } from '../utils/i18nHelpers';
 import {
   HarvestScene,
@@ -67,6 +68,7 @@ interface PlanTabProps {
   onToggleMode: (mode: ViewMode) => void;
   onSavePlan: () => void;
   justSaved: boolean;
+  onSelectTenkasiChilli: () => void;
 }
 
 export const PlanTab: React.FC<PlanTabProps> = ({
@@ -81,6 +83,7 @@ export const PlanTab: React.FC<PlanTabProps> = ({
   onToggleMode,
   onSavePlan,
   justSaved,
+  onSelectTenkasiChilli,
 }) => {
   const t = UI_TEXT[lang];
   const crop = CROPS[input.cropId];
@@ -622,6 +625,14 @@ export const PlanTab: React.FC<PlanTabProps> = ({
               </div>
             </div>
           </div>
+
+          {/* Teammate Python FastAPI ML Backend (Tenkasi Green Chilli Linear Regression) */}
+          <MlBackendCard
+            lang={lang}
+            activeCropId={input.cropId}
+            activeDistrictId={district.id}
+            onSelectTenkasiChilli={onSelectTenkasiChilli}
+          />
 
           {/* 7-Day Weather Forecast Risk Chart & Dispatch Alert */}
           {weather7d && (
