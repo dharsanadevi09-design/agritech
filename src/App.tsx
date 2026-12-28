@@ -362,12 +362,12 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#DCEEE2] via-[#ECF6EE] to-[#F3F7EE] flex justify-center relative overflow-x-hidden">
+    <div className="h-[100dvh] overflow-hidden bg-gradient-to-b from-[#DCEEE2] via-[#ECF6EE] to-[#F3F7EE] flex justify-center relative">
       <AnimatedBackground variant="app" />
-      {/* Mobile-first App Shell */}
-      <div className="w-full max-w-[460px] min-h-screen bg-[#F4F7F2]/76 backdrop-blur-[2px] flex flex-col shadow-2xl relative z-10">
-        {/* Sticky App Top Bar */}
-        <header className="sticky top-0 z-30 bg-[#123526] text-white px-4 py-2.5 flex items-center justify-between shadow-md">
+      {/* Mobile-first App Shell: True locked constant header + scrollable content + locked constant footer */}
+      <div className="w-full max-w-[460px] h-[100dvh] bg-[#F4F7F2]/80 backdrop-blur-[2px] flex flex-col shadow-2xl relative z-10 overflow-hidden">
+        {/* CONSTANT Top Header (never scrolls away) */}
+        <header className="shrink-0 z-30 bg-[#123526] text-white px-4 py-2.5 flex items-center justify-between shadow-md border-b border-emerald-900/40">
           <div className="flex items-center gap-2.5">
             <img
               src="/app-icon-192.png"
@@ -428,8 +428,8 @@ export default function App() {
           </div>
         </header>
 
-        {/* Scrollable Screen Content */}
-        <main key={tab} className="flex-1 px-3.5 pt-3.5 pb-28 overflow-y-auto screen-enter">
+        {/* ONLY Middle Content Scrolls */}
+        <main key={tab} className="flex-1 min-h-0 px-3.5 pt-3.5 pb-20 overflow-y-auto overscroll-contain screen-enter">
           {tab === 'home' && (
             <HomeTab
               farmer={farmer}
@@ -501,23 +501,24 @@ export default function App() {
 
         {/* Toast Notification */}
         {toast && (
-          <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 max-w-[390px] w-[calc(100%-32px)] bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl text-center border border-emerald-500/40">
+          <div className="absolute bottom-[132px] left-1/2 -translate-x-1/2 z-40 max-w-[390px] w-[calc(100%-32px)] bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl text-center border border-emerald-500/40">
             {toast}
           </div>
         )}
 
-        {/* Persistent Floating Voice Assistant Button */}
+        {/* Persistent Floating Voice Assistant Button (pinned above constant footer) */}
         <button
           onClick={() => setVoiceOpen(true)}
           aria-label="Open Voice Assistant"
-          className="fixed bottom-[76px] right-4 sm:right-[calc(50%-216px)] z-30 flex items-center gap-1.5 bg-gradient-to-r from-[#123526] to-[#059669] hover:brightness-110 active:scale-95 text-white text-xs font-extrabold px-4 py-3 rounded-full shadow-2xl border-2 border-white transition"
+          className="absolute bottom-[74px] right-3.5 z-30 flex items-center gap-1.5 bg-gradient-to-r from-[#123526] to-[#059669] hover:brightness-110 active:scale-95 text-white text-xs font-extrabold px-4 py-3 rounded-full shadow-2xl border-2 border-white transition"
         >
           <Mic className="w-4 h-4 text-amber-300" />
           <span>{t.voiceFab}</span>
         </button>
 
-        {/* Bottom App Navigation Bar */}
-        <nav className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-2 pt-2 safe-pb flex justify-around shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
+        {/* CONSTANT Bottom Footer Navigation Bar (never scrolls away) */}
+        <footer className="shrink-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-2 pt-2 safe-pb shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
+          <nav className="flex justify-around">
           {navItems.map((item) => {
             const active = tab === item.id;
             return (
@@ -537,7 +538,8 @@ export default function App() {
               </button>
             );
           })}
-        </nav>
+          </nav>
+        </footer>
 
         {/* Voice Assistant Modal */}
         <VoiceAssistantModal
