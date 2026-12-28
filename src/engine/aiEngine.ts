@@ -49,6 +49,89 @@ function dailyDecayRate(
   return clamp(0.0115 * q10Perishability * thermalFactor * humidityStress, 0.008, 0.14);
 }
 
+/**
+ * TEXTBOOK LINEAR RECURSION #1:
+ * Recursively computes the post-harvest spoilage decay curve day-by-day (Day 0 → maxDays).
+ * Each call processes one day and makes exactly ONE recursive call for (day + 1).
+ */
+export function buildSpoilageCurveRecursive(
+  day: number,
+  maxDays: number,
+  ambRate: number,
+  coldRate: number,
+  transitLossPct: number,
+  acc: SpoilagePoint[] = []
+): SpoilagePoint[] {
+  // Base case: stop once we pass maxDays
+  if (day > maxDays) return acc;
+
+  const ambRemaining = 100 * Math.exp(-ambRate * day);
+  const coldRemaining = 100 * Math.exp(-coldRate * day);
+  const transitRemaining = clamp(ambRemaining - (day >= 1 ? transitLossPct * 0.45 : 0), 15, 100);
+
+  acc.push({
+    day,
+    label: day === 0 ? 'Day 0' : `Day ${day}`,
+    ambientPct: Number(ambRemaining.toFixed(1)),
+    coldPct: Number(coldRemaining.toFixed(1)),
+    transitImpactPct: Number(transitRemaining.toFixed(1)),
+  });
+
+  // Linear recursive step: exactly one call advancing day -> day + 1
+  return buildSpoilageCurveRecursive(day + 1, maxDays, ambRate, coldRate, transitLossPct, acc);
+}
+
+/**
+ * TEXTBOOK LINEAR RECURSION #2:
+ * Recursively generates the P10 / P50 / P90 price-risk forecast points (Day 0 → maxDays).
+ */
+export function buildPriceFanRecursive(
+  day: number,
+  maxDays: number,
+  todayBasePrice: number,
+  reboundSlope: number,
+  priceVolatility: number,
+  acc: PriceForecastPoint[] = []
+): PriceForecastPoint[] {
+  // Base case
+  if (day > maxDays) return acc;
+
+  if (day === 0) {
+    acc.push({
+      dayOffset: 0,
+      label: 'Today',
+      actual: todayBasePrice,
+      p10: todayBasePrice,
+      p50: todayBasePrice,
+      p90: todayBasePrice,
+    });
+  } else {
+    const expectedMult = Math.max(0.76, 1 + reboundSlope * day);
+    const p50 = Number((todayBasePrice * expectedMult).toFixed(1));
+    const spread = priceVolatility * Math.sqrt(day / 6.5) * todayBasePrice;
+    const p10 = Number(Math.max(todayBasePrice * 0.62, p50 - spread * 0.92).toFixed(1));
+    const p90 = Number((p50 + spread * 1.05).toFixed(1));
+    acc.push({ dayOffset: day, label: `+${day}d`, p10, p50, p90 });
+  }
+
+  // Linear recursive step
+  return buildPriceFanRecursive(day + 1, maxDays, todayBasePrice, reboundSlope, priceVolatility, acc);
+}
+
+/**
+ * TEXTBOOK LINEAR RECURSION #3:
+ * Recursively sums total season savings (₹) from the farmer's harvest history list.
+ */
+export function calculateTotalSavedRecursive(
+  items: { savedAmount: number }[],
+  index = 0
+): number {
+  // Base case: end of array
+  if (index >= items.length) return 0;
+  // Linear recursive step: current item + sum of remaining items
+  return items[index].savedAmount + calculateTotalSavedRecursive(items, index + 1);
+}
+
 export function runAgriSenseForecast(
   input: HarvestInput,
   district: DistrictInfo,
@@ -68,7 +151,7 @@ export function runAgriSenseForecast(
   );
   const transitLossPct = Number(rawTransitLossPct.toFixed(1));
 
-  // 2. Spoilage Decay Curve (Day 0..holdDays)
+  // 2. Spoilage Decay Curve via Linear Recursion (Day 0..holdDays)
   const ambRate = dailyDecayRate(
     input.ambientTempC,
     input.humidityPct,
@@ -84,67 +167,27 @@ export function runAgriSenseForecast(
     true
   );
 
-  const spoilageCurve: SpoilagePoint[] = [];
-  for (let d = 0; d <= holdDays; d++) {
-    const ambRemaining = 100 * Math.exp(-ambRate * d);
-    const coldRemaining = 100 * Math.exp(-coldRate * d);
-    const transitRemaining = clamp(ambRemaining - (d >= 1 ? transitLossPct * 0.45 : 0), 15, 100);
-    spoilageCurve.push({
-      day: d,
-      label: d === 0 ? 'Day 0' : `Day ${d}`,
-      ambientPct: Number(ambRemaining.toFixed(1)),
-      coldPct: Number(coldRemaining.toFixed(1)),
-      transitImpactPct: Number(transitRemaining.toFixed(1)),
-    });
-  }
+  const spoilageCurve = buildSpoilageCurveRecursive(0, holdDays, ambRate, coldRate, transitLossPct);
 
-  // 3. Price-Risk Fan Chart (Past 3 days + Next holdDays forecast with P10/P50/P90)
+  // 3. Price-Risk Fan Chart via Linear Recursion (Past 3 days + Next holdDays forecast with P10/P50/P90)
   const todayBasePrice = Math.round(crop.basePriceKg * district.priceMultiplier);
   // Arrival surge pushes price down; shortage pushes price up
   const arrivalEffect = -((input.arrivalSurgePct - 6) / 100) * 0.55;
   // When arrival pressure eases after harvest week, prices typically rebound
   const reboundSlope = 0.042 + Math.max(0, -district.arrivalPressure * 0.08) + arrivalEffect * 0.28;
 
-  const priceFan: PriceForecastPoint[] = [
+  const pastActual: PriceForecastPoint[] = [
     { dayOffset: -3, label: '-3d', actual: Number((todayBasePrice * 1.11).toFixed(1)) },
     { dayOffset: -2, label: '-2d', actual: Number((todayBasePrice * 1.07).toFixed(1)) },
     { dayOffset: -1, label: '-1d', actual: Number((todayBasePrice * 1.03).toFixed(1)) },
   ];
+  const futureFan = buildPriceFanRecursive(0, holdDays, todayBasePrice, reboundSlope, crop.priceVolatility);
+  const priceFan: PriceForecastPoint[] = [...pastActual, ...futureFan];
 
-  let p50Future = todayBasePrice;
-  let p10Future = todayBasePrice;
-  let p90Future = todayBasePrice;
-
-  for (let d = 0; d <= holdDays; d++) {
-    if (d === 0) {
-      priceFan.push({
-        dayOffset: 0,
-        label: 'Today',
-        actual: todayBasePrice,
-        p10: todayBasePrice,
-        p50: todayBasePrice,
-        p90: todayBasePrice,
-      });
-    } else {
-      const expectedMult = Math.max(0.76, 1 + reboundSlope * d);
-      const p50 = Number((todayBasePrice * expectedMult).toFixed(1));
-      const spread = crop.priceVolatility * Math.sqrt(d / 6.5) * todayBasePrice;
-      const p10 = Number(Math.max(todayBasePrice * 0.62, p50 - spread * 0.92).toFixed(1));
-      const p90 = Number((p50 + spread * 1.05).toFixed(1));
-      priceFan.push({
-        dayOffset: d,
-        label: `+${d}d`,
-        p10,
-        p50,
-        p90,
-      });
-      if (d === holdDays) {
-        p50Future = p50;
-        p10Future = p10;
-        p90Future = p90;
-      }
-    }
-  }
+  const finalPoint = futureFan[futureFan.length - 1];
+  const p50Future = finalPoint.p50 ?? todayBasePrice;
+  const p10Future = finalPoint.p10 ?? todayBasePrice;
+  const p90Future = finalPoint.p90 ?? todayBasePrice;
 
   // 4. Scenario Engine (4 core decision options)
   const localTransportCost = Math.round(totalKg * 0.35 + 320);

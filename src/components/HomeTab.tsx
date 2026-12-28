@@ -25,6 +25,7 @@ import {
   WeatherLive,
 } from '../types';
 import { CROPS } from '../data/agriData';
+import { calculateTotalSavedRecursive } from '../engine/aiEngine';
 import type { LiveMandiPrice } from '../api/backendApi';
 import { UI_TEXT } from '../i18n';
 import { speakText } from '../services/speech';
@@ -54,7 +55,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
 }) => {
   const t = UI_TEXT[lang];
   const crop = CROPS[farmer.mainCrop];
-  const totalSaved = history.reduce((acc, h) => acc + h.savedAmount, 0);
+  const totalSaved = calculateTotalSavedRecursive(history);
   const heatHigh = weather.tempC >= 32;
 
   const handleGreetSpeak = () => {

@@ -10,6 +10,7 @@ import {
 import { ProfitShieldScene } from './AgriIllustrations';
 import { FarmerProfile, Language, SaleHistoryItem } from '../types';
 import { CROPS, DISTRICTS } from '../data/agriData';
+import { calculateTotalSavedRecursive } from '../engine/aiEngine';
 import { UI_TEXT } from '../i18n';
 import { detectDistrictFuzzy } from '../engine/voiceParser';
 import { startVoiceCapture } from '../services/speech';
@@ -35,7 +36,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
   const [draftPrices, setDraftPrices] = useState<Record<string, string>>({});
   const [distMicActive, setDistMicActive] = useState(false);
   const [distMsg, setDistMsg] = useState('');
-  const totalSaved = history.reduce((sum, h) => sum + h.savedAmount, 0);
+  const totalSaved = calculateTotalSavedRecursive(history);
 
   const handleDistrictVoice = () => {
     if (distMicActive) return;
