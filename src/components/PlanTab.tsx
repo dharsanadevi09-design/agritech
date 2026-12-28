@@ -42,6 +42,14 @@ import {
 import { CROP_LIST, CROPS } from '../data/agriData';
 import { UI_TEXT } from '../i18n';
 import { speakText, stopSpeaking } from '../services/speech';
+import {
+  HarvestScene,
+  PackingScene,
+  TransitTruckScene,
+  ColdStorageScene,
+  AmbientHeatScene,
+  MandiMarketScene,
+} from './AgriIllustrations';
 
 interface PlanTabProps {
   input: HarvestInput;
@@ -342,44 +350,52 @@ export const PlanTab: React.FC<PlanTabProps> = ({
             </div>
           </div>
 
-          {/* Traffic-Light Comparison Cards */}
+          {/* Traffic-Light Comparison Cards with Process Illustrations */}
           <div className="flex flex-col gap-2.5">
             {forecast.scenarios.map((s) => (
               <div
                 key={s.id}
-                className={`rounded-2xl p-3.5 border-2 transition ${
+                className={`rounded-2xl p-3 border-2 transition ${
                   s.recommended
-                    ? 'bg-emerald-50 border-emerald-500'
+                    ? 'bg-emerald-50 border-emerald-500 shadow-sm'
                     : s.avoid
                     ? 'bg-red-50 border-red-300'
                     : 'bg-white border-slate-200'
                 }`}
               >
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[14.5px] font-extrabold text-slate-900">
-                        {s.title[lang]}
-                      </span>
-                      {s.recommended && (
-                        <span className="text-[9.5px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-full">
-                          ★ {t.recommended}
-                        </span>
-                      )}
-                      {s.avoid && (
-                        <span className="text-[9.5px] font-extrabold bg-red-600 text-white px-2 py-0.5 rounded-full">
-                          {t.avoid}
-                        </span>
-                      )}
-                      {s.id === 'sell_today' && !s.recommended && (
-                        <span className="text-[9.5px] font-extrabold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">
-                          {t.safeCash}
-                        </span>
-                      )}
+                <div className="flex items-start justify-between gap-2.5">
+                  <div className="flex items-start gap-2.5 min-w-0">
+                    <div className="shrink-0">
+                      {s.id === 'cold_store' && <ColdStorageScene className="w-12 h-12" />}
+                      {s.id === 'store_ambient' && <AmbientHeatScene className="w-12 h-12" />}
+                      {s.id === 'sell_today' && <MandiMarketScene className="w-12 h-12" />}
+                      {s.id === 'ship_city' && <TransitTruckScene className="w-12 h-12" />}
                     </div>
-                    <p className="text-xs text-slate-600 mt-0.5 font-medium">
-                      {s.reason[lang]}
-                    </p>
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="text-[14px] font-extrabold text-slate-900">
+                          {s.title[lang]}
+                        </span>
+                        {s.recommended && (
+                          <span className="text-[9.5px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-full">
+                            ★ {t.recommended}
+                          </span>
+                        )}
+                        {s.avoid && (
+                          <span className="text-[9.5px] font-extrabold bg-red-600 text-white px-2 py-0.5 rounded-full">
+                            {t.avoid}
+                          </span>
+                        )}
+                        {s.id === 'sell_today' && !s.recommended && (
+                          <span className="text-[9.5px] font-extrabold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">
+                            {t.safeCash}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-[11.5px] text-slate-600 mt-0.5 font-medium leading-snug">
+                        {s.reason[lang]}
+                      </p>
+                    </div>
                   </div>
                   <div className="text-right shrink-0">
                     <div
@@ -514,7 +530,7 @@ export const PlanTab: React.FC<PlanTabProps> = ({
               {forecast.bottlenecks.map((stage, idx) => (
                 <React.Fragment key={stage.id}>
                   <div
-                    className={`min-w-[82px] flex-1 rounded-xl p-2 text-center border-2 ${
+                    className={`min-w-[88px] flex-1 rounded-xl p-2 text-center border-2 flex flex-col items-center gap-1 ${
                       stage.risk === 'high'
                         ? 'bg-red-50 border-red-400'
                         : stage.risk === 'medium'
@@ -522,11 +538,16 @@ export const PlanTab: React.FC<PlanTabProps> = ({
                         : 'bg-emerald-50 border-emerald-200'
                     }`}
                   >
+                    {stage.id === 'harvest' && <HarvestScene className="w-10 h-10" />}
+                    {stage.id === 'packing' && <PackingScene className="w-10 h-10" />}
+                    {stage.id === 'transit' && <TransitTruckScene className="w-10 h-10" />}
+                    {stage.id === 'storage' && <AmbientHeatScene className="w-10 h-10" />}
+                    {stage.id === 'market' && <MandiMarketScene className="w-10 h-10" />}
                     <div className="text-[10.5px] font-extrabold text-slate-900">
                       {stage.label[lang]}
                     </div>
                     <div
-                      className={`text-sm font-black mt-1 ${
+                      className={`text-sm font-black leading-none ${
                         stage.risk === 'high'
                           ? 'text-red-700'
                           : stage.risk === 'medium'
@@ -536,7 +557,7 @@ export const PlanTab: React.FC<PlanTabProps> = ({
                     >
                       -{stage.lossPct}%
                     </div>
-                    <div className="text-[9.5px] text-slate-500 font-semibold leading-tight mt-0.5">
+                    <div className="text-[9px] text-slate-500 font-bold leading-tight">
                       {stage.risk.toUpperCase()}
                     </div>
                   </div>

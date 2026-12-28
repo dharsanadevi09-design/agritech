@@ -2,6 +2,7 @@ import React from 'react';
 import { Phone, MessageCircle, BadgeCheck, Star, Truck, Award } from 'lucide-react';
 import { CropId, ForecastOutput, Language } from '../types';
 import { CROPS } from '../data/agriData';
+import { BuyerHandshakeScene, MandiMarketScene } from './AgriIllustrations';
 
 interface BuyersTabProps {
   forecast: ForecastOutput;
@@ -49,8 +50,16 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
             idx === 0 ? 'border-emerald-500 ring-2 ring-emerald-100' : 'border-slate-200'
           }`}
         >
-          <div className="flex items-start justify-between gap-2">
-            <div>
+          <div className="flex items-start justify-between gap-2.5">
+            <div className="flex items-start gap-2.5 min-w-0">
+              <div className="shrink-0">
+                {match.node.type === 'mandi' ? (
+                  <MandiMarketScene className="w-12 h-12" />
+                ) : (
+                  <BuyerHandshakeScene className="w-12 h-12" />
+                )}
+              </div>
+              <div className="min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
                 {idx === 0 && (
                   <span className="text-[10px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-full">
@@ -79,6 +88,7 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
                 </span>
                 <span>• {match.node.distanceKm} km</span>
                 <span>• ₹{match.node.pricePerKg}/kg</span>
+              </div>
               </div>
             </div>
 

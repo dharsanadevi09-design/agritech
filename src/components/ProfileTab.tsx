@@ -4,10 +4,10 @@ import {
   Mic,
   MapPin,
   LogOut,
-  ShieldCheck,
   History,
   Check,
 } from 'lucide-react';
+import { ProfitShieldScene } from './AgriIllustrations';
 import { FarmerProfile, Language, SaleHistoryItem } from '../types';
 import { CROPS, DISTRICTS } from '../data/agriData';
 import { UI_TEXT } from '../i18n';
@@ -82,9 +82,9 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
       </div>
 
       {/* Impact Summary */}
-      <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <ShieldCheck className="w-8 h-8 text-emerald-700" />
+      <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <ProfitShieldScene className="w-12 h-12 shrink-0" />
           <div>
             <div className="text-[11px] font-bold text-emerald-800">
               {t.seasonSaved}

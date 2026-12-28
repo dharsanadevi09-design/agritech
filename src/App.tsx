@@ -29,6 +29,7 @@ import { MapTab } from './components/MapTab';
 import { BuyersTab } from './components/BuyersTab';
 import { ProfileTab } from './components/ProfileTab';
 import { VoiceAssistantModal } from './components/VoiceAssistantModal';
+import { AnimatedBackground } from './components/AnimatedBackground';
 import { ParsedCommand } from './engine/voiceParser';
 import { speakText } from './services/speech';
 
@@ -125,6 +126,9 @@ export default function App() {
   };
 
   const handleVoiceCommand = (cmd: ParsedCommand) => {
+    const nextLang = cmd.switchLang ?? lang;
+    if (cmd.switchLang) setLang(cmd.switchLang);
+
     const patch: Partial<HarvestInput> = {};
     if (cmd.cropId) patch.cropId = cmd.cropId;
     if (cmd.crates !== undefined) patch.crates = cmd.crates;
@@ -133,20 +137,20 @@ export default function App() {
     if (cmd.ambientTempC !== undefined) patch.ambientTempC = cmd.ambientTempC;
     if (cmd.hasColdStoreAccess !== undefined) patch.hasColdStoreAccess = cmd.hasColdStoreAccess;
 
+    const mergedInput = { ...input, ...patch };
     if (Object.keys(patch).length > 0) {
-      setInput((prev) => ({ ...prev, ...patch }));
-      // Short spoken confirmation
-      setTimeout(() => {
-        speakText(
-          lang === 'ta'
-            ? 'புதுப்பிக்கப்பட்டது. புதிய லாபக் கணக்கீடு திரையில் உள்ளது.'
-            : 'Updated! Check your refreshed profit forecast.',
-          lang
-        );
-      }, 250);
+      setInput(mergedInput);
     }
+
     if (cmd.switchMode) setViewMode(cmd.switchMode);
     if (cmd.switchTab) setTab(cmd.switchTab);
+
+    if (cmd.speakAdvice || Object.keys(patch).length > 0) {
+      const updated = backendApi.computeForecast(mergedInput, district);
+      setTimeout(() => {
+        speakText(updated.forecast.voiceScript[nextLang], nextLang);
+      }, 220);
+    }
     showToast(cmd.summaryText);
   };
 
@@ -220,9 +224,10 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#E4EBE2] flex justify-center">
+    <div className="min-h-screen bg-gradient-to-br from-[#DAE9DE] via-[#EAF4EC] to-[#F3EFE2] flex justify-center relative overflow-x-hidden">
+      <AnimatedBackground variant="app" />
       {/* Mobile-first App Shell */}
-      <div className="w-full max-w-[460px] min-h-screen bg-[#F4F7F2] flex flex-col shadow-2xl relative">
+      <div className="w-full max-w-[460px] min-h-screen bg-[#F4F7F2]/88 backdrop-blur-sm flex flex-col shadow-2xl relative z-10">
         {/* Sticky App Top Bar */}
         <header className="sticky top-0 z-30 bg-[#123526] text-white px-4 py-3 flex items-center justify-between shadow-md">
           <div className="flex items-center gap-2">
@@ -273,7 +278,7 @@ export default function App() {
         </header>
 
         {/* Scrollable Screen Content */}
-        <main className="flex-1 px-3.5 pt-3.5 pb-28 overflow-y-auto">
+        <main key={tab} className="flex-1 px-3.5 pt-3.5 pb-28 overflow-y-auto screen-enter">
           {tab === 'home' && (
             <HomeTab
               farmer={farmer}

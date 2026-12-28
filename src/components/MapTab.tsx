@@ -1,7 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
-import { Phone, Navigation, Snowflake, Store, Handshake, AlertTriangle } from 'lucide-react';
+import { Phone, Navigation, AlertTriangle } from 'lucide-react';
 import { DistrictInfo, Language, MarketNode } from '../types';
+import {
+  buildMapPinHtml,
+  ColdStorageScene,
+  MandiMarketScene,
+  BuyerHandshakeScene,
+} from './AgriIllustrations';
 
 interface MapTabProps {
   district: DistrictInfo;
@@ -56,12 +62,12 @@ export const MapTab: React.FC<MapTabProps> = ({
     group.clearLayers();
     map.setView([district.lat, district.lng], 10);
 
-    // Farmer Home marker
+    // Farmer Home marker (compact illustrated pin)
     const farmerIcon = L.divIcon({
-      className: 'custom-farmer-pin',
-      html: `<div style="width:34px;height:34px;border-radius:50%;background:#123526;border:3px solid #FDE68A;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 4px 12px rgba(0,0,0,0.3);">🚜</div>`,
-      iconSize: [34, 34],
-      iconAnchor: [17, 17],
+      className: 'custom-agri-marker',
+      html: buildMapPinHtml('farmer', district.name, 'low', 'Farm'),
+      iconSize: [0, 0],
+      iconAnchor: [0, 0],
     });
     L.marker([district.lat, district.lng], { icon: farmerIcon })
       .bindPopup(`<strong>Your Farm (${district.name})</strong>`)
@@ -89,32 +95,34 @@ export const MapTab: React.FC<MapTabProps> = ({
         ],
         {
           color: routeColor,
-          weight: selected?.id === node.id ? 5 : 2.5,
+          weight: selected?.id === node.id ? 5 : 2.8,
           dashArray: node.routeRisk === 'high' ? '8,6' : undefined,
-          opacity: 0.78,
+          opacity: 0.85,
         }
       ).addTo(group);
 
-      const bg =
+      const shortLabel =
         node.type === 'cold_storage'
-          ? '#0284C7'
-          : node.type === 'mandi'
-          ? '#D97706'
-          : '#059669';
-      const emoji =
-        node.type === 'cold_storage'
-          ? '❄️'
-          : node.type === 'mandi'
-          ? '🏪'
+          ? 'Cold Store'
           : node.type === 'fpo'
-          ? '🤝'
-          : '🛒';
+          ? 'FPO Hub'
+          : node.type === 'mandi'
+          ? node.id === 'city-mandi'
+            ? 'City Mandi'
+            : 'Local Mandi'
+          : 'Buyer';
+      const subLabel =
+        node.type === 'cold_storage'
+          ? `₹${node.dailyCostPerCrate}/d`
+          : node.pricePerKg
+          ? `₹${node.pricePerKg}/kg`
+          : undefined;
 
       const icon = L.divIcon({
-        className: 'custom-node-pin',
-        html: `<div style="width:32px;height:32px;border-radius:10px;background:${bg};border:2.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 3px 10px rgba(0,0,0,0.28);">${emoji}</div>`,
-        iconSize: [32, 32],
-        iconAnchor: [16, 16],
+        className: 'custom-agri-marker',
+        html: buildMapPinHtml(node.type, shortLabel, node.routeRisk, subLabel),
+        iconSize: [0, 0],
+        iconAnchor: [0, 0],
       });
 
       const marker = L.marker([node.lat, node.lng], { icon }).addTo(group);
@@ -161,21 +169,13 @@ export const MapTab: React.FC<MapTabProps> = ({
         <div className="bg-white rounded-2xl border-2 border-slate-200 p-4 shadow-sm flex flex-col gap-2.5">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-start gap-2.5">
-              <div
-                className={`w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 ${
-                  selected.type === 'cold_storage'
-                    ? 'bg-sky-600'
-                    : selected.type === 'mandi'
-                    ? 'bg-amber-600'
-                    : 'bg-emerald-600'
-                }`}
-              >
+              <div className="shrink-0">
                 {selected.type === 'cold_storage' ? (
-                  <Snowflake className="w-5 h-5" />
+                  <ColdStorageScene className="w-12 h-12" />
                 ) : selected.type === 'mandi' ? (
-                  <Store className="w-5 h-5" />
+                  <MandiMarketScene className="w-12 h-12" />
                 ) : (
-                  <Handshake className="w-5 h-5" />
+                  <BuyerHandshakeScene className="w-12 h-12" />
                 )}
               </div>
               <div>
@@ -248,22 +248,28 @@ export const MapTab: React.FC<MapTabProps> = ({
         </div>
       )}
 
-      {/* Quick Tappable List */}
+      {/* Quick Tappable List with Small Illustrations */}
       <div className="flex flex-col gap-1.5">
         {marketNodes.map((n) => (
           <button
             key={n.id}
             onClick={() => setSelected(n)}
-            className={`w-full text-left bg-white rounded-xl px-3 py-2.5 border flex items-center justify-between text-xs transition ${
+            className={`w-full text-left bg-white rounded-xl px-2.5 py-2 border flex items-center justify-between text-xs transition ${
               selected?.id === n.id
-                ? 'border-emerald-600 bg-emerald-50/40'
+                ? 'border-emerald-600 bg-emerald-50/40 shadow-sm'
                 : 'border-slate-200'
             }`}
           >
-            <span className="font-bold text-slate-900 truncate pr-2">
-              {n.type === 'cold_storage' ? '❄️' : n.type === 'mandi' ? '🏪' : '🛒'}{' '}
-              {n.name}
-            </span>
+            <div className="flex items-center gap-2 min-w-0 pr-2">
+              {n.type === 'cold_storage' ? (
+                <ColdStorageScene className="w-8 h-8 shrink-0" />
+              ) : n.type === 'mandi' ? (
+                <MandiMarketScene className="w-8 h-8 shrink-0" />
+              ) : (
+                <BuyerHandshakeScene className="w-8 h-8 shrink-0" />
+              )}
+              <span className="font-bold text-slate-900 truncate">{n.name}</span>
+            </div>
             <span className="font-extrabold text-slate-600 shrink-0">
               {n.distanceKm} km
             </span>

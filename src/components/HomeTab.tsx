@@ -4,14 +4,17 @@ import {
   Droplets,
   TrendingUp,
   MapPin,
-  Users,
   Volume2,
   ArrowRight,
-  ShieldCheck,
   AlertTriangle,
-  Calculator,
   Sparkles,
 } from 'lucide-react';
+import {
+  HarvestScene,
+  MandiMarketScene,
+  BuyerHandshakeScene,
+  ProfitShieldScene,
+} from './AgriIllustrations';
 import {
   AppTab,
   DistrictInfo,
@@ -86,9 +89,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
         {/* Season Savings Banner */}
         <div className="mt-4 bg-white/12 border border-white/20 rounded-2xl p-3 flex items-center justify-between relative z-10">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-amber-400 flex items-center justify-center text-slate-950">
-              <ShieldCheck className="w-6 h-6" />
-            </div>
+            <ProfitShieldScene className="w-11 h-11 shrink-0 gentle-bob" />
             <div>
               <div className="text-[11px] text-emerald-100 font-semibold">
                 {t.seasonSaved}
@@ -161,16 +162,14 @@ export const HomeTab: React.FC<HomeTabProps> = ({
         </p>
       </button>
 
-      {/* 3 Big Farmer Action Cards */}
+      {/* 3 Big Farmer Action Cards with Friendly Illustrations */}
       <div className="flex flex-col gap-2.5">
         <button
           onClick={() => onNavigate('plan')}
-          className="bg-white rounded-2xl border border-slate-200 hover:border-emerald-500 p-4 flex items-center justify-between shadow-sm active:scale-[0.99] transition"
+          className="bg-white/95 rounded-2xl border border-slate-200 hover:border-emerald-500 p-3 flex items-center justify-between shadow-sm active:scale-[0.99] transition"
         >
-          <div className="flex items-center gap-3.5 text-left">
-            <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-              <Calculator className="w-6 h-6" />
-            </div>
+          <div className="flex items-center gap-3 text-left">
+            <HarvestScene className="w-14 h-14 shrink-0" />
             <div>
               <div className="text-[15px] font-extrabold text-slate-900">
                 {t.checkHarvest}
@@ -180,17 +179,15 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               </div>
             </div>
           </div>
-          <ArrowRight className="w-5 h-5 text-slate-400" />
+          <ArrowRight className="w-5 h-5 text-slate-400 shrink-0" />
         </button>
 
         <button
           onClick={() => onNavigate('map')}
-          className="bg-white rounded-2xl border border-slate-200 hover:border-teal-500 p-4 flex items-center justify-between shadow-sm active:scale-[0.99] transition"
+          className="bg-white/95 rounded-2xl border border-slate-200 hover:border-teal-500 p-3 flex items-center justify-between shadow-sm active:scale-[0.99] transition"
         >
-          <div className="flex items-center gap-3.5 text-left">
-            <div className="w-12 h-12 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center shrink-0">
-              <MapPin className="w-6 h-6" />
-            </div>
+          <div className="flex items-center gap-3 text-left">
+            <MandiMarketScene className="w-14 h-14 shrink-0" />
             <div>
               <div className="text-[15px] font-extrabold text-slate-900">
                 {t.openMap}
@@ -200,17 +197,15 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               </div>
             </div>
           </div>
-          <ArrowRight className="w-5 h-5 text-slate-400" />
+          <ArrowRight className="w-5 h-5 text-slate-400 shrink-0" />
         </button>
 
         <button
           onClick={() => onNavigate('match')}
-          className="bg-white rounded-2xl border border-slate-200 hover:border-amber-500 p-4 flex items-center justify-between shadow-sm active:scale-[0.99] transition"
+          className="bg-white/95 rounded-2xl border border-slate-200 hover:border-amber-500 p-3 flex items-center justify-between shadow-sm active:scale-[0.99] transition"
         >
-          <div className="flex items-center gap-3.5 text-left">
-            <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
-              <Users className="w-6 h-6" />
-            </div>
+          <div className="flex items-center gap-3 text-left">
+            <BuyerHandshakeScene className="w-14 h-14 shrink-0" />
             <div>
               <div className="text-[15px] font-extrabold text-slate-900">
                 {t.findBuyers}
@@ -220,7 +215,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               </div>
             </div>
           </div>
-          <ArrowRight className="w-5 h-5 text-slate-400" />
+          <ArrowRight className="w-5 h-5 text-slate-400 shrink-0" />
         </button>
       </div>
 

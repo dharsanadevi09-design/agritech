@@ -16,6 +16,8 @@ import { CROP_LIST, DISTRICTS, findNearestDistrict, getDistrictById } from '../d
 import { parseOnboardingText } from '../engine/voiceParser';
 import { speakText, startVoiceCapture } from '../services/speech';
 import { UI_TEXT } from '../i18n';
+import { AnimatedBackground } from './AnimatedBackground';
+import { VoiceHeroIllustration } from './AgriIllustrations';
 
 interface OnboardingScreenProps {
   lang: Language;
@@ -145,8 +147,9 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
   const hasParsedPreview = Boolean(name || phone || rawInput.trim().length > 3);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#123526] via-[#1B4D37] to-[#F4F7F2] flex flex-col items-center px-4 py-5">
-      <div className="w-full max-w-[440px] flex flex-col gap-4">
+    <div className="min-h-screen bg-gradient-to-b from-[#123526] via-[#1B4D37] to-[#E6F2EA] flex flex-col items-center px-4 py-5 relative overflow-x-hidden">
+      <AnimatedBackground variant="hero" />
+      <div className="w-full max-w-[440px] flex flex-col gap-4 relative z-10 screen-enter">
         {/* Top bar */}
         <div className="flex items-center justify-between text-white">
           <div className="flex items-center gap-2.5">
@@ -173,8 +176,12 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
         </div>
 
         {/* Main Onboarding Card */}
-        <div className="bg-white rounded-3xl shadow-2xl border border-emerald-900/10 p-5 flex flex-col gap-4">
-          <div className="text-center">
+        <div className="bg-white/95 backdrop-blur rounded-3xl shadow-2xl border border-emerald-900/10 p-5 flex flex-col gap-4">
+          {/* Friendly Visual Story Banner */}
+          <div className="gentle-bob">
+            <VoiceHeroIllustration className="w-full h-[84px]" />
+          </div>
+          <div className="text-center -mt-1">
             <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
               <Sparkles className="w-3.5 h-3.5" />
               3-Sec Zero-Password Signup
