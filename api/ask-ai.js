@@ -43,8 +43,8 @@ export default async function handler(req, res) {
 
     const langInstruction =
       lang === 'ta'
-        ? 'Reply strictly in simple, friendly spoken Tamil (2 to 3 short sentences max).'
-        : 'Reply in simple, farmer-friendly English (2 to 3 short sentences max). If the farmer writes in Tanglish, mirror warmly and clearly.';
+        ? 'Reply strictly in simple, friendly spoken Tamil (2 to 3 short sentences max). Use plain text only with NO markdown symbols (*, **, #, backticks).'
+        : 'Reply in simple, farmer-friendly English (2 to 3 short sentences max). If the farmer writes in Tanglish, mirror warmly and clearly. Use plain text only with NO markdown symbols (*, **, #, backticks).';
 
     const prompt = [
       'You are AgriSense AI, a helpful assistant for Tamil Nadu farmers specializing in post-harvest spoilage loss, storage decisions, market price risk, and transport delays.',
@@ -102,9 +102,18 @@ export default async function handler(req, res) {
       reply = data.text;
     }
 
+    const cleanReply = reply
+      .replace(/\*\*(.*?)\*\*/g, '$1')
+      .replace(/\*(.*?)\*/g, '$1')
+      .replace(/^#+\s*/gm, '')
+      .replace(/`([^`]*)`/g, '$1')
+      .replace(/^\s*[-•]\s+/gm, '• ')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+
     return res.status(200).json({
-      source: reply ? 'gemini_live' : 'local_fallback',
-      reply: reply ? reply.trim() : null,
+      source: cleanReply ? 'gemini_live' : 'local_fallback',
+      reply: cleanReply || null,
       model: 'gemini-flash-lite-latest',
     });
   } catch (err) {

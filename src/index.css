@@ -3,7 +3,7 @@
 @layer base {
   html, body, #root {
     min-height: 100%;
-    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-family: "Inter", "Noto Sans Tamil", "Segoe UI", system-ui, -apple-system, sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
 
