@@ -61,6 +61,12 @@ export const MapTab: React.FC<MapTabProps> = ({
   const [mode, setMode] = useState<MapMode>('real_mandis');
   const [selected, setSelected] = useState<MarketNode>(marketNodes[0]);
   const [filter, setFilter] = useState<'all' | 'mandi' | 'cold_storage' | 'buyer'>('all');
+  const [mandiKindFilter, setMandiKindFilter] = useState<
+    'all' | 'wholesale' | 'uzhavar_sandhai' | 'commodity_hub'
+  >('all');
+  const [osmKindFilter, setOsmKindFilter] = useState<
+    'all' | 'marketplace' | 'farm_shop' | 'greengrocer'
+  >('all');
 
   const [selectedRealMandi, setSelectedRealMandi] = useState<RealMandi>(REAL_TN_MANDIS[0]);
   const [mandiPrice, setMandiPrice] = useState<MlBackendResult | null>(null);
@@ -80,6 +86,16 @@ export const MapTab: React.FC<MapTabProps> = ({
       .map((m) => ({ ...m, distanceKm: haversineKm(farmLat, farmLng, m.lat, m.lng) }))
       .sort((a, b) => a.distanceKm - b.distanceKm);
   }, [farmLat, farmLng]);
+
+  const visibleRealMandis = useMemo(() => {
+    if (mandiKindFilter === 'all') return sortedRealMandis;
+    return sortedRealMandis.filter((m) => m.kind === mandiKindFilter);
+  }, [sortedRealMandis, mandiKindFilter]);
+
+  const visibleOsmPlaces = useMemo(() => {
+    if (osmKindFilter === 'all') return osmPlaces;
+    return osmPlaces.filter((p) => p.kind === osmKindFilter);
+  }, [osmPlaces, osmKindFilter]);
 
   useEffect(() => {
     setSelected(marketNodes.find((n) => n.type === 'cold_storage') ?? marketNodes[0]);
@@ -110,18 +126,18 @@ export const MapTab: React.FC<MapTabProps> = ({
     };
   }, [mode, selectedRealMandi?.id, activeCrop.id]);
 
-  const loadOsmMarkets = async () => {
+  const loadOsmMarkets = async (radiusMeters = 20000) => {
     setOsmLoading(true);
     setOsmError('');
     try {
-      const places = await fetchNearbyOsmMarkets(farmLat, farmLng, 15000);
+      const places = await fetchNearbyOsmMarkets(farmLat, farmLng, radiusMeters);
       setOsmPlaces(places);
       setSelectedOsm(places[0] ?? null);
       if (places.length === 0) {
         setOsmError(
           lang === 'ta'
-            ? '15 கி.மீ சுற்றளவில் OpenStreetMap சந்தைகள் கிடைக்கவில்லை. "21 TN மண்டிகள்" தாவலை பார்க்கவும்.'
-            : 'No mapped OpenStreetMap markets found within 15 km here. Try the 21 Real TN Mandis view!'
+            ? `${Math.round(radiusMeters / 1000)} கி.மீ சுற்றளவில் OpenStreetMap சந்தைகள் கிடைக்கவில்லை. "21 மண்டிகள்" தாவலை பார்க்கவும்.`
+            : `No mapped OpenStreetMap markets found within ${Math.round(radiusMeters / 1000)} km. Try widening scan or viewing Real Mandis.`
         );
       }
     } catch {
@@ -186,11 +202,28 @@ export const MapTab: React.FC<MapTabProps> = ({
 
     if (mode === 'real_mandis') {
       const bounds = L.latLngBounds([[farmLat, farmLng]]);
-      sortedRealMandis.forEach((m) => {
+      visibleRealMandis.forEach((m) => {
         bounds.extend([m.lat, m.lng]);
         const shortName = m.name.split(' ')[0];
-        const tag = m.kind === 'uzhavar_sandhai' ? 'US' : m.kind === 'commodity_hub' ? 'Hub' : 'Mandi';
         const isSel = selectedRealMandi?.id === m.id;
+        const pinKind =
+          m.kind === 'uzhavar_sandhai'
+            ? 'uzhavar_sandhai'
+            : m.kind === 'commodity_hub'
+            ? 'commodity_hub'
+            : 'real_mandi';
+        const lineColor =
+          m.kind === 'uzhavar_sandhai'
+            ? '#059669'
+            : m.kind === 'commodity_hub'
+            ? '#7C3AED'
+            : '#B45309';
+        const tag =
+          m.kind === 'uzhavar_sandhai'
+            ? '🧺 Sandhai'
+            : m.kind === 'commodity_hub'
+            ? '⭐ Hub'
+            : '🏛️ Mandi';
 
         if (isSel) {
           L.polyline(
@@ -198,14 +231,14 @@ export const MapTab: React.FC<MapTabProps> = ({
               [farmLat, farmLng],
               [m.lat, m.lng],
             ],
-            { color: '#B45309', weight: 3.5, dashArray: '6,5', opacity: 0.9 }
+            { color: lineColor, weight: 3.5, dashArray: '6,5', opacity: 0.9 }
           ).addTo(group);
         }
 
         const icon = L.divIcon({
           className: 'custom-agri-marker',
           html: buildMapPinHtml(
-            'real_mandi',
+            pinKind,
             lang === 'ta' ? m.nameTa.split(' ')[0] : shortName,
             isSel ? 'low' : 'medium',
             `${m.distanceKm}km · ${tag}`
@@ -216,31 +249,51 @@ export const MapTab: React.FC<MapTabProps> = ({
         const marker = L.marker([m.lat, m.lng], { icon }).addTo(group);
         marker.on('click', () => setSelectedRealMandi(m));
       });
-      map.fitBounds(bounds.pad(0.14), { maxZoom: 11 });
+      if (visibleRealMandis.length > 0) {
+        map.fitBounds(bounds.pad(0.14), { maxZoom: 11 });
+      }
       return;
     }
 
     if (mode === 'osm_live') {
       const bounds = L.latLngBounds([[farmLat, farmLng]]);
-      osmPlaces.forEach((p) => {
+      visibleOsmPlaces.forEach((p) => {
         bounds.extend([p.lat, p.lng]);
         const isSel = selectedOsm?.id === p.id;
+        const pinKind =
+          p.kind === 'marketplace'
+            ? 'osm_marketplace'
+            : p.kind === 'farm_shop'
+            ? 'osm_farm'
+            : 'osm_grocer';
+        const lineColor =
+          p.kind === 'marketplace'
+            ? '#4F46E5'
+            : p.kind === 'farm_shop'
+            ? '#0D9488'
+            : '#DB2777';
+        const tag =
+          p.kind === 'marketplace'
+            ? '🏪 Market'
+            : p.kind === 'farm_shop'
+            ? '🌱 Farm'
+            : '🛍️ Shop';
         if (isSel) {
           L.polyline(
             [
               [farmLat, farmLng],
               [p.lat, p.lng],
             ],
-            { color: '#4F46E5', weight: 3.2, dashArray: '5,5', opacity: 0.85 }
+            { color: lineColor, weight: 3.2, dashArray: '5,5', opacity: 0.85 }
           ).addTo(group);
         }
         const icon = L.divIcon({
           className: 'custom-agri-marker',
           html: buildMapPinHtml(
-            'osm_market',
+            pinKind,
             p.name.length > 14 ? `${p.name.slice(0, 13)}…` : p.name,
             'low',
-            `${p.distanceKm}km`
+            `${p.distanceKm}km · ${tag}`
           ),
           iconSize: [0, 0],
           iconAnchor: [0, 0],
@@ -248,7 +301,7 @@ export const MapTab: React.FC<MapTabProps> = ({
         const marker = L.marker([p.lat, p.lng], { icon }).addTo(group);
         marker.on('click', () => setSelectedOsm(p));
       });
-      if (osmPlaces.length > 0) {
+      if (visibleOsmPlaces.length > 0) {
         map.fitBounds(bounds.pad(0.18), { maxZoom: 14 });
       } else {
         map.setView([farmLat, farmLng], 12);
@@ -324,9 +377,9 @@ export const MapTab: React.FC<MapTabProps> = ({
     marketNodes,
     filter,
     selected,
-    sortedRealMandis,
+    visibleRealMandis,
     selectedRealMandi,
-    osmPlaces,
+    visibleOsmPlaces,
     selectedOsm,
     locationEnabled,
     userCoords,
@@ -410,6 +463,27 @@ export const MapTab: React.FC<MapTabProps> = ({
       </div>
 
       {/* Sub-controls per mode */}
+      {mode === 'real_mandis' && (
+        <div className="flex gap-1.5 overflow-x-auto pb-0.5">
+          {[
+            { id: 'all', label: lang === 'ta' ? 'அனைத்தும் (21)' : 'All (21)', active: 'bg-slate-900 text-white border-slate-900' },
+            { id: 'wholesale', label: lang === 'ta' ? '🏛️ மொத்த மண்டி' : '🏛️ Wholesale Mandi', active: 'bg-amber-700 text-white border-amber-700' },
+            { id: 'uzhavar_sandhai', label: lang === 'ta' ? '🧺 உழவர் சந்தை' : '🧺 Uzhavar Sandhai', active: 'bg-emerald-600 text-white border-emerald-600' },
+            { id: 'commodity_hub', label: lang === 'ta' ? '⭐ சிறப்பு மையம்' : '⭐ Commodity Hub', active: 'bg-violet-600 text-white border-violet-600' },
+          ].map((f) => (
+            <button
+              key={f.id}
+              onClick={() => setMandiKindFilter(f.id as typeof mandiKindFilter)}
+              className={`shrink-0 px-2.5 py-1.5 rounded-full text-[10.5px] font-extrabold border transition ${
+                mandiKindFilter === f.id ? f.active : 'bg-white text-slate-700 border-slate-200'
+              }`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+      )}
+
       {mode === 'routes' && (
         <div className="flex gap-1.5 overflow-x-auto pb-0.5">
           {[
@@ -434,20 +508,40 @@ export const MapTab: React.FC<MapTabProps> = ({
       )}
 
       {mode === 'osm_live' && (
-        <div className="flex items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2 text-[11px] font-bold text-indigo-900">
-          <span>
-            {lang === 'ta'
-              ? `15 கி.மீ சுற்றளவு: ${osmPlaces.length} உண்மையான சந்தைகள்`
-              : `OpenStreetMap Live (15 km): ${osmPlaces.length} real markets found`}
-          </span>
-          <button
-            onClick={() => void loadOsmMarkets()}
-            disabled={osmLoading}
-            className="inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1 rounded-lg text-[10px] font-extrabold shrink-0"
-          >
-            <RefreshCw className={`w-3 h-3 ${osmLoading ? 'animate-spin' : ''}`} />
-            {lang === 'ta' ? 'தேடு' : 'Scan'}
-          </button>
+        <div className="flex flex-col gap-1.5">
+          <div className="flex items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2 text-[11px] font-bold text-indigo-900">
+            <span>
+              {lang === 'ta'
+                ? `20 கி.மீ சுற்றளவு: ${osmPlaces.length} உண்மையான இடங்கள்`
+                : `OSM Live (20 km): ${osmPlaces.length} real places`}
+            </span>
+            <button
+              onClick={() => void loadOsmMarkets(20000)}
+              disabled={osmLoading}
+              className="inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 py-1 rounded-lg text-[10px] font-extrabold shrink-0"
+            >
+              <RefreshCw className={`w-3 h-3 ${osmLoading ? 'animate-spin' : ''}`} />
+              {lang === 'ta' ? 'தேடு' : 'Scan'}
+            </button>
+          </div>
+          <div className="flex gap-1.5 overflow-x-auto pb-0.5">
+            {[
+              { id: 'all', label: lang === 'ta' ? 'அனைத்தும்' : 'All', active: 'bg-slate-900 text-white border-slate-900' },
+              { id: 'marketplace', label: lang === 'ta' ? '🏪 பொது சந்தை' : '🏪 Marketplace', active: 'bg-indigo-600 text-white border-indigo-600' },
+              { id: 'farm_shop', label: lang === 'ta' ? '🌱 பண்ணை கடை' : '🌱 Farm Shop', active: 'bg-teal-600 text-white border-teal-600' },
+              { id: 'greengrocer', label: lang === 'ta' ? '🛍️ காய்கறி கடை' : '🛍️ Veg Shop', active: 'bg-pink-600 text-white border-pink-600' },
+            ].map((f) => (
+              <button
+                key={f.id}
+                onClick={() => setOsmKindFilter(f.id as typeof osmKindFilter)}
+                className={`shrink-0 px-2.5 py-1.5 rounded-full text-[10.5px] font-extrabold border transition ${
+                  osmKindFilter === f.id ? f.active : 'bg-white text-slate-700 border-slate-200'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
         </div>
       )}
 
@@ -458,18 +552,26 @@ export const MapTab: React.FC<MapTabProps> = ({
           {mode === 'real_mandis' ? (
             <>
               <span className="text-amber-800">
-                🏛️ {lang === 'ta' ? '21 உண்மையான TN மண்டிகள்' : '21 Verified TN Mandis'}
+                🏛️ {lang === 'ta' ? 'மண்டி' : 'Mandi'}
               </span>
-              <span className="text-emerald-800">
-                {lang === 'ta' ? 'GPS சரிபார்க்கப்பட்டது' : 'Real GPS Coordinates'}
+              <span className="text-emerald-700">
+                🧺 {lang === 'ta' ? 'உழவர் சந்தை' : 'Sandhai'}
+              </span>
+              <span className="text-violet-700">
+                ⭐ {lang === 'ta' ? 'சிறப்பு மையம்' : 'Hub'}
               </span>
             </>
           ) : mode === 'osm_live' ? (
             <>
               <span className="text-indigo-700">
-                📍 {lang === 'ta' ? 'நேரடி OpenStreetMap சந்தை' : 'Live OSM Market / Farm Shop'}
+                🏪 {lang === 'ta' ? 'சந்தை' : 'Market'}
               </span>
-              <span className="text-slate-600">Overpass API</span>
+              <span className="text-teal-700">
+                🌱 {lang === 'ta' ? 'பண்ணை' : 'Farm'}
+              </span>
+              <span className="text-pink-700">
+                🛍️ {lang === 'ta' ? 'காய்கறி கடை' : 'Veg Shop'}
+              </span>
             </>
           ) : (
             <>
@@ -506,18 +608,26 @@ export const MapTab: React.FC<MapTabProps> = ({
                     </p>
                   </div>
                 </div>
-                <span className="text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 whitespace-nowrap shrink-0">
+                <span
+                  className={`text-[9.5px] font-extrabold px-2 py-0.5 rounded-full border whitespace-nowrap shrink-0 ${
+                    selectedRealMandi.kind === 'uzhavar_sandhai'
+                      ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+                      : selectedRealMandi.kind === 'commodity_hub'
+                      ? 'bg-violet-100 text-violet-900 border-violet-300'
+                      : 'bg-amber-100 text-amber-900 border-amber-300'
+                  }`}
+                >
                   {selectedRealMandi.kind === 'uzhavar_sandhai'
                     ? lang === 'ta'
-                      ? 'உழவர் சந்தை'
-                      : 'Uzhavar Sandhai'
+                      ? '🧺 உழவர் சந்தை'
+                      : '🧺 Uzhavar Sandhai'
                     : selectedRealMandi.kind === 'commodity_hub'
                     ? lang === 'ta'
-                      ? 'சிறப்பு மையம்'
-                      : 'Commodity Hub'
+                      ? '⭐ சிறப்பு மையம்'
+                      : '⭐ Commodity Hub'
                     : lang === 'ta'
-                    ? 'மொத்த சந்தை'
-                    : 'Wholesale'}
+                    ? '🏛️ மொத்த மண்டி'
+                    : '🏛️ Wholesale Mandi'}
                 </span>
               </div>
 
@@ -572,25 +682,42 @@ export const MapTab: React.FC<MapTabProps> = ({
           )}
 
           <div className="flex flex-col gap-1.5">
-            {sortedRealMandis.slice(0, 12).map((m) => (
+            {visibleRealMandis.slice(0, 14).map((m) => (
               <button
                 key={m.id}
                 onClick={() => setSelectedRealMandi(m)}
                 className={`w-full text-left bg-white rounded-xl px-3 py-2 border flex items-center justify-between text-xs transition ${
                   selectedRealMandi?.id === m.id
-                    ? 'border-amber-600 bg-amber-50/50 shadow-sm'
+                    ? m.kind === 'uzhavar_sandhai'
+                      ? 'border-emerald-600 bg-emerald-50/50 shadow-sm'
+                      : m.kind === 'commodity_hub'
+                      ? 'border-violet-600 bg-violet-50/50 shadow-sm'
+                      : 'border-amber-600 bg-amber-50/50 shadow-sm'
                     : 'border-slate-200'
                 }`}
               >
-                <div className="min-w-0 pr-2">
-                  <div className="font-bold text-slate-900 truncate">
-                    {lang === 'ta' ? m.nameTa : m.name}
-                  </div>
-                  <div className="text-[10px] font-semibold text-slate-500 truncate">
-                    {m.districtName} • {m.specialty[lang]}
+                <div className="flex items-center gap-2 min-w-0 pr-2">
+                  <span
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center text-sm shrink-0 ${
+                      m.kind === 'uzhavar_sandhai'
+                        ? 'bg-emerald-100'
+                        : m.kind === 'commodity_hub'
+                        ? 'bg-violet-100'
+                        : 'bg-amber-100'
+                    }`}
+                  >
+                    {m.kind === 'uzhavar_sandhai' ? '🧺' : m.kind === 'commodity_hub' ? '⭐' : '🏛️'}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="font-bold text-slate-900 truncate">
+                      {lang === 'ta' ? m.nameTa : m.name}
+                    </div>
+                    <div className="text-[10px] font-semibold text-slate-500 truncate">
+                      {m.districtName} • {m.specialty[lang]}
+                    </div>
                   </div>
                 </div>
-                <span className="font-extrabold text-amber-800 shrink-0">
+                <span className="font-extrabold text-slate-700 shrink-0">
                   {m.distanceKm} {lang === 'ta' ? 'கி.மீ' : 'km'}
                 </span>
               </button>
@@ -642,18 +769,35 @@ export const MapTab: React.FC<MapTabProps> = ({
               </a>
             </div>
           )}
-          {osmPlaces.map((p) => (
+          {visibleOsmPlaces.map((p) => (
             <button
               key={p.id}
               onClick={() => setSelectedOsm(p)}
               className={`w-full text-left bg-white rounded-xl px-3 py-2 border flex items-center justify-between text-xs transition ${
                 selectedOsm?.id === p.id
-                  ? 'border-indigo-600 bg-indigo-50/40 shadow-sm'
+                  ? p.kind === 'marketplace'
+                    ? 'border-indigo-600 bg-indigo-50/40 shadow-sm'
+                    : p.kind === 'farm_shop'
+                    ? 'border-teal-600 bg-teal-50/40 shadow-sm'
+                    : 'border-pink-600 bg-pink-50/40 shadow-sm'
                   : 'border-slate-200'
               }`}
             >
-              <span className="font-bold text-slate-900 truncate pr-2">{p.name}</span>
-              <span className="font-extrabold text-indigo-700 shrink-0">
+              <div className="flex items-center gap-2 min-w-0 pr-2">
+                <span
+                  className={`w-7 h-7 rounded-lg flex items-center justify-center text-sm shrink-0 ${
+                    p.kind === 'marketplace'
+                      ? 'bg-indigo-100'
+                      : p.kind === 'farm_shop'
+                      ? 'bg-teal-100'
+                      : 'bg-pink-100'
+                  }`}
+                >
+                  {p.kind === 'marketplace' ? '🏪' : p.kind === 'farm_shop' ? '🌱' : '🛍️'}
+                </span>
+                <span className="font-bold text-slate-900 truncate">{p.name}</span>
+              </div>
+              <span className="font-extrabold text-slate-700 shrink-0">
                 {p.distanceKm} {lang === 'ta' ? 'கி.மீ' : 'km'}
               </span>
             </button>

@@ -287,16 +287,16 @@ export function getPrimaryRealMandiForDistrict(districtId: string): RealMandi | 
 export async function fetchNearbyOsmMarkets(
   lat: number,
   lng: number,
-  radiusMeters = 15000
+  radiusMeters = 20000
 ): Promise<OsmMarketPlace[]> {
-  const query = `[out:json][timeout:12];(
+  const query = `[out:json][timeout:14];(
     nwr["amenity"="marketplace"](around:${radiusMeters},${lat},${lng});
     nwr["shop"="farm"](around:${radiusMeters},${lat},${lng});
     nwr["shop"="greengrocer"](around:${radiusMeters},${lat},${lng});
-  );out center 25;`;
+  );out center 35;`;
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 14000);
+  const timeout = setTimeout(() => controller.abort(), 16000);
   try {
     const url = `https://overpass-api.de/api/interpreter?data=${encodeURIComponent(query)}`;
     const res = await fetch(url, {
@@ -317,7 +317,7 @@ export async function fetchNearbyOsmMarkets(
       if (typeof pLat !== 'number' || typeof pLng !== 'number') continue;
 
       const tags = el.tags || {};
-      const name = String(tags['name:en'] || tags.name || '').trim();
+      const name = String(tags['name:en'] || tags.name || tags['name:ta'] || '').trim();
       if (!name) continue;
 
       const key = `${name.toLowerCase()}-${pLat.toFixed(3)}-${pLng.toFixed(3)}`;

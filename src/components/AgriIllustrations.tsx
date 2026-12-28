@@ -209,7 +209,18 @@ export const VoiceHeroIllustration: React.FC<IconProps> = ({ className = 'w-full
 
 /** Compact friendly illustrated HTML pin for Leaflet map markers */
 export function buildMapPinHtml(
-  kind: 'farmer' | 'mandi' | 'cold_storage' | 'buyer' | 'fpo' | 'real_mandi' | 'osm_market',
+  kind:
+    | 'farmer'
+    | 'mandi'
+    | 'cold_storage'
+    | 'buyer'
+    | 'fpo'
+    | 'real_mandi'
+    | 'uzhavar_sandhai'
+    | 'commodity_hub'
+    | 'osm_marketplace'
+    | 'osm_farm'
+    | 'osm_grocer',
   label: string,
   risk: RiskLevel,
   subLabel?: string
@@ -245,10 +256,30 @@ export function buildMapPinHtml(
       border: '#FEF08A',
       svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M2 10L5 4H19L22 10H2Z" fill="#FEF08A"/><path d="M4 10V20H20V10" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/><path d="M9.5 20V14H14.5V20" fill="#FFFFFF"/></svg>`,
     },
-    osm_market: {
+    uzhavar_sandhai: {
+      bg: '#059669',
+      border: '#BBF7D0',
+      svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 10H20L18.5 19H5.5L4 10Z" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><path d="M8 10L10.5 5M16 10L13.5 5" stroke="#BBF7D0" stroke-width="2.2" stroke-linecap="round"/><path d="M9 14H15" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+    },
+    commodity_hub: {
+      bg: '#7C3AED',
+      border: '#E9D5FF',
+      svg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3L14.8 8.7L21 9.6L16.5 14L17.6 20.2L12 17.2L6.4 20.2L7.5 14L3 9.6L9.2 8.7L12 3Z" fill="#FEF08A" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"/></svg>`,
+    },
+    osm_marketplace: {
       bg: '#4F46E5',
       border: '#E0E7FF',
-      svg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z" stroke="#FFFFFF" stroke-width="2.2" fill="rgba(255,255,255,0.2)"/><circle cx="12" cy="9.5" r="2.4" fill="#FFFFFF"/></svg>`,
+      svg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M3 9L5 4H19L21 9C21 10.6 19.8 11.8 18.2 11.8C16.9 11.8 15.8 11 15.5 9.8C15.1 11 14 11.8 12.8 11.8C11.5 11.8 10.4 11 10.1 9.8C9.7 11 8.7 11.8 7.4 11.8C5.8 11.8 3 10.6 3 9Z" fill="#FFFFFF"/><path d="M5 12V20H19V12" stroke="#E0E7FF" stroke-width="2" stroke-linecap="round"/></svg>`,
+    },
+    osm_farm: {
+      bg: '#0D9488',
+      border: '#CCFBF1',
+      svg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 20V11" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/><path d="M12 13C8 12.5 5.5 9.5 5.5 5.5C9.5 5.5 12 8.5 12 13Z" fill="#A7F3D0"/><path d="M12 11C16 10.5 18.5 7.5 18.5 3.5C14.5 3.5 12 6.5 12 11Z" fill="#FFFFFF"/></svg>`,
+    },
+    osm_grocer: {
+      bg: '#DB2777',
+      border: '#FBCFE8',
+      svg: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M6 8H18L19 20H5L6 8Z" fill="#FFFFFF" fill-opacity="0.22" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/><path d="M9 8V6.5A3 3 0 0 1 15 6.5V8" stroke="#FBCFE8" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="14" r="2.2" fill="#FEF08A"/></svg>`,
     },
   };
 
