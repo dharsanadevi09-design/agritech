@@ -4,8 +4,6 @@
 
 Built for AgriTech Hackathon **Problem Statement 04: Supply-Chain Loss and Price-Risk Forecasting**.
 
-![AgriSense AI — Statement 04 Overview](./statement_04_infographic.png)
-
 ## Architecture
 
 ```
