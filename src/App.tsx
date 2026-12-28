@@ -112,21 +112,30 @@ export default function App() {
     };
   }, [district.id]);
 
-  // Fetch real live Agmarknet mandi price whenever district or crop changes
+  // Reset live price immediately when crop or district changes so stale prices can NEVER leak across crops!
   useEffect(() => {
     let active = true;
+    setLiveMandi({ source: 'estimated', cropId: input.cropId, district: district.name, modalPriceKg: null });
     backendApi.fetchLiveMandiPrice(district, input.cropId).then((res) => {
       if (!active) return;
-      setLiveMandi(res);
+      setLiveMandi({ ...res, cropId: input.cropId, district: district.name });
     });
     return () => {
       active = false;
     };
   }, [district.id, input.cropId]);
 
+  // Only trust liveMandi when it matches the CURRENT crop AND district!
+  const activeLivePriceKg =
+    liveMandi.source === 'live_agmarknet' &&
+    liveMandi.cropId === input.cropId &&
+    liveMandi.district === district.name
+      ? liveMandi.modalPriceKg
+      : null;
+
   const { marketNodes, forecast } = useMemo(
-    () => backendApi.computeForecast(input, district),
-    [input, district]
+    () => backendApi.computeForecast(input, district, activeLivePriceKg),
+    [input, district, activeLivePriceKg]
   );
 
   const showToast = (msg: string) => {
@@ -188,12 +197,19 @@ export default function App() {
     if (cmd.switchMode) setViewMode(cmd.switchMode);
     if (cmd.switchTab) setTab(cmd.switchTab);
 
-    const { forecast: fresh } = backendApi.computeForecast(mergedInput, nextDistrict);
+    // Fetch FRESH live mandi price for the EXACT asked crop & district BEFORE computing forecast or calling Gemini!
+    const freshMandi = await backendApi.fetchLiveMandiPrice(nextDistrict, mergedInput.cropId);
+    const matchedLiveKg =
+      freshMandi.source === 'live_agmarknet' && freshMandi.modalPriceKg
+        ? freshMandi.modalPriceKg
+        : null;
+    setLiveMandi({ ...freshMandi, cropId: mergedInput.cropId, district: nextDistrict.name });
+
+    const { forecast: fresh } = backendApi.computeForecast(mergedInput, nextDistrict, matchedLiveKg);
     const cropInfo = CROPS[mergedInput.cropId];
     const localRate =
-      liveMandi.source === 'live_agmarknet' && liveMandi.modalPriceKg
-        ? liveMandi.modalPriceKg
-        : Math.round(cropInfo.basePriceKg * nextDistrict.priceMultiplier);
+      matchedLiveKg ?? Math.round(cropInfo.basePriceKg * nextDistrict.priceMultiplier);
+    const rateLabel = matchedLiveKg ? 'Live Agmarknet Govt Mandi' : 'Estimated Baseline';
 
     // Try real Google Gemini API via /api/ask-ai (safe Vercel serverless route!)
     const gemini = await backendApi.askGeminiAI({
@@ -204,7 +220,7 @@ export default function App() {
       crates: mergedInput.crates,
       kg: fresh.totalKg,
       localRateKg: localRate,
-      rateSource: liveMandi.source === 'live_agmarknet' ? 'Live Agmarknet Govt Mandi' : 'Estimated Baseline',
+      rateSource: rateLabel,
       tempC: mergedInput.ambientTempC,
       humidityPct: mergedInput.humidityPct,
       bestPlan: fresh.winner.title.en,
@@ -230,13 +246,13 @@ export default function App() {
     } else if (cmd.intent === 'district') {
       reply =
         nextLang === 'ta'
-          ? `${nextDistrict.nameTa} மாவட்டத்திற்கு மாற்றியாச்சு! இன்றைய மண்டி விலை ₹${localRate}/கிலோ. சிறந்த வழி: ${fresh.winner.title.ta} (~₹${fresh.winner.expectedNet.toLocaleString('en-IN')}).`
-          : `Switched to ${nextDistrict.name}! Today's rate is ₹${localRate}/kg at ${nextDistrict.localMandiName}. Best plan: ${fresh.winner.title.en} (~₹${fresh.winner.expectedNet.toLocaleString('en-IN')}).`;
+          ? `${nextDistrict.nameTa} மாவட்டத்திற்கு மாற்றியாச்சு! ${cropInfo.name.ta} விலை ₹${localRate}/கிலோ (${matchedLiveKg ? 'Live' : 'Estimated'}). சிறந்த வழி: ${fresh.winner.title.ta} (~₹${fresh.winner.expectedNet.toLocaleString('en-IN')}).`
+          : `Switched to ${nextDistrict.name}! ${cropInfo.name.en} rate is ₹${localRate}/kg (${matchedLiveKg ? 'Live Agmarknet' : 'Estimated'}) at ${nextDistrict.localMandiName}. Best plan: ${fresh.winner.title.en} (~₹${fresh.winner.expectedNet.toLocaleString('en-IN')}).`;
     } else if (cmd.intent === 'price_query') {
       reply =
         nextLang === 'ta'
-          ? `${nextDistrict.nameTa} மண்டியில் இன்றைய விலை ~₹${localRate}/கிலோ (${liveMandi.source === 'live_agmarknet' ? 'Live' : 'Estimated'}). ${fresh.headlineAdvice.ta}`
-          : `In ${nextDistrict.name}, today's rate is ~₹${localRate}/kg (${liveMandi.source === 'live_agmarknet' ? 'Live Agmarknet' : 'Estimated'}). ${fresh.headlineAdvice.en}`;
+          ? `${nextDistrict.nameTa} மண்டியில் ${cropInfo.name.ta} விலை ~₹${localRate}/கிலோ (${matchedLiveKg ? 'Live' : 'Estimated'}). ${fresh.headlineAdvice.ta}`
+          : `In ${nextDistrict.name}, ${cropInfo.name.en} rate is ~₹${localRate}/kg (${matchedLiveKg ? 'Live Agmarknet' : 'Estimated'}). ${fresh.headlineAdvice.en}`;
     } else if (cmd.intent === 'loss_query') {
       reply =
         nextLang === 'ta'
@@ -420,6 +436,7 @@ export default function App() {
               district={district}
               weather={weather}
               liveMandi={liveMandi}
+              activeCropId={input.cropId}
               forecast={forecast}
               history={history}
               lang={lang}

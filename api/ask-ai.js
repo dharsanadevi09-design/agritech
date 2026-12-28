@@ -49,8 +49,11 @@ export default async function handler(req, res) {
     const prompt = [
       'You are AgriSense AI, a helpful assistant for Tamil Nadu farmers specializing in post-harvest spoilage loss, storage decisions, market price risk, and transport delays.',
       langInstruction,
-      'Always be honest about uncertainty and never invent fake live prices beyond the provided context.',
-      `Current live context: District=${district}, Crop=${crop}, Quantity=${crates} crates (${kg} kg), Mandi rate=Rs.${localRateKg}/kg (${rateSource}), Weather=${tempC}C / ${humidityPct}% humidity, Recommended Plan=${bestPlan} (est. net Rs.${bestNet}), Avoid=${worstPlan} (~${worstLostCrates} crates rot risk), Top Bottleneck=${topRisk}.`,
+      'IMPORTANT HONESTY RULES:',
+      '- Always quote the EXACT mandi rate provided below (Rs.' + localRateKg + '/kg for ' + crop + ' in ' + district + ').',
+      '- Explicitly label whether that price is Live Agmarknet wholesale data or an Estimated baseline.',
+      '- Remind the user briefly if wholesale mandi rate differs from local retail shop price.',
+      `Verified context for THIS crop & district: District=${district}, Crop=${crop}, Quantity=${crates} crates (${kg} kg), Wholesale Mandi Rate=Rs.${localRateKg}/kg (${rateSource}), Weather=${tempC}C / ${humidityPct}% humidity, Recommended Plan=${bestPlan} (est. net Rs.${bestNet}), Avoid=${worstPlan} (~${worstLostCrates} crates rot risk), Top Bottleneck=${topRisk}.`,
       `Farmer question: ${question}`,
     ].join('\n');
 

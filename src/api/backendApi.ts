@@ -13,6 +13,8 @@ import { runAgriSenseForecast } from '../engine/aiEngine';
 
 export interface LiveMandiPrice {
   source: 'live_agmarknet' | 'estimated';
+  cropId?: CropId;
+  district?: string;
   modalPriceKg: number | null;
   minPriceKg?: number;
   maxPriceKg?: number;
@@ -147,9 +149,18 @@ export const backendApi = {
     }
   },
 
-  computeForecast(input: HarvestInput, district: DistrictInfo) {
+  computeForecast(
+    input: HarvestInput,
+    district: DistrictInfo,
+    liveModalPriceKg?: number | null
+  ) {
     const marketNodes = buildMarketNodesForDistrict(district, input.cropId, input.transportDelayHours);
-    const forecast: ForecastOutput = runAgriSenseForecast(input, district, marketNodes);
+    const forecast: ForecastOutput = runAgriSenseForecast(
+      input,
+      district,
+      marketNodes,
+      liveModalPriceKg
+    );
     return { marketNodes, forecast };
   },
 

@@ -129,7 +129,7 @@ export const CROPS: Record<CropId, CropInfo> = {
     name: { en: 'Apple', ta: 'ஆப்பிள்' },
     tanglish: ['apple', 'aappil', 'ஆப்பிள்'],
     emoji: '🍎', crateKg: 18, unitLabel: { en: 'boxes', ta: 'பெட்டி' },
-    basePriceKg: 135, idealTempC: 2, shelfLifeAmbientDays: 18, shelfLifeColdDays: 90,
+    basePriceKg: 170, idealTempC: 2, shelfLifeAmbientDays: 18, shelfLifeColdDays: 90,
     q10Perishability: 0.85, priceVolatility: 0.17, coldStoreCostPerKgPerDay: 0.25,
     color: '#DC2626', season: 'Winter', rating: 4.8, ratedCount: 230, badge: 'Cold Safe',
     description: { en: 'High value crate — steady urban retail margin.', ta: 'அதிக விலை பழம் — நகர சந்தையில் நிலையான லாபம்.' },

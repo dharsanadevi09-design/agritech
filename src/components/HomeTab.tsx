@@ -17,6 +17,7 @@ import {
 } from './AgriIllustrations';
 import {
   AppTab,
+  CropId,
   DistrictInfo,
   FarmerProfile,
   ForecastOutput,
@@ -35,6 +36,7 @@ interface HomeTabProps {
   district: DistrictInfo;
   weather: WeatherLive;
   liveMandi: LiveMandiPrice;
+  activeCropId: CropId;
   forecast: ForecastOutput;
   history: SaleHistoryItem[];
   lang: Language;
@@ -47,6 +49,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
   district,
   weather,
   liveMandi,
+  activeCropId,
   forecast,
   history,
   lang,
@@ -54,7 +57,12 @@ export const HomeTab: React.FC<HomeTabProps> = ({
   onOpenVoice,
 }) => {
   const t = UI_TEXT[lang];
-  const crop = CROPS[farmer.mainCrop];
+  const crop = CROPS[activeCropId];
+  const isLiveForCrop =
+    liveMandi.source === 'live_agmarknet' &&
+    liveMandi.cropId === activeCropId &&
+    liveMandi.district === district.name &&
+    Boolean(liveMandi.modalPriceKg);
   const totalSaved = calculateTotalSavedRecursive(history);
   const heatHigh = weather.tempC >= 32;
 
@@ -229,20 +237,24 @@ export const HomeTab: React.FC<HomeTabProps> = ({
           <TrendingUp className="w-5 h-5 text-emerald-400 shrink-0" />
           <div className="min-w-0">
             <div className="text-[10.5px] text-slate-300 font-semibold flex items-center gap-1.5 flex-wrap">
-              <span className="truncate">{liveMandi.marketName || district.localMandiName}</span>
+              <span className="truncate">
+                {isLiveForCrop && liveMandi.marketName
+                  ? liveMandi.marketName
+                  : district.localMandiName}
+              </span>
               <span
                 className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded-full ${
-                  liveMandi.source === 'live_agmarknet'
+                  isLiveForCrop
                     ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/40'
                     : 'bg-amber-400/20 text-amber-300 border border-amber-300/30'
                 }`}
               >
-                {liveMandi.source === 'live_agmarknet' ? 'LIVE' : 'EST.'}
+                {isLiveForCrop ? 'LIVE' : 'EST.'}
               </span>
             </div>
             <div className="text-sm font-extrabold truncate">
               {crop.emoji} {crop.name[lang]}: ₹
-              {liveMandi.source === 'live_agmarknet' && liveMandi.modalPriceKg
+              {isLiveForCrop && liveMandi.modalPriceKg
                 ? liveMandi.modalPriceKg
                 : Math.round(crop.basePriceKg * district.priceMultiplier)}
               /kg today

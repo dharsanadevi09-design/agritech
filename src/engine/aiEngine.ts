@@ -135,7 +135,8 @@ export function calculateTotalSavedRecursive(
 export function runAgriSenseForecast(
   input: HarvestInput,
   district: DistrictInfo,
-  marketNodes: MarketNode[]
+  marketNodes: MarketNode[],
+  liveModalPriceKg?: number | null
 ): ForecastOutput {
   const crop = CROPS[input.cropId];
   const totalKg = Math.round(input.crates * crop.crateKg);
@@ -170,7 +171,11 @@ export function runAgriSenseForecast(
   const spoilageCurve = buildSpoilageCurveRecursive(0, holdDays, ambRate, coldRate, transitLossPct);
 
   // 3. Price-Risk Fan Chart via Linear Recursion (Past 3 days + Next holdDays forecast with P10/P50/P90)
-  const todayBasePrice = Math.round(crop.basePriceKg * district.priceMultiplier);
+  // Always prefer verified live Agmarknet price for THIS exact crop & district when available!
+  const todayBasePrice =
+    liveModalPriceKg && liveModalPriceKg > 0
+      ? Math.round(liveModalPriceKg)
+      : Math.round(crop.basePriceKg * district.priceMultiplier);
   // Arrival surge pushes price down; shortage pushes price up
   const arrivalEffect = -((input.arrivalSurgePct - 6) / 100) * 0.55;
   // When arrival pressure eases after harvest week, prices typically rebound
