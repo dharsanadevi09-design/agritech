@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
-import { Mic, Volume2, VolumeX, Sparkles, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Mic, MicOff, Volume2, VolumeX, Sparkles, X, Send, RotateCcw } from 'lucide-react';
 import { AppTab, CropInfo, DistrictInfo, Language, ViewMode } from '../types';
-import { speakText, stopSpeaking } from '../services/speech';
+import { speakText, startVoiceCapture, stopSpeaking } from '../services/speech';
 
 export interface AiPromptItem {
   id: string;
@@ -9,13 +9,21 @@ export interface AiPromptItem {
   chips: { label: { en: string; ta: string }; command: string }[];
 }
 
+export interface ChatTurn {
+  role: 'ai' | 'user';
+  text: string;
+  source?: 'gemini_live' | 'local';
+}
+
 interface AiGuideBarProps {
   prompt: AiPromptItem;
   lang: Language;
   autoSpeak: boolean;
   onToggleAutoSpeak: () => void;
-  onQuickAnswer: (command: string) => void;
-  onOpenMic: () => void;
+  onUserReply: (
+    message: string
+  ) => Promise<{ reply: string; source: 'gemini_live' | 'local'; reason?: string }>;
+  onOpenFullVoice: () => void;
 }
 
 export function buildContextualPrompt(
@@ -137,34 +145,122 @@ export function buildContextualPrompt(
   }
 }
 
+/**
+ * Passive-until-replied AI Guide Bar:
+ * - Asks a friendly question on each page.
+ * - If the user DOES NOT respond: does NOTHING (quiet, zero nagging).
+ * - If the user DOES respond (via chip, inline mic, or inline text):
+ *   continues the live multi-turn conversation right inside this card!
+ */
 export const AiGuideBar: React.FC<AiGuideBarProps> = ({
   prompt,
   lang,
   autoSpeak,
   onToggleAutoSpeak,
-  onQuickAnswer,
-  onOpenMic,
+  onUserReply,
+  onOpenFullVoice,
 }) => {
   const [hiddenId, setHiddenId] = useState('');
   const [speaking, setSpeaking] = useState(false);
+  const [turns, setTurns] = useState<ChatTurn[]>([]);
+  const [showInput, setShowInput] = useState(false);
+  const [draft, setDraft] = useState('');
+  const [thinking, setThinking] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [micNote, setMicNote] = useState('');
+  const stopRef = useRef<(() => void) | null>(null);
+  const latestDraftRef = useRef('');
+  const threadEndRef = useRef<HTMLDivElement | null>(null);
 
-  // Reset hidden state when moving to a new page/context
+  useEffect(() => {
+    latestDraftRef.current = draft;
+  }, [draft]);
+
+  // Reset cleanly on new page context (only starts quiet — never auto-replies!)
   useEffect(() => {
     setHiddenId('');
+    setTurns([]);
+    setShowInput(false);
+    setDraft('');
+    setMicNote('');
+    if (listening) {
+      stopRef.current?.();
+      setListening(false);
+    }
   }, [prompt.id]);
+
+  // Smoothly scroll conversation thread to latest reply when chatting
+  useEffect(() => {
+    if (turns.length > 0) {
+      threadEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [turns.length, thinking]);
 
   if (hiddenId === prompt.id) return null;
 
   const handleReplay = () => {
+    const textToSpeak = turns.length > 0 ? turns[turns.length - 1].text : prompt.question[lang];
     setSpeaking(true);
-    speakText(prompt.question[lang], lang, () => setSpeaking(false));
+    speakText(textToSpeak, lang, () => setSpeaking(false));
   };
+
+  const sendReply = async (rawMessage: string) => {
+    const clean = rawMessage.trim();
+    if (!clean || thinking) return;
+
+    setDraft('');
+    setMicNote('');
+    setShowInput(true);
+    setTurns((prev) => [...prev, { role: 'user', text: clean }]);
+    setThinking(true);
+
+    try {
+      const result = await onUserReply(clean);
+      const replyText = result.reply
+        .replace(/\*\*(.*?)\*\*/g, '$1')
+        .replace(/\*(.*?)\*/g, '$1')
+        .replace(/^#+\s*/gm, '')
+        .replace(/`([^`]*)`/g, '$1')
+        .trim();
+
+      setTurns((prev) => [...prev, { role: 'ai', text: replyText, source: result.source }]);
+    } finally {
+      setThinking(false);
+    }
+  };
+
+  const toggleInlineMic = () => {
+    if (listening) {
+      stopRef.current?.();
+      setListening(false);
+      return;
+    }
+    setShowInput(true);
+    setMicNote('');
+    setDraft('');
+    setListening(true);
+    stopRef.current = startVoiceCapture(
+      lang,
+      (transcript) => setDraft(transcript),
+      () => {
+        setListening(false);
+        stopRef.current = null;
+        if (latestDraftRef.current.trim().length > 1) {
+          void sendReply(latestDraftRef.current);
+        }
+      },
+      (errMsg) => setMicNote(errMsg)
+    );
+  };
+
+  const inConversation = turns.length > 0 || showInput;
 
   return (
     <div
       key={prompt.id}
       className="bg-white/95 border-2 border-emerald-300/90 rounded-2xl p-2.5 shadow-sm flex flex-col gap-2 screen-enter mb-3"
     >
+      {/* Header + 1st Question */}
       <div className="flex items-start gap-2">
         <img
           src="/app-icon-192.png"
@@ -181,10 +277,25 @@ export const AiGuideBar: React.FC<AiGuideBarProps> = ({
               {speaking && <span className="text-emerald-600 animate-pulse">• Speaking</span>}
             </span>
             <div className="flex items-center gap-1 shrink-0">
+              {inConversation && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setTurns([]);
+                    setShowInput(false);
+                    setDraft('');
+                    setMicNote('');
+                  }}
+                  title="Reset chat"
+                  className="w-6 h-6 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200 flex items-center justify-center"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={handleReplay}
-                title="Replay question"
+                title="Hear question"
                 className="text-[9.5px] font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-full"
               >
                 {lang === 'ta' ? 'கேள்' : 'Hear'}
@@ -201,7 +312,7 @@ export const AiGuideBar: React.FC<AiGuideBarProps> = ({
                     handleReplay();
                   }
                 }}
-                title={autoSpeak ? 'Auto voice ON (tap to mute)' : 'Auto voice OFF (tap to enable)'}
+                title={autoSpeak ? 'Auto voice ON (tap to mute)' : 'Auto voice OFF'}
                 className={`h-6 px-2 rounded-full flex items-center gap-1 text-[9.5px] font-extrabold transition ${
                   autoSpeak
                     ? 'bg-emerald-600 text-white'
@@ -213,8 +324,11 @@ export const AiGuideBar: React.FC<AiGuideBarProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => setHiddenId(prompt.id)}
-                title="Hide tip"
+                onClick={() => {
+                  stopSpeaking();
+                  setHiddenId(prompt.id);
+                }}
+                title="Dismiss"
                 className="w-6 h-6 rounded-full bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center"
               >
                 <X className="w-3 h-3" />
@@ -227,26 +341,139 @@ export const AiGuideBar: React.FC<AiGuideBarProps> = ({
         </div>
       </div>
 
-      {/* Instant 1-Tap Farmer Reply Chips + Voice Mic */}
+      {/* Multi-turn Conversation Thread — ONLY opens if user actually replies! */}
+      {turns.length > 0 && (
+        <div className="max-h-44 overflow-y-auto flex flex-col gap-1.5 bg-[#F4F9F5] border border-emerald-100 rounded-xl p-2">
+          {turns.map((turn, idx) => (
+            <div
+              key={idx}
+              className={`flex ${turn.role === 'user' ? 'justify-end' : 'justify-start'}`}
+            >
+              <div
+                className={`max-w-[88%] rounded-2xl px-3 py-1.5 text-[12px] font-semibold leading-relaxed whitespace-pre-line break-words ${
+                  turn.role === 'user'
+                    ? 'bg-[#123526] text-white rounded-br-sm'
+                    : 'bg-white text-slate-900 border border-emerald-200 rounded-bl-sm shadow-sm'
+                }`}
+              >
+                {turn.role === 'ai' && turn.source === 'gemini_live' && (
+                  <span className="block text-[9px] font-extrabold text-emerald-700 uppercase mb-0.5">
+                    ✨ Gemini AI Live
+                  </span>
+                )}
+                {turn.text}
+              </div>
+            </div>
+          ))}
+          {thinking && (
+            <div className="text-[11px] font-bold text-emerald-700 px-2 animate-pulse">
+              ✨ Thinking...
+            </div>
+          )}
+          <div ref={threadEndRef} />
+        </div>
+      )}
+
+      {/* Optional inline reply box (opens when user replies or taps Reply/Mic) */}
+      {inConversation && (
+        <div className="flex flex-col gap-1">
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={toggleInlineMic}
+              className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition ${
+                listening ? 'bg-red-600 text-white animate-pulse' : 'bg-emerald-100 text-emerald-900 hover:bg-emerald-200'
+              }`}
+              title="Speak follow-up"
+            >
+              {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+            </button>
+            <input
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
+              onKeyDown={(e) => e.key === 'Enter' && void sendReply(draft)}
+              placeholder={
+                listening
+                  ? lang === 'ta'
+                    ? 'கேட்கிறது...'
+                    : 'Listening...'
+                  : lang === 'ta'
+                  ? 'தொடர்ந்து கேளுங்கள்...'
+                  : 'Ask a follow-up question...'
+              }
+              className="flex-1 bg-slate-100 border border-slate-200 focus:border-emerald-600 outline-none rounded-xl px-3 py-2 text-xs font-medium"
+            />
+            <button
+              type="button"
+              onClick={() => void sendReply(draft)}
+              disabled={thinking || !draft.trim()}
+              className="w-9 h-9 rounded-xl bg-[#123526] disabled:opacity-40 text-white flex items-center justify-center shrink-0"
+            >
+              <Send className="w-3.5 h-3.5" />
+            </button>
+          </div>
+          {micNote && (
+            <p className="text-[10.5px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">
+              {micNote}
+            </p>
+          )}
+        </div>
+      )}
+
+      {/* Action / Quick Reply Chips */}
       <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
         <button
           type="button"
-          onClick={onOpenMic}
-          className="shrink-0 inline-flex items-center gap-1 bg-[#123526] text-white text-[10.5px] font-extrabold px-2.5 py-1 rounded-full active:scale-95"
+          onClick={() => {
+            if (listening) {
+              stopRef.current?.();
+              setListening(false);
+            } else {
+              toggleInlineMic();
+            }
+          }}
+          className={`shrink-0 inline-flex items-center gap-1 text-[10.5px] font-extrabold px-2.5 py-1 rounded-full active:scale-95 transition ${
+            listening ? 'bg-red-600 text-white' : 'bg-[#123526] text-white'
+          }`}
         >
           <Mic className="w-3 h-3 text-amber-300" />
-          {lang === 'ta' ? 'பதில் சொல்' : 'Speak'}
+          {listening
+            ? lang === 'ta'
+              ? 'நிறுத்து'
+              : 'Stop'
+            : lang === 'ta'
+            ? 'பதில் சொல்'
+            : 'Reply'}
         </button>
-        {prompt.chips.map((chip) => (
+        {!inConversation &&
+          prompt.chips.map((chip) => (
+            <button
+              key={chip.command}
+              type="button"
+              onClick={() => void sendReply(chip.command)}
+              className="shrink-0 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-950 text-[10.5px] font-bold px-2.5 py-1 rounded-full transition"
+            >
+              {chip.label[lang]}
+            </button>
+          ))}
+        {!inConversation && (
           <button
-            key={chip.command}
             type="button"
-            onClick={() => onQuickAnswer(chip.command)}
-            className="shrink-0 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-950 text-[10.5px] font-bold px-2.5 py-1 rounded-full transition"
+            onClick={() => setShowInput(true)}
+            className="shrink-0 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10.5px] font-bold px-2.5 py-1 rounded-full transition"
           >
-            {chip.label[lang]}
+            {lang === 'ta' ? 'டைப்' : 'Type'}
           </button>
-        ))}
+        )}
+        {inConversation && (
+          <button
+            type="button"
+            onClick={onOpenFullVoice}
+            className="shrink-0 bg-emerald-50 border border-emerald-200 text-emerald-900 text-[10.5px] font-bold px-2.5 py-1 rounded-full"
+          >
+            {lang === 'ta' ? 'பெரிய மைக்' : 'Full Voice Mode'}
+          </button>
+        )}
       </div>
     </div>
   );

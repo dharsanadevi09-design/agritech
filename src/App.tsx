@@ -191,7 +191,8 @@ export default function App() {
 
   const handleVoiceCommand = async (
     cmd: ParsedCommand,
-    rawQuestion: string
+    rawQuestion: string,
+    stayOnCurrentTab = false
   ): Promise<{ reply: string; source: 'gemini_live' | 'local'; reason?: string }> => {
     const nextLang = cmd.switchLang ?? lang;
     if (cmd.switchLang) setLang(cmd.switchLang);
@@ -233,7 +234,10 @@ export default function App() {
     }
 
     if (cmd.switchMode) setViewMode(cmd.switchMode);
-    if (cmd.switchTab) setTab(cmd.switchTab);
+    // Keep inline guide conversations right on the page unless user explicitly asks to open another tab
+    if (cmd.switchTab && (!stayOnCurrentTab || ['map_query', 'buyer_query', 'market_query', 'mode_switch'].includes(cmd.intent))) {
+      setTab(cmd.switchTab);
+    }
 
     // Fetch FRESH live mandi price for the EXACT asked crop & district BEFORE computing forecast or calling Gemini!
     const freshMandi = await backendApi.fetchLiveMandiPrice(nextDistrict, mergedInput.cropId);
@@ -380,10 +384,9 @@ export default function App() {
     speakPageQuestion(next);
   };
 
-  const handleQuickPromptReply = (command: string) => {
+  const handleQuickPromptReply = async (command: string) => {
     const cmd = parseVoiceCommand(command, input);
-    setLastAiAction('');
-    handleVoiceCommand(cmd, command);
+    return handleVoiceCommand(cmd, command, true);
   };
 
   const handleSavePlan = () => {
@@ -598,8 +601,8 @@ export default function App() {
             lang={lang}
             autoSpeak={autoVoiceGuide}
             onToggleAutoSpeak={() => setAutoVoiceGuide((v) => !v)}
-            onQuickAnswer={handleQuickPromptReply}
-            onOpenMic={() => setVoiceOpen(true)}
+            onUserReply={handleQuickPromptReply}
+            onOpenFullVoice={() => setVoiceOpen(true)}
           />
 
           {tab === 'home' && (
