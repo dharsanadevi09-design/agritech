@@ -57,10 +57,14 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
   const [districtId, setDistrictId] = useState('dindigul');
   const [mainCrop, setMainCrop] = useState<CropId>('tomato');
   const [farmAcres, setFarmAcres] = useState(2);
+  const [formError, setFormError] = useState('');
 
   const applyParsedText = (text: string, fromVoice: boolean) => {
     const parsed = parseOnboardingText(text);
-    if (parsed.name) setName(parsed.name);
+    if (parsed.name) {
+      setName(parsed.name);
+      setFormError('');
+    }
     if (parsed.phone) setPhone(parsed.phone);
     if (parsed.districtId) setDistrictId(parsed.districtId);
     if (parsed.mainCrop) setMainCrop(parsed.mainCrop);
@@ -141,11 +145,22 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
   };
 
   const handleConfirm = () => {
+    const trimmedName = name.trim();
+    if (!trimmedName) {
+      setShowEdit(true);
+      setFormError(
+        lang === 'ta'
+          ? 'தயவுசெய்து உங்கள் பெயரை சொல்லுங்கள் அல்லது டைப் செய்யுங்கள்!'
+          : 'Please enter or speak your name before starting!'
+      );
+      return;
+    }
+    setFormError('');
     const finalDistrict = getDistrictById(districtId);
     const profile: FarmerProfile = {
       id: `farmer-${Date.now()}`,
-      name: name.trim() || (lang === 'ta' ? 'முருகன்' : 'Murugan'),
-      phone: phone.trim() || '9876543210',
+      name: trimmedName,
+      phone: phone.trim() || 'Not provided',
       districtId: finalDistrict.id,
       village: finalDistrict.name,
       mainCrop,
@@ -344,8 +359,12 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="bg-white rounded-xl px-3 py-2 border border-emerald-100">
                   <div className="text-[10px] font-bold text-slate-400 uppercase">Name</div>
-                  <div className="font-extrabold text-slate-900 truncate">
-                    {name || 'Murugan (default)'}
+                  <div
+                    className={`font-extrabold truncate ${
+                      name ? 'text-slate-900' : 'text-amber-600'
+                    }`}
+                  >
+                    {name || (lang === 'ta' ? 'பெயர் உள்ளிடவும்' : 'Enter your name')}
                   </div>
                 </div>
                 <div className="bg-white rounded-xl px-2.5 py-2 border border-emerald-100 flex items-center justify-between gap-1">
@@ -371,7 +390,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                 <div className="bg-white rounded-xl px-3 py-2 border border-emerald-100">
                   <div className="text-[10px] font-bold text-slate-400 uppercase">Phone</div>
                   <div className="font-extrabold text-slate-900 truncate">
-                    {phone || '98765 43210'}
+                    {phone || (lang === 'ta' ? 'விருப்பப்பட்டால்' : 'Optional')}
                   </div>
                 </div>
                 <div className="bg-white rounded-xl px-3 py-2 border border-emerald-100">
@@ -386,9 +405,12 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
               <div className="grid grid-cols-2 gap-2">
                 <input
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Name"
-                  className="bg-white rounded-xl px-3 py-2 text-xs font-bold border border-slate-200 focus:border-emerald-600 outline-none"
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    if (e.target.value.trim()) setFormError('');
+                  }}
+                  placeholder={lang === 'ta' ? 'உங்கள் பெயர் *' : 'Your Name *'}
+                  className="bg-white rounded-xl px-3 py-2 text-xs font-bold border border-emerald-300 focus:border-emerald-600 outline-none"
                 />
                 <input
                   value={phone}
@@ -421,6 +443,12 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
               </div>
             )}
           </div>
+
+          {formError && (
+            <p className="text-xs font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2 text-center">
+              {formError}
+            </p>
+          )}
 
           <button
             type="button"
