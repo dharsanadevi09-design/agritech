@@ -11,7 +11,10 @@ interface VoiceAssistantModalProps {
   currentInput: HarvestInput;
   districtName: string;
   rateSource: 'live_agmarknet' | 'estimated';
-  onExecuteCommand: (cmd: ParsedCommand, rawQuestion: string) => Promise<{ reply: string; source: 'gemini_live' | 'local' }>;
+  onExecuteCommand: (
+    cmd: ParsedCommand,
+    rawQuestion: string
+  ) => Promise<{ reply: string; source: 'gemini_live' | 'local'; reason?: string }>;
 }
 
 const QUICK_CMDS = [
@@ -38,6 +41,7 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
   const [feedback, setFeedback] = useState('');
   const [aiReply, setAiReply] = useState('');
   const [aiSource, setAiSource] = useState<'gemini_live' | 'local'>('local');
+  const [aiReason, setAiReason] = useState('');
   const [thinking, setThinking] = useState(false);
   const [simulating, setSimulating] = useState(false);
   const latestTextRef = useRef('');
@@ -67,6 +71,8 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
       const result = await onExecuteCommand(cmd, raw);
       setAiReply(cleanDisplayText(result.reply));
       setAiSource(result.source);
+      setAiReason(result.reason || '');
+      setText('');
     } finally {
       setThinking(false);
     }
@@ -238,6 +244,11 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
                 {aiReply}
               </p>
             </div>
+            {aiSource !== 'gemini_live' && aiReason && (
+              <div className="text-[10.5px] font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5 break-words">
+                Fallback note: {aiReason}
+              </div>
+            )}
             <button
               onClick={() => {
                 setAiReply('');

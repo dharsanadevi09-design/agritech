@@ -27,6 +27,7 @@ export interface AskAIResponse {
   source: 'gemini_live' | 'local_fallback';
   reply: string | null;
   model?: string;
+  reason?: string;
 }
 
 const FARMER_KEY = 'agrisense_farmer_v1';

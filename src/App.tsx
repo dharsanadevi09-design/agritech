@@ -154,7 +154,7 @@ export default function App() {
   const handleVoiceCommand = async (
     cmd: ParsedCommand,
     rawQuestion: string
-  ): Promise<{ reply: string; source: 'gemini_live' | 'local' }> => {
+  ): Promise<{ reply: string; source: 'gemini_live' | 'local'; reason?: string }> => {
     const nextLang = cmd.switchLang ?? lang;
     if (cmd.switchLang) setLang(cmd.switchLang);
 
@@ -241,23 +241,23 @@ export default function App() {
     if (cmd.intent === 'greeting') {
       reply =
         nextLang === 'ta'
-          ? `வணக்கம் ${farmer?.name ?? ''}! ${nextDistrict.nameTa} வானிலை, மண்டி விலை, குளிர் சேமிப்பு அல்லது லாபம் பற்றி கேளுங்கள்.`
-          : `Vanakkam ${farmer?.name ?? ''}! Ask me about ${nextDistrict.name} prices, cold storage, spoilage loss, or best buyers.`;
+          ? `வணக்கம் ${farmer?.name ?? ''}! ${nextDistrict.nameTa} மண்டி விலை, பயிர் சாகுபடி, குளிர் சேமிப்பு அல்லது வானிலை பற்றி எதுவும் கேளுங்கள்.`
+          : `Vanakkam ${farmer?.name ?? ''}! Ask me anything about ${nextDistrict.name} prices, cold storage, spoilage loss, or best buyers.`;
     } else if (cmd.intent === 'district') {
       reply =
         nextLang === 'ta'
-          ? `${nextDistrict.nameTa} மாவட்டத்திற்கு மாற்றியாச்சு! ${cropInfo.name.ta} விலை ₹${localRate}/கிலோ (${matchedLiveKg ? 'Live' : 'Estimated'}). சிறந்த வழி: ${fresh.winner.title.ta} (~₹${fresh.winner.expectedNet.toLocaleString('en-IN')}).`
-          : `Switched to ${nextDistrict.name}! ${cropInfo.name.en} rate is ₹${localRate}/kg (${matchedLiveKg ? 'Live Agmarknet' : 'Estimated'}) at ${nextDistrict.localMandiName}. Best plan: ${fresh.winner.title.en} (~₹${fresh.winner.expectedNet.toLocaleString('en-IN')}).`;
+          ? `${nextDistrict.nameTa} மாவட்டத்திற்கு மாற்றியாச்சு. தற்போதைய ${cropInfo.name.ta} மொத்த விலை ₹${localRate}/கிலோ (${matchedLiveKg ? 'Live Agmarknet' : 'Estimated'}).`
+          : `Switched to ${nextDistrict.name}. Current ${cropInfo.name.en} wholesale rate is ₹${localRate}/kg (${matchedLiveKg ? 'Live Agmarknet' : 'Estimated'}) at ${nextDistrict.localMandiName}.`;
     } else if (cmd.intent === 'price_query') {
       reply =
         nextLang === 'ta'
-          ? `${nextDistrict.nameTa} மண்டியில் ${cropInfo.name.ta} விலை ~₹${localRate}/கிலோ (${matchedLiveKg ? 'Live' : 'Estimated'}). ${fresh.headlineAdvice.ta}`
-          : `In ${nextDistrict.name}, ${cropInfo.name.en} rate is ~₹${localRate}/kg (${matchedLiveKg ? 'Live Agmarknet' : 'Estimated'}). ${fresh.headlineAdvice.en}`;
+          ? `${nextDistrict.nameTa} மண்டியில் ${cropInfo.name.ta} மொத்த விலை ~₹${localRate}/கிலோ (${matchedLiveKg ? 'Live Agmarknet' : 'Estimated — கடை சில்லறை விலை மாறுபடலாம்'}).`
+          : `${cropInfo.name.en} wholesale mandi rate in ${nextDistrict.name}: ~₹${localRate}/kg (${matchedLiveKg ? 'Live Agmarknet' : 'Estimated baseline — retail shop rates can be higher'}).`;
     } else if (cmd.intent === 'loss_query') {
       reply =
         nextLang === 'ta'
-          ? `அதிக அபாயம்: ${fresh.topBottleneck.label.ta} (${fresh.topBottleneck.lossPct}%). வெளியில் வைத்தால் ${fresh.worstScenario.lostCrates} கிரேட் அழுகும்!`
-          : `Top risk: ${fresh.topBottleneck.label.en} (${fresh.topBottleneck.lossPct}%). Keeping outside risks losing ~${fresh.worstScenario.lostCrates} crates!`;
+          ? `${cropInfo.name.ta} அதிக அபாயம்: ${fresh.topBottleneck.label.ta} (${fresh.topBottleneck.lossPct}%). வெளியில் வைத்தால் சுமார் ${fresh.worstScenario.lostCrates} ${cropInfo.unitLabel.ta} அழுகும்.`
+          : `Top risk for ${cropInfo.name.en}: ${fresh.topBottleneck.label.en} (${fresh.topBottleneck.lossPct}%). Keeping outside risks losing ~${fresh.worstScenario.lostCrates} ${cropInfo.unitLabel.en}.`;
     } else if (cmd.intent === 'buyer_query') {
       const top = fresh.buyerMatches[0];
       reply =
@@ -272,13 +272,13 @@ export default function App() {
     } else if (cmd.intent === 'market_query') {
       reply =
         nextLang === 'ta'
-          ? `உழவர் சந்தை திறக்கப்பட்டது — 24 காய்கறிகள், பழங்கள் & பூக்கள் மற்றும் நேரடி விலை சார்ட் பாருங்கள்.`
-          : `Opened Farmers' Market with 24 Vegetables, Fruits & Flowers plus live mandi rate charts.`;
+          ? `உழவர் சந்தை திறக்கப்பட்டது — 24 காய்கறிகள், பழங்கள் & பூக்கள் மற்றும் விலை சார்ட் பாருங்கள்.`
+          : `Opened Farmers' Market with 24 Vegetables, Fruits & Flowers plus rate charts.`;
     } else if (cmd.intent === 'unknown') {
       reply =
         nextLang === 'ta'
-          ? 'புரியவில்லை — "மதுரை தக்காளி விலை", "80 கிரேட் தக்காளி" அல்லது "வரைபடம் காட்டு" என முயற்சி செய்யவும்.'
-          : 'Try asking: "Madurai tomato rate", "80 crate thakkali", "tamil la sollu", or "show map".';
+          ? `"${rawQuestion}" கேள்விக்கு நேரடி Gemini AI பதில் பெற Vercel-ல் GEMINI_API_KEY சேர்க்க வேண்டும். இப்போது "மதுரை தக்காளி விலை" அல்லது "80 கிரேட் தக்காளி" என கேளுங்கள்.`
+          : `For free-form questions like "${rawQuestion}", connect GEMINI_API_KEY on Vercel. Right now you can ask crop rates (e.g. "Apple rate", "Madurai tomato rate"), storage plans, or districts!`;
     } else {
       reply = fresh.voiceScript[nextLang];
     }
@@ -289,7 +289,7 @@ export default function App() {
       }, 150);
     }
     showToast(cmd.summaryText || reply);
-    return { reply, source: 'local' };
+    return { reply, source: 'local', reason: gemini.reason };
   };
 
   const handleSavePlan = () => {
