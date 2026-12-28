@@ -45,6 +45,7 @@ import { UI_TEXT } from '../i18n';
 import { speakText, stopSpeaking } from '../services/speech';
 import { ProduceArtwork } from './ProduceArtwork';
 import { WeatherForecastCard } from './WeatherForecastCard';
+import { tCategory, tRisk, tSeason } from '../utils/i18nHelpers';
 import {
   HarvestScene,
   PackingScene,
@@ -106,7 +107,22 @@ export const PlanTab: React.FC<PlanTabProps> = ({
   };
 
   const barData = forecast.scenarios.map((s) => ({
-    name: s.id === 'sell_today' ? 'Today' : s.id === 'store_ambient' ? 'Outside' : s.id === 'cold_store' ? 'Cold' : 'City',
+    name:
+      lang === 'ta'
+        ? s.id === 'sell_today'
+          ? 'இன்று'
+          : s.id === 'store_ambient'
+          ? 'வெளி'
+          : s.id === 'cold_store'
+          ? 'குளிர்'
+          : 'நகரம்'
+        : s.id === 'sell_today'
+        ? 'Today'
+        : s.id === 'store_ambient'
+        ? 'Outside'
+        : s.id === 'cold_store'
+        ? 'Cold'
+        : 'City',
     net: s.expectedNet,
     p10: s.p10Net,
     p90: s.p90Net,
@@ -116,7 +132,7 @@ export const PlanTab: React.FC<PlanTabProps> = ({
   const categoryShelfData = CROP_LIST.filter((c) => c.category === crop.category)
     .slice(0, 6)
     .map((c) => ({
-      name: c.name.en.split(' ')[0],
+      name: (lang === 'ta' ? c.name.ta : c.name.en).split(' ')[0],
       ambient: c.shelfLifeAmbientDays,
       cold: c.shelfLifeColdDays,
     }));
@@ -137,13 +153,23 @@ export const PlanTab: React.FC<PlanTabProps> = ({
           </div>
           <div className="flex-1 min-w-0">
             <div className="text-[10px] font-bold uppercase text-[#557A46]">
-              {crop.category} • {crop.season}
+              {tCategory(crop.category, lang)} • {tSeason(crop.season, lang)}
             </div>
             <div className="text-sm font-black text-slate-900 truncate">
               {crop.name[lang]}
             </div>
             <div className="text-[10.5px] font-semibold text-slate-500">
-              {crop.shelfLifeAmbientDays}d ambient → <strong className="text-sky-700">{crop.shelfLifeColdDays}d cold</strong>
+              {lang === 'ta' ? (
+                <>
+                  வெளி {crop.shelfLifeAmbientDays}நாள் →{' '}
+                  <strong className="text-sky-700">குளிர் {crop.shelfLifeColdDays}நாள்</strong>
+                </>
+              ) : (
+                <>
+                  {crop.shelfLifeAmbientDays}d ambient →{' '}
+                  <strong className="text-sky-700">{crop.shelfLifeColdDays}d cold</strong>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -214,7 +240,15 @@ export const PlanTab: React.FC<PlanTabProps> = ({
             }`}
           >
             <Snowflake className="w-4 h-4" />
-            <span>{input.hasColdStoreAccess ? 'Cold ✓' : 'No Cold'}</span>
+            <span>
+              {input.hasColdStoreAccess
+                ? lang === 'ta'
+                  ? 'குளிர் ✓'
+                  : 'Cold ✓'
+                : lang === 'ta'
+                ? 'இல்லை'
+                : 'No Cold'}
+            </span>
           </button>
         </div>
 
@@ -231,8 +265,12 @@ export const PlanTab: React.FC<PlanTabProps> = ({
                   : 'text-emerald-700 font-extrabold'
               }
             >
-              {input.transportDelayHours} hrs
-              {input.transportDelayHours >= 12 ? ' (High Rot Risk!)' : ''}
+              {input.transportDelayHours} {lang === 'ta' ? 'மணி' : 'hrs'}
+              {input.transportDelayHours >= 12
+                ? lang === 'ta'
+                  ? ' (அதிக அழுகல் அபாயம்!)'
+                  : ' (High Rot Risk!)'
+                : ''}
             </span>
           </div>
           <input
@@ -256,7 +294,7 @@ export const PlanTab: React.FC<PlanTabProps> = ({
               : 'text-slate-600'
           }`}
         >
-          🌾 {t.farmerMode} (Simple 5-sec)
+          🌾 {t.farmerMode} ({lang === 'ta' ? 'எளிய முறை' : 'Simple 5-sec'})
         </button>
         <button
           onClick={() => onToggleMode('expert')}
@@ -267,7 +305,7 @@ export const PlanTab: React.FC<PlanTabProps> = ({
           }`}
         >
           <SlidersHorizontal className="w-3.5 h-3.5" />
-          {t.expertMode} (Charts + AI)
+          {t.expertMode} ({lang === 'ta' ? 'சார்ட் + AI' : 'Charts + AI'})
         </button>
       </div>
 
@@ -373,7 +411,8 @@ export const PlanTab: React.FC<PlanTabProps> = ({
             <div className="text-xs">
               <div className="font-extrabold text-red-900">
                 {lang === 'ta' ? 'முக்கிய எச்சரிக்கை:' : 'Watch This Weak Point:'}{' '}
-                {forecast.topBottleneck.label[lang]} ({forecast.topBottleneck.lossPct}% risk)
+                {forecast.topBottleneck.label[lang]} ({forecast.topBottleneck.lossPct}%{' '}
+                {lang === 'ta' ? 'அபாயம்' : 'risk'})
               </div>
               <div className="text-red-700 font-medium">
                 {forecast.topBottleneck.detail[lang]}
@@ -391,7 +430,7 @@ export const PlanTab: React.FC<PlanTabProps> = ({
                 onClick={() => onToggleMode('expert')}
                 className="text-[10.5px] font-extrabold text-emerald-700 hover:underline"
               >
-                Full Charts →
+                {lang === 'ta' ? 'முழு சார்ட் →' : 'Full Charts →'}
               </button>
             </div>
             <div className="h-36 w-full">
@@ -499,7 +538,7 @@ export const PlanTab: React.FC<PlanTabProps> = ({
                         : 'bg-emerald-100 text-emerald-800'
                     }`}
                   >
-                    {s.risk} risk
+                    {tRisk(s.risk, lang)} {lang === 'ta' ? 'அபாயம்' : 'risk'}
                   </span>
                 </div>
               </div>
@@ -522,7 +561,7 @@ export const PlanTab: React.FC<PlanTabProps> = ({
             <div className="grid grid-cols-2 gap-3 mt-3.5 text-xs">
               <div>
                 <div className="flex justify-between font-bold mb-1">
-                  <span className="text-slate-300">Ambient Temp</span>
+                  <span className="text-slate-300">{lang === 'ta' ? 'வெளி வெப்பம்' : 'Ambient Temp'}</span>
                   <span className="text-amber-300">{input.ambientTempC}°C</span>
                 </div>
                 <input
@@ -536,7 +575,7 @@ export const PlanTab: React.FC<PlanTabProps> = ({
               </div>
               <div>
                 <div className="flex justify-between font-bold mb-1">
-                  <span className="text-slate-300">Humidity</span>
+                  <span className="text-slate-300">{lang === 'ta' ? 'ஈரப்பதம்' : 'Humidity'}</span>
                   <span className="text-sky-300">{input.humidityPct}%</span>
                 </div>
                 <input
@@ -550,7 +589,7 @@ export const PlanTab: React.FC<PlanTabProps> = ({
               </div>
               <div>
                 <div className="flex justify-between font-bold mb-1">
-                  <span className="text-slate-300">Arrival Surge</span>
+                  <span className="text-slate-300">{lang === 'ta' ? 'வரத்து அதிகரிப்பு' : 'Arrival Surge'}</span>
                   <span className={input.arrivalSurgePct > 10 ? 'text-red-300' : 'text-emerald-300'}>
                     {input.arrivalSurgePct >= 0 ? '+' : ''}
                     {input.arrivalSurgePct}%
@@ -567,8 +606,10 @@ export const PlanTab: React.FC<PlanTabProps> = ({
               </div>
               <div>
                 <div className="flex justify-between font-bold mb-1">
-                  <span className="text-slate-300">Hold Window</span>
-                  <span className="text-emerald-300">{input.storageDays} days</span>
+                  <span className="text-slate-300">{lang === 'ta' ? 'சேமிப்பு நாட்கள்' : 'Hold Window'}</span>
+                  <span className="text-emerald-300">
+                    {input.storageDays} {lang === 'ta' ? 'நாள்' : 'days'}
+                  </span>
                 </div>
                 <input
                   type="range"
@@ -629,7 +670,7 @@ export const PlanTab: React.FC<PlanTabProps> = ({
                       -{stage.lossPct}%
                     </div>
                     <div className="text-[9px] text-slate-500 font-bold leading-tight">
-                      {stage.risk.toUpperCase()}
+                      {tRisk(stage.risk, lang)}
                     </div>
                   </div>
                   {idx < forecast.bottlenecks.length - 1 && (
@@ -649,8 +690,12 @@ export const PlanTab: React.FC<PlanTabProps> = ({
                 {t.spoilageChartTitle}
               </div>
               <div className="flex gap-2 text-[10px] font-bold">
-                <span className="text-emerald-700">● Cold ({crop.idealTempC}°C)</span>
-                <span className="text-red-600">● Ambient ({input.ambientTempC}°C)</span>
+                <span className="text-emerald-700">
+                  ● {lang === 'ta' ? 'குளிர்' : 'Cold'} ({crop.idealTempC}°C)
+                </span>
+                <span className="text-red-600">
+                  ● {lang === 'ta' ? 'வெளி' : 'Ambient'} ({input.ambientTempC}°C)
+                </span>
               </div>
             </div>
             <div className="h-44 w-full">
@@ -715,7 +760,9 @@ export const PlanTab: React.FC<PlanTabProps> = ({
               </ResponsiveContainer>
             </div>
             <p className="text-[11px] text-center font-bold text-emerald-800 mt-1.5">
-              Winner: {forecast.winner.title.en} — ₹{forecast.winner.expectedNet.toLocaleString('en-IN')} ({district.name})
+              {lang === 'ta' ? 'சிறந்தது:' : 'Winner:'} {forecast.winner.title[lang]} — ₹
+              {forecast.winner.expectedNet.toLocaleString('en-IN')} (
+              {lang === 'ta' ? district.nameTa : district.name})
             </p>
           </div>
 
@@ -723,11 +770,13 @@ export const PlanTab: React.FC<PlanTabProps> = ({
           <div className="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
             <div className="flex items-center justify-between mb-2">
               <div className="text-xs font-extrabold text-slate-900 capitalize">
-                {crop.category} Shelf-Life Boost (Days)
+                {lang === 'ta'
+                  ? `${tCategory(crop.category, lang)} ஆயுள் ஒப்பீடு (நாட்கள்)`
+                  : `${crop.category} Shelf-Life Boost (Days)`}
               </div>
               <div className="flex gap-2 text-[10px] font-bold">
-                <span className="text-amber-600">● Ambient</span>
-                <span className="text-sky-600">● Cold Store</span>
+                <span className="text-amber-600">● {lang === 'ta' ? 'வெளி' : 'Ambient'}</span>
+                <span className="text-sky-600">● {lang === 'ta' ? 'குளிர்' : 'Cold Store'}</span>
               </div>
             </div>
             <div className="h-40 w-full">

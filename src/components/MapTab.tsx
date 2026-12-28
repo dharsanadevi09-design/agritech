@@ -8,6 +8,7 @@ import {
   MandiMarketScene,
   BuyerHandshakeScene,
 } from './AgriIllustrations';
+import { tRisk } from '../utils/i18nHelpers';
 
 interface MapTabProps {
   district: DistrictInfo;
@@ -181,10 +182,10 @@ export const MapTab: React.FC<MapTabProps> = ({
       {/* Filter Pills */}
       <div className="flex gap-1.5 overflow-x-auto pb-0.5">
         {[
-          { id: 'all', label: 'All Sites' },
-          { id: 'cold_storage', label: '❄️ Cold Store' },
-          { id: 'mandi', label: '🏪 Mandis' },
-          { id: 'buyer', label: '🛒 Buyers / FPO' },
+          { id: 'all', label: lang === 'ta' ? 'அனைத்தும்' : 'All Sites' },
+          { id: 'cold_storage', label: lang === 'ta' ? '❄️ குளிர் சேமிப்பு' : '❄️ Cold Store' },
+          { id: 'mandi', label: lang === 'ta' ? '🏪 மண்டிகள்' : '🏪 Mandis' },
+          { id: 'buyer', label: lang === 'ta' ? '🛒 வாங்குபவர் / FPO' : '🛒 Buyers / FPO' },
         ].map((f) => (
           <button
             key={f.id}
@@ -204,9 +205,15 @@ export const MapTab: React.FC<MapTabProps> = ({
       <div className="relative rounded-3xl overflow-hidden border-2 border-emerald-900/15 shadow-md bg-slate-200">
         <div ref={mapRef} className="h-[310px] w-full" />
         <div className="absolute bottom-2.5 left-2.5 right-2.5 bg-white/95 backdrop-blur rounded-xl px-2.5 py-1.5 flex items-center justify-between text-[10px] font-extrabold shadow">
-          <span className="text-emerald-700">━ Safe Route</span>
-          <span className="text-amber-600">━ Watch Delay</span>
-          <span className="text-red-600">┄ High Risk ({transportDelayHours}h)</span>
+          <span className="text-emerald-700">
+            ━ {lang === 'ta' ? 'பாதுகாப்பு பாதை' : 'Safe Route'}
+          </span>
+          <span className="text-amber-600">
+            ━ {lang === 'ta' ? 'தாமத கவனம்' : 'Watch Delay'}
+          </span>
+          <span className="text-red-600">
+            ┄ {lang === 'ta' ? `அதிக அபாயம் (${transportDelayHours}மணி)` : `High Risk (${transportDelayHours}h)`}
+          </span>
         </div>
       </div>
 
@@ -229,7 +236,8 @@ export const MapTab: React.FC<MapTabProps> = ({
                   {selected.name}
                 </h3>
                 <p className="text-xs text-slate-500 font-semibold mt-0.5">
-                  {selected.distanceKm} km away • ~{selected.travelHours}h travel
+                  {selected.distanceKm} {lang === 'ta' ? 'கி.மீ' : 'km'} • ~{selected.travelHours}
+                  {lang === 'ta' ? 'மணி பயணம்' : 'h travel'}
                 </p>
               </div>
             </div>
@@ -242,23 +250,35 @@ export const MapTab: React.FC<MapTabProps> = ({
                   : 'bg-emerald-100 text-emerald-800'
               }`}
             >
-              {selected.routeRisk} route
+              {tRisk(selected.routeRisk, lang)}
             </span>
           </div>
 
           <div className="flex items-center justify-between bg-[#F4F9F5] rounded-xl px-3 py-2 text-xs font-bold">
             {selected.type === 'cold_storage' ? (
               <>
-                <span className="text-slate-600">Capacity: {selected.capacityTons} Tons</span>
-                <span className="text-sky-800">₹{selected.dailyCostPerCrate}/crate/day</span>
+                <span className="text-slate-600">
+                  {lang === 'ta'
+                    ? `கொள்ளளவு: ${selected.capacityTons} டன்`
+                    : `Capacity: ${selected.capacityTons} Tons`}
+                </span>
+                <span className="text-sky-800">
+                  ₹{selected.dailyCostPerCrate}/{lang === 'ta' ? 'கிரேட்/நாள்' : 'crate/day'}
+                </span>
               </>
             ) : (
               <>
                 <span className="text-slate-600">
-                  {selected.arrivalLevel === 'high' ? '⚠ High arrival rush' : 'Normal arrivals'}
+                  {selected.arrivalLevel === 'high'
+                    ? lang === 'ta'
+                      ? '⚠ அதிக வரத்து நெரிசல்'
+                      : '⚠ High arrival rush'
+                    : lang === 'ta'
+                    ? 'சாதாரண வரத்து'
+                    : 'Normal arrivals'}
                 </span>
                 <span className="text-emerald-800 text-sm font-black">
-                  ₹{selected.pricePerKg}/kg
+                  ₹{selected.pricePerKg}/{lang === 'ta' ? 'கிலோ' : 'kg'}
                 </span>
               </>
             )}
@@ -288,7 +308,7 @@ export const MapTab: React.FC<MapTabProps> = ({
               className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold"
             >
               <Navigation className="w-3.5 h-3.5" />
-              Directions
+              {lang === 'ta' ? 'வழி காட்டு' : 'Directions'}
             </a>
           </div>
         </div>
@@ -322,7 +342,7 @@ export const MapTab: React.FC<MapTabProps> = ({
                 </span>
             </div>
             <span className="font-extrabold text-slate-600 shrink-0">
-              {n.distanceKm} km
+              {n.distanceKm} {lang === 'ta' ? 'கி.மீ' : 'km'}
             </span>
           </button>
         ))}

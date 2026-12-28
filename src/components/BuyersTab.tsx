@@ -62,10 +62,12 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 text-emerald-200 text-[10.5px] font-extrabold uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4" />
-            AI Buyer Security Shield
+            {lang === 'ta' ? 'AI வாங்குபவர் பாதுகாப்பு' : 'AI Buyer Security Shield'}
           </div>
           <span className="text-[10px] font-bold bg-white/15 px-2.5 py-0.5 rounded-full">
-            {verifiedCount} Safe • {flaggedCount} Flagged
+            {lang === 'ta'
+              ? `${verifiedCount} பாதுகாப்பு • ${flaggedCount} எச்சரிக்கை`
+              : `${verifiedCount} Safe • ${flaggedCount} Flagged`}
           </span>
         </div>
         <h2 className="text-base font-extrabold leading-tight">
@@ -100,14 +102,18 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
             <input
               value={checkPhone}
               onChange={(e) => setCheckPhone(e.target.value.replace(/\D/g, '').slice(0, 10))}
-              placeholder="Buyer phone (10 digits)"
+              placeholder={lang === 'ta' ? 'போன் எண் (10 இலக்கம்)' : 'Buyer phone (10 digits)'}
               className="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-emerald-600"
             />
             <input
               type="number"
               value={checkPrice}
               onChange={(e) => setCheckPrice(e.target.value)}
-              placeholder={`Offered ₹/kg (avg ₹${baselinePriceKg})`}
+              placeholder={
+                lang === 'ta'
+                  ? `கூறும் விலை ₹/கிலோ (சரா. ₹${baselinePriceKg})`
+                  : `Offered ₹/kg (avg ₹${baselinePriceKg})`
+              }
               className="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold outline-none focus:border-emerald-600"
             />
           </div>
@@ -126,7 +132,7 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
             onClick={handleRunScamCheck}
             className="w-full py-2.5 rounded-xl bg-[#123526] text-white text-xs font-extrabold"
           >
-            Run AI Security Scan
+            {lang === 'ta' ? 'AI பாதுகாப்பு சோதனை செய்' : 'Run AI Security Scan'}
           </button>
 
           {checkResult && (
@@ -144,7 +150,7 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
                   {checkResult.badgeLabel[lang]}
                 </span>
                 <span className="text-sm font-black">
-                  Trust: {checkResult.trustScore}/100
+                  {lang === 'ta' ? 'நம்பிக்கை:' : 'Trust:'} {checkResult.trustScore}/100
                 </span>
               </div>
               {checkResult.warningText && (
@@ -199,7 +205,7 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
                   <div className="flex items-center gap-1.5 flex-wrap">
                     {!isScam && idx === 0 && (
                       <span className="text-[9.5px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-full">
-                        #1 BEST SAFE MATCH
+                        {lang === 'ta' ? '#1 சிறந்த பாதுகாப்பு' : '#1 BEST SAFE MATCH'}
                       </span>
                     )}
                     <span
@@ -220,7 +226,8 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
                     </span>
                     {match.node.pickupReady && !isScam && (
                       <span className="inline-flex items-center gap-0.5 text-[9.5px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">
-                        <Truck className="w-3 h-3" /> Pickup Ready
+                        <Truck className="w-3 h-3" />{' '}
+                        {lang === 'ta' ? 'உடனடி பிக்கப்' : 'Pickup Ready'}
                       </span>
                     )}
                   </div>
@@ -247,7 +254,7 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
 
               <div className="text-right shrink-0">
                 <div className="text-[9.5px] font-bold uppercase text-slate-400">
-                  Trust
+                  {lang === 'ta' ? 'நம்பிக்கை' : 'Trust'}
                 </div>
                 <div
                   className={`text-lg font-black ${
@@ -286,15 +293,27 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
             <div className="mt-2.5 bg-[#F4F9F5] rounded-xl p-2.5 flex items-center justify-between border border-emerald-100">
               <div>
                 <div className="text-[10px] font-bold uppercase text-slate-500">
-                  {isScam ? 'Claimed Offer (Risky!)' : 'Est. Net Payout'}
+                  {isScam
+                    ? lang === 'ta'
+                      ? 'கூறும் தொகை (அபாயம்!)'
+                      : 'Claimed Offer (Risky!)'
+                    : lang === 'ta'
+                    ? 'நிகர வருமானம்'
+                    : 'Est. Net Payout'}
                 </div>
                 <div className="text-lg font-black text-slate-900">
                   ₹{match.netPayout.toLocaleString('en-IN')}
                 </div>
               </div>
               <div className="text-right text-[11px] font-semibold text-slate-600">
-                <div>Loss: <strong className="text-red-600">{match.transitLossPct}%</strong></div>
-                <div>Transport: ₹{match.transportCost.toLocaleString('en-IN')}</div>
+                <div>
+                  {lang === 'ta' ? 'இழப்பு:' : 'Loss:'}{' '}
+                  <strong className="text-red-600">{match.transitLossPct}%</strong>
+                </div>
+                <div>
+                  {lang === 'ta' ? 'போக்குவரத்து:' : 'Transport:'} ₹
+                  {match.transportCost.toLocaleString('en-IN')}
+                </div>
               </div>
             </div>
 
@@ -327,7 +346,7 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
                   className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#25D366] hover:brightness-105 text-slate-950 text-xs font-extrabold transition"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  WhatsApp Offer
+                  {lang === 'ta' ? 'வாட்ஸ்அப் சலுகை' : 'WhatsApp Offer'}
                 </button>
               </div>
             )}

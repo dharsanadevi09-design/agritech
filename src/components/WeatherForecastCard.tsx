@@ -87,7 +87,14 @@ export const WeatherForecastCard: React.FC<WeatherForecastCardProps> = ({
               : 'bg-amber-100 text-amber-800 border border-amber-200'
           }`}
         >
-          {bundle.source === 'live' ? '● LIVE Open-Meteo' : 'Cached'} • {districtName}
+          {bundle.source === 'live'
+            ? lang === 'ta'
+              ? '● நேரடி Open-Meteo'
+              : '● LIVE Open-Meteo'
+            : lang === 'ta'
+            ? 'சேமித்தது'
+            : 'Cached'}{' '}
+          • {districtName}
         </span>
       </div>
 
@@ -106,7 +113,17 @@ export const WeatherForecastCard: React.FC<WeatherForecastCardProps> = ({
               {bundle.alertTitle[lang]}
             </span>
             <span className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded-full uppercase ${badgeClass}`}>
-              {isHigh ? 'Action' : isMed ? 'Watch' : 'Safe'}
+              {isHigh
+                ? lang === 'ta'
+                  ? 'செயல்படு'
+                  : 'Action'
+                : isMed
+                ? lang === 'ta'
+                  ? 'கவனம்'
+                  : 'Watch'
+                : lang === 'ta'
+                ? 'பாதுகாப்பு'
+                : 'Safe'}
             </span>
           </div>
           <button
@@ -185,8 +202,8 @@ export const WeatherForecastCard: React.FC<WeatherForecastCardProps> = ({
                 : 'Rain Probability (%) vs Max Heat (°C)'}
             </span>
             <div className="flex gap-2 text-[9.5px] font-bold">
-              <span className="text-sky-600">■ Rain %</span>
-              <span className="text-orange-600">● Temp °C</span>
+              <span className="text-sky-600">■ {lang === 'ta' ? 'மழை %' : 'Rain %'}</span>
+              <span className="text-orange-600">● {lang === 'ta' ? 'வெப்பம் °C' : 'Temp °C'}</span>
             </div>
           </div>
           <div className="h-36 w-full">

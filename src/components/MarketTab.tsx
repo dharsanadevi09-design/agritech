@@ -13,6 +13,7 @@ import {
 import { CropCategory, CropId, DistrictInfo, Language } from '../types';
 import { CROP_LIST } from '../data/agriData';
 import { ProduceArtwork } from './ProduceArtwork';
+import { tBadge, tCategory, tSeason } from '../utils/i18nHelpers';
 
 interface MarketTabProps {
   district: DistrictInfo;
@@ -86,7 +87,9 @@ export const MarketTab: React.FC<MarketTabProps> = ({
               {lang === 'ta' ? 'உழவர் சந்தை' : 'Farmers’ Market'}
             </h2>
             <p className="text-[11px] font-semibold text-slate-500 mt-0.5">
-              {CROP_LIST.length} Crops • Vegetables, Fruits &amp; Flowers
+              {lang === 'ta'
+                ? `${CROP_LIST.length} பயிர்கள் • பழங்கள், காய்கறிகள் & பூக்கள்`
+                : `${CROP_LIST.length} Crops • Vegetables, Fruits & Flowers`}
             </p>
           </div>
           <button
@@ -146,7 +149,7 @@ export const MarketTab: React.FC<MarketTabProps> = ({
                     : 'bg-white border-slate-200 text-slate-500'
                 }`}
               >
-                {s}
+                {tSeason(s, lang)}
               </button>
             ))}
           </div>
@@ -157,10 +160,10 @@ export const MarketTab: React.FC<MarketTabProps> = ({
               onChange={(e) => setPriceSort(e.target.value as typeof priceSort)}
               className="text-[10.5px] font-extrabold text-slate-700 bg-slate-100 rounded-full px-2 py-1 outline-none"
             >
-              <option value="demand">Top Demand</option>
-              <option value="price_high">₹ High→Low</option>
-              <option value="price_low">₹ Low→High</option>
-              <option value="shelf">Longest Life</option>
+              <option value="demand">{lang === 'ta' ? 'அதிக தேவை' : 'Top Demand'}</option>
+              <option value="price_high">{lang === 'ta' ? '₹ அதிகம்→குறைவு' : '₹ High→Low'}</option>
+              <option value="price_low">{lang === 'ta' ? '₹ குறைவு→அதிகம்' : '₹ Low→High'}</option>
+              <option value="shelf">{lang === 'ta' ? 'நீண்ட ஆயுள்' : 'Longest Life'}</option>
             </select>
           </div>
         </div>
@@ -172,10 +175,12 @@ export const MarketTab: React.FC<MarketTabProps> = ({
           <div className="flex items-center justify-between mb-1.5">
             <span className="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
               <TrendingUp className="w-4 h-4 text-[#557A46]" />
-              Live {district.name} Mandi Rates (₹/kg)
+              {lang === 'ta'
+                ? `${district.nameTa} மண்டி விலை (₹/கிலோ)`
+                : `Live ${district.name} Mandi Rates (₹/kg)`}
             </span>
             <span className="text-[10px] font-bold text-[#476B2C] bg-[#E6F0DA] px-2 py-0.5 rounded-full">
-              {filteredCrops.length} items
+              {filteredCrops.length} {lang === 'ta' ? 'பொருட்கள்' : 'items'}
             </span>
           </div>
           <div className="h-36 w-full">
@@ -221,7 +226,7 @@ export const MarketTab: React.FC<MarketTabProps> = ({
                     {crop.name[lang]}
                   </div>
                   <div className="text-[10px] font-semibold text-slate-400 capitalize">
-                    {crop.category} • {crop.season}
+                    {tCategory(crop.category, lang)} • {tSeason(crop.season, lang)}
                   </div>
                 </div>
                 <div className="text-right shrink-0">
@@ -229,7 +234,7 @@ export const MarketTab: React.FC<MarketTabProps> = ({
                     ₹{livePrice}
                   </div>
                   <div className="text-[9px] font-bold text-slate-400 -mt-0.5">
-                    /kg
+                    {lang === 'ta' ? '/கிலோ' : '/kg'}
                   </div>
                 </div>
               </div>
@@ -248,16 +253,20 @@ export const MarketTab: React.FC<MarketTabProps> = ({
                   </span>
                 </span>
                 <span className="text-[9px] font-extrabold bg-[#8EA86C] text-white px-2 py-0.5 rounded-md truncate max-w-[78px]">
-                  {crop.badge}
+                  {tBadge(crop.badge, lang)}
                 </span>
               </div>
 
               <div className="flex items-center justify-between text-[9.5px] font-bold text-slate-500">
                 <span className="inline-flex items-center gap-0.5">
                   <Package className="w-2.5 h-2.5" />
-                  {crop.shelfLifeAmbientDays}d → {crop.shelfLifeColdDays}d
+                  {crop.shelfLifeAmbientDays}
+                  {lang === 'ta' ? 'நாள்' : 'd'} → {crop.shelfLifeColdDays}
+                  {lang === 'ta' ? 'நாள்' : 'd'}
                 </span>
-                <span className="text-[#476B2C] font-extrabold">Charts →</span>
+                <span className="text-[#476B2C] font-extrabold">
+                  {lang === 'ta' ? 'சார்ட் →' : 'Charts →'}
+                </span>
               </div>
             </button>
           );
@@ -266,7 +275,9 @@ export const MarketTab: React.FC<MarketTabProps> = ({
 
       {filteredCrops.length === 0 && (
         <div className="bg-white rounded-2xl p-6 text-center text-xs font-bold text-slate-500 border border-slate-200">
-          No produce matched "{search}". Try "tomato", "mango", or "jasmine".
+          {lang === 'ta'
+            ? `"${search}" பொருள் கிடைக்கவில்லை. "தக்காளி", "மாம்பழம்" அல்லது "மல்லிகை" என தேடவும்.`
+            : `No produce matched "${search}". Try "tomato", "mango", or "jasmine".`}
         </div>
       )}
     </div>

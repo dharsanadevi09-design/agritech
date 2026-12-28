@@ -17,14 +17,22 @@ interface VoiceAssistantModalProps {
   ) => Promise<{ reply: string; source: 'gemini_live' | 'local'; reason?: string }>;
 }
 
-const QUICK_CMDS = [
-  'Madurai jasmine rate',
-  'Nilgiris carrot 12 hr delay',
-  'Theni grapes 1 ton',
-  'Krishnagiri mango',
-  'tamil la sollu',
-  'Show charts',
-];
+const QUICK_CMDS: Record<Language, string[]> = {
+  en: [
+    'Madurai jasmine rate',
+    'Nilgiris carrot 12 hr delay',
+    'Theni grapes 1 ton',
+    'Krishnagiri mango',
+    'Show charts',
+  ],
+  ta: [
+    'மதுரை மல்லிகை விலை',
+    'நீலகிரி கேரட் 12 மணி தாமதம்',
+    'தேனி திராட்சை 1 டன்',
+    'கிருஷ்ணகிரி மாம்பழம்',
+    'சார்ட் காட்டு',
+  ],
+};
 
 export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
   open,
@@ -134,10 +142,18 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
             />
             <div>
               <h3 className="text-sm font-extrabold text-slate-900">
-                AgriSense Smart Voice AI
+                {lang === 'ta' ? 'AgriSense குரல் AI' : 'AgriSense Smart Voice AI'}
               </h3>
               <p className="text-[11px] text-slate-500 font-medium">
-                {districtName} • {rateSource === 'live_agmarknet' ? '🟢 Live Agmarknet' : '🟡 Est. Rates'} • Gemini Ready
+                {districtName} •{' '}
+                {rateSource === 'live_agmarknet'
+                  ? lang === 'ta'
+                    ? '🟢 நேரடி விலை'
+                    : '🟢 Live Agmarknet'
+                  : lang === 'ta'
+                  ? '🟡 மதிப்பீடு விலை'
+                  : '🟡 Est. Rates'}{' '}
+                • {lang === 'ta' ? 'ஜெமினி தயார்' : 'Gemini Ready'}
               </p>
             </div>
           </div>
@@ -201,7 +217,11 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
             value={text}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && runCommand(text)}
-            placeholder='e.g. "Madurai tomato rate" or "Salem"'
+            placeholder={
+              lang === 'ta'
+                ? 'எ.கா: "மதுரை தக்காளி விலை" அல்லது "சேலம்"'
+                : 'e.g. "Madurai tomato rate" or "Salem"'
+            }
             className="flex-1 bg-slate-100 border border-slate-200 focus:border-emerald-600 outline-none rounded-2xl px-3.5 py-2.5 text-sm font-medium"
           />
           <button
@@ -215,7 +235,7 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
         {/* Smart AI Reply Bubble */}
         {thinking && !aiReply && (
           <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center text-xs font-bold text-emerald-800 animate-pulse">
-            ✨ Asking AgriSense Gemini AI...
+            ✨ {lang === 'ta' ? 'ஜெமினி AI பதில் தயாராகிறது...' : 'Asking AgriSense Gemini AI...'}
           </div>
         )}
         {aiReply && (
@@ -224,7 +244,13 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
               <div className="flex flex-col gap-0.5 min-w-0">
                 <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-emerald-900 uppercase tracking-wide">
                   <Sparkles className="w-3.5 h-3.5 shrink-0" />
-                  {aiSource === 'gemini_live' ? 'Gemini AI Live' : 'AgriSense Smart AI'}
+                  {aiSource === 'gemini_live'
+                    ? lang === 'ta'
+                      ? 'ஜெமினி AI நேரடி'
+                      : 'Gemini AI Live'
+                    : lang === 'ta'
+                    ? 'AgriSense AI'
+                    : 'AgriSense Smart AI'}
                 </span>
                 {feedback && (
                   <span className="text-[11px] font-semibold text-emerald-700 break-words">
@@ -236,7 +262,7 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
                 onClick={() => speakText(aiReply, lang)}
                 className="inline-flex items-center gap-1 text-[11px] font-bold bg-white hover:bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-full border border-emerald-200 shrink-0 transition"
               >
-                <Volume2 className="w-3.5 h-3.5" /> Hear
+                <Volume2 className="w-3.5 h-3.5" /> {lang === 'ta' ? 'கேள்' : 'Hear'}
               </button>
             </div>
             <div className="bg-white/90 border border-emerald-100 rounded-xl px-3.5 py-2.5 max-h-48 overflow-y-auto">
@@ -258,7 +284,7 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
               }}
               className="w-full py-2.5 rounded-xl bg-[#123526] hover:bg-[#1B4D37] text-white text-xs font-extrabold transition"
             >
-              Done — View Updated Screen
+              {lang === 'ta' ? 'முடிந்தது — திரையை பார்க்கவும்' : 'Done — View Updated Screen'}
             </button>
           </div>
         )}
@@ -273,10 +299,12 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
         <div className="flex flex-col gap-1.5">
           <span className="text-[10.5px] font-bold text-slate-400 uppercase flex items-center gap-1">
             <PlayCircle className="w-3.5 h-3.5 text-emerald-600" />
-            Tap to simulate voice command:
+            {lang === 'ta'
+              ? 'குரல் கட்டளையை சோதிக்க தட்டவும்:'
+              : 'Tap to simulate voice command:'}
           </span>
           <div className="flex flex-wrap gap-1.5">
-            {QUICK_CMDS.map((q) => (
+            {QUICK_CMDS[lang].map((q) => (
               <button
                 key={q}
                 onClick={() => simulateVoice(q)}

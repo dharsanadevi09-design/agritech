@@ -116,7 +116,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             </div>
           </div>
           <span className="text-[11px] font-bold bg-emerald-400/25 border border-emerald-300/40 px-2.5 py-1 rounded-full text-emerald-100">
-            {history.length} plans
+            {history.length} {lang === 'ta' ? 'திட்டங்கள்' : 'plans'}
           </span>
         </div>
       </div>
@@ -153,10 +153,22 @@ export const HomeTab: React.FC<HomeTabProps> = ({
         >
           <div className="text-[10px] font-extrabold uppercase flex items-center justify-end gap-1">
             {heatHigh && <AlertTriangle className="w-3 h-3" />}
-            {heatHigh ? 'Heat Risk' : 'Normal'}
+            {heatHigh
+              ? lang === 'ta'
+                ? 'வெப்ப அபாயம்'
+                : 'Heat Risk'
+              : lang === 'ta'
+              ? 'சாதாரணம்'
+              : 'Normal'}
           </div>
           <div className="text-[11px] font-bold">
-            {heatHigh ? 'Fast rot warning' : 'Low rot speed'}
+            {heatHigh
+              ? lang === 'ta'
+                ? 'விரைவில் அழுகும்'
+                : 'Fast rot warning'
+              : lang === 'ta'
+              ? 'குறைந்த அழுகல்'
+              : 'Low rot speed'}
           </div>
         </div>
       </div>
@@ -179,7 +191,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
         <div className="flex items-center justify-between mb-1">
           <span className="inline-flex items-center gap-1 text-[10.5px] font-extrabold uppercase tracking-wider bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">
             <Sparkles className="w-3 h-3" />
-            Today’s Smart Call • {crop.emoji} {crop.name[lang]}
+            {lang === 'ta' ? 'இன்றைய சிறந்த முடிவு' : 'Today’s Smart Call'} • {crop.emoji} {crop.name[lang]}
           </span>
           <ArrowRight className="w-4 h-4 text-emerald-700" />
         </div>
@@ -263,7 +275,13 @@ export const HomeTab: React.FC<HomeTabProps> = ({
                     : 'bg-amber-400/20 text-amber-300 border border-amber-300/30'
                 }`}
               >
-                {isLiveForCrop ? 'LIVE' : 'EST.'}
+                {isLiveForCrop
+                  ? lang === 'ta'
+                    ? 'நேரடி'
+                    : 'LIVE'
+                  : lang === 'ta'
+                  ? 'மதிப்பீடு'
+                  : 'EST.'}
               </span>
             </div>
             <div className="text-sm font-extrabold truncate">
@@ -271,7 +289,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               {isLiveForCrop && liveMandi.modalPriceKg
                 ? liveMandi.modalPriceKg
                 : Math.round(crop.basePriceKg * district.priceMultiplier)}
-              /kg today
+              {lang === 'ta' ? '/கிலோ இன்று' : '/kg today'}
             </div>
           </div>
         </div>

@@ -219,7 +219,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
           <div className="text-center -mt-1">
             <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
               <Sparkles className="w-3.5 h-3.5" />
-              3-Sec Zero-Password Signup
+              {lang === 'ta' ? '3 வினாடி எளிய கணக்கு' : '3-Sec Zero-Password Signup'}
             </span>
             <h2 className="text-xl font-extrabold text-slate-900 mt-2.5 leading-snug">
               {t.voiceCreateTitle}
@@ -342,7 +342,13 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                   className="inline-flex items-center gap-1 text-[11px] font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2 py-1 rounded-full"
                 >
                   <MapPin className="w-3 h-3" />
-                  {locating ? 'GPS...' : 'GPS'}
+                  {locating
+                    ? lang === 'ta'
+                      ? 'தேடுகிறது...'
+                      : 'GPS...'
+                    : lang === 'ta'
+                    ? 'இடம்'
+                    : 'GPS'}
                 </button>
                 <button
                   type="button"
@@ -350,7 +356,13 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                   className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-700 bg-white border border-slate-200 px-2 py-1 rounded-full"
                 >
                   <Edit3 className="w-3 h-3" />
-                  {showEdit ? 'Done' : 'Edit'}
+                  {showEdit
+                    ? lang === 'ta'
+                      ? 'சரி'
+                      : 'Done'
+                    : lang === 'ta'
+                    ? 'மாற்று'
+                    : 'Edit'}
                 </button>
               </div>
             </div>
@@ -358,7 +370,9 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
             {!showEdit ? (
               <div className="grid grid-cols-2 gap-2 text-xs">
                 <div className="bg-white rounded-xl px-3 py-2 border border-emerald-100">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase">Name</div>
+                  <div className="text-[10px] font-bold text-slate-400 uppercase">
+                    {lang === 'ta' ? 'பெயர்' : 'Name'}
+                  </div>
                   <div
                     className={`font-extrabold truncate ${
                       name ? 'text-slate-900' : 'text-amber-600'
@@ -369,7 +383,9 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                 </div>
                 <div className="bg-white rounded-xl px-2.5 py-2 border border-emerald-100 flex items-center justify-between gap-1">
                   <div className="min-w-0">
-                    <div className="text-[10px] font-bold text-slate-400 uppercase">District</div>
+                    <div className="text-[10px] font-bold text-slate-400 uppercase">
+                      {lang === 'ta' ? 'மாவட்டம்' : 'District'}
+                    </div>
                     <div className="font-extrabold text-slate-900 truncate">
                       {lang === 'ta' ? currentDistrict.nameTa : currentDistrict.name}
                     </div>
@@ -377,7 +393,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                   <button
                     type="button"
                     onClick={handleDistrictMic}
-                    title="Speak district name"
+                    title={lang === 'ta' ? 'மாவட்ட பெயரை சொல்லுங்கள்' : 'Speak district name'}
                     className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition ${
                       districtListening
                         ? 'bg-red-600 text-white animate-pulse'
@@ -388,13 +404,17 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                   </button>
                 </div>
                 <div className="bg-white rounded-xl px-3 py-2 border border-emerald-100">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase">Phone</div>
+                  <div className="text-[10px] font-bold text-slate-400 uppercase">
+                    {lang === 'ta' ? 'போன்' : 'Phone'}
+                  </div>
                   <div className="font-extrabold text-slate-900 truncate">
                     {phone || (lang === 'ta' ? 'விருப்பப்பட்டால்' : 'Optional')}
                   </div>
                 </div>
                 <div className="bg-white rounded-xl px-3 py-2 border border-emerald-100">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase">Main Crop</div>
+                  <div className="text-[10px] font-bold text-slate-400 uppercase">
+                    {lang === 'ta' ? 'முக்கிய பயிர்' : 'Main Crop'}
+                  </div>
                   <div className="font-extrabold text-slate-900 truncate">
                     {CROP_LIST.find((c) => c.id === mainCrop)?.emoji}{' '}
                     {CROP_LIST.find((c) => c.id === mainCrop)?.name[lang]}
@@ -460,7 +480,9 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
           </button>
 
           <p className="text-[10.5px] text-center text-slate-400 font-medium">
-            Voice + Text saved securely on this device • SMS OTP ready for production • ₹0 cost
+            {lang === 'ta'
+              ? 'குரல் + உரை இந்த சாதனத்தில் பாதுகாப்பாக சேமிக்கப்படும் • ₹0 இலவசம்'
+              : 'Voice + Text saved securely on this device • SMS OTP ready • ₹0 cost'}
           </p>
         </div>
       </div>

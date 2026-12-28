@@ -172,7 +172,11 @@ export default function App() {
     setFarmer(profile);
     setInput((prev) => ({ ...prev, cropId: profile.mainCrop }));
     setTab('home');
-    showToast(`Welcome ${profile.name}! Account created.`);
+    showToast(
+      lang === 'ta'
+        ? `வணக்கம் ${profile.name}! கணக்கு தொடங்கப்பட்டது.`
+        : `Welcome ${profile.name}! Account created.`
+    );
     if (autoVoiceGuide) {
       const nextDist = getDistrictById(profile.districtId);
       const nextCrop = CROPS[profile.mainCrop];
@@ -407,7 +411,11 @@ export default function App() {
     const updated = backendApi.addHistoryItem(item);
     setHistory(updated);
     setJustSaved(true);
-    showToast('Harvest plan saved to your history!');
+    showToast(
+      lang === 'ta'
+        ? 'அறுவடை திட்டம் வரலாற்றில் சேமிக்கப்பட்டது!'
+        : 'Harvest plan saved to your history!'
+    );
     setTimeout(() => setJustSaved(false), 2000);
   };
 
@@ -417,16 +425,27 @@ export default function App() {
     const updatedFarmer = { ...farmer, districtId, village: nextDist.name };
     backendApi.saveFarmerProfile(updatedFarmer);
     setFarmer(updatedFarmer);
-    const action = `Switched to ${nextDist.name}`;
+    const action =
+      lang === 'ta'
+        ? `${nextDist.nameTa} மாற்றப்பட்டது`
+        : `Switched to ${nextDist.name}`;
     setLastAiAction(action);
     speakPageQuestion(tab, { dist: nextDist, action });
-    showToast(`Switched location to ${nextDist.name}`);
+    showToast(
+      lang === 'ta'
+        ? `இடம் ${nextDist.nameTa} என மாற்றப்பட்டது`
+        : `Switched location to ${nextDist.name}`
+    );
   };
 
   const handleFeedback = (id: string, actualPriceKg: number) => {
     const updated = backendApi.updateHistoryFeedback(id, actualPriceKg);
     setHistory(updated);
-    showToast('Thank you! Feedback saved to improve AI accuracy.');
+    showToast(
+      lang === 'ta'
+        ? 'நன்றி! AI துல்லியத்தை உயர்த்த உங்கள் கருத்து சேமிக்கப்பட்டது.'
+        : 'Thank you! Feedback saved to improve AI accuracy.'
+    );
   };
 
   // Ask native-style Location Permission right after entering the app!
@@ -462,7 +481,11 @@ export default function App() {
       setShowLocModal(false);
       showToast(
         mode === 'while_using'
-          ? '📍 Location ON — Buyer & Mandi map unlocked!'
+          ? lang === 'ta'
+            ? '📍 இருப்பிடம் ON — வரைபடம் திறக்கப்பட்டது!'
+            : '📍 Location ON — Buyer & Mandi map unlocked!'
+          : lang === 'ta'
+          ? '📍 இந்த முறை மட்டும் இருப்பிடம் ON!'
           : '📍 Location ON for this session only!'
       );
     };
@@ -481,7 +504,11 @@ export default function App() {
   const handleDenyLocation = () => {
     setLocationPerm('denied');
     setShowLocModal(false);
-    showToast('Location OFF — map pins stay locked for privacy.');
+    showToast(
+      lang === 'ta'
+        ? 'இருப்பிடம் OFF — பாதுகாப்பிற்காக வரைபடம் பூட்டப்பட்டுள்ளது.'
+        : 'Location OFF — map pins stay locked for privacy.'
+    );
   };
 
   const handleResetFarmer = () => {
@@ -566,7 +593,13 @@ export default function App() {
                   : 'bg-white/15 text-white border-white/25'
               }`}
             >
-              {viewMode === 'expert' ? '★ Expert' : 'Farmer'}
+              {viewMode === 'expert'
+                ? lang === 'ta'
+                  ? '★ நிபுணர்'
+                  : '★ Expert'
+                : lang === 'ta'
+                ? 'விவசாயி'
+                : 'Farmer'}
             </button>
             <button
               onClick={() => {
@@ -627,11 +660,17 @@ export default function App() {
               lang={lang}
               onSelectCrop={(cropId) => {
                 setInput((prev) => ({ ...prev, cropId }));
-                const action = `Selected ${CROPS[cropId].name.en}`;
+                const cName = CROPS[cropId].name[lang];
+                const action =
+                  lang === 'ta' ? `${cName} தேர்வு செய்யப்பட்டது` : `Selected ${cName}`;
                 setLastAiAction(action);
                 setTab('plan');
                 speakPageQuestion('plan', { cropId, action });
-                showToast('Loaded crop profit & risk charts!');
+                showToast(
+                  lang === 'ta'
+                    ? `${cName} லாப & அபாய சார்ட் ஏற்றப்பட்டது!`
+                    : 'Loaded crop profit & risk charts!'
+                );
               }}
               onOpenDistrictSwitcher={() => setTab('profile')}
             />
@@ -641,9 +680,23 @@ export default function App() {
               input={input}
               onChangeInput={(patch) => {
                 setInput((prev) => ({ ...prev, ...patch }));
-                if (patch.cropId) setLastAiAction(`Switched to ${CROPS[patch.cropId].name.en}`);
-                else if (patch.hasColdStoreAccess !== undefined)
-                  setLastAiAction(patch.hasColdStoreAccess ? 'Cold Storage ON' : 'Cold Storage OFF');
+                if (patch.cropId) {
+                  setLastAiAction(
+                    lang === 'ta'
+                      ? `${CROPS[patch.cropId].name.ta} மாற்றப்பட்டது`
+                      : `Switched to ${CROPS[patch.cropId].name.en}`
+                  );
+                } else if (patch.hasColdStoreAccess !== undefined) {
+                  setLastAiAction(
+                    lang === 'ta'
+                      ? patch.hasColdStoreAccess
+                        ? 'குளிர் சேமிப்பு ON'
+                        : 'குளிர் சேமிப்பு OFF'
+                      : patch.hasColdStoreAccess
+                      ? 'Cold Storage ON'
+                      : 'Cold Storage OFF'
+                  );
+                }
               }}
               forecast={forecast}
               district={district}

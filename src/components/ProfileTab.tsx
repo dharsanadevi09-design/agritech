@@ -69,17 +69,19 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
           <div className="flex-1 min-w-0">
             <h2 className="text-lg font-extrabold truncate">{farmer.name}</h2>
             <p className="text-xs text-emerald-100 font-medium">
-              +91 {farmer.phone} • {farmer.farmAcres} acres
+              +91 {farmer.phone} • {farmer.farmAcres} {lang === 'ta' ? 'ஏக்கர்' : 'acres'}
             </p>
             <div className="flex items-center gap-1.5 mt-1">
               <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-white/15 px-2 py-0.5 rounded-full">
                 {farmer.voiceCreated ? (
                   <>
-                    <Mic className="w-3 h-3 text-emerald-300" /> Voice Onboarded
+                    <Mic className="w-3 h-3 text-emerald-300" />{' '}
+                    {lang === 'ta' ? 'குரல் கணக்கு' : 'Voice Onboarded'}
                   </>
                 ) : (
                   <>
-                    <UserCheck className="w-3 h-3 text-emerald-300" /> Verified Farmer
+                    <UserCheck className="w-3 h-3 text-emerald-300" />{' '}
+                    {lang === 'ta' ? 'சரிபார்க்கப்பட்ட விவசாயி' : 'Verified Farmer'}
                   </>
                 )}
               </span>
@@ -91,7 +93,8 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
         <div className="mt-4 bg-white/12 rounded-2xl p-2.5 flex flex-col gap-1.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-bold flex items-center gap-1 text-emerald-100">
-              <MapPin className="w-3.5 h-3.5" /> District (38 TN)
+              <MapPin className="w-3.5 h-3.5" />{' '}
+              {lang === 'ta' ? 'மாவட்டம் (38)' : 'District (38 TN)'}
             </span>
             <div className="flex items-center gap-1.5">
               <button
@@ -136,7 +139,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
           </div>
         </div>
         <div className="text-right text-[11px] font-bold text-emerald-800">
-          {history.length} saved plans
+          {history.length} {lang === 'ta' ? 'சேமித்த திட்டங்கள்' : 'saved plans'}
         </div>
       </div>
 
@@ -174,7 +177,8 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
                   </div>
                   {item.savedAmount > 0 && (
                     <div className="text-[10px] font-extrabold text-emerald-600">
-                      +₹{item.savedAmount.toLocaleString('en-IN')} saved
+                      +₹{item.savedAmount.toLocaleString('en-IN')}{' '}
+                      {lang === 'ta' ? 'சேமிப்பு' : 'saved'}
                     </div>
                   )}
                 </div>
@@ -183,13 +187,15 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
               {item.actualPriceKg ? (
                 <div className="text-[11px] font-bold text-teal-800 bg-teal-50 border border-teal-200 rounded-lg px-2.5 py-1 flex items-center gap-1">
                   <Check className="w-3.5 h-3.5" />
-                  Feedback logged: actually sold at ₹{item.actualPriceKg}/kg (helps AI learn!)
+                  {lang === 'ta'
+                    ? `கருத்து பதிவு: விற்ற விலை ₹${item.actualPriceKg}/கிலோ (AI கற்றலுக்கு உதவும்!)`
+                    : `Feedback logged: actually sold at ₹${item.actualPriceKg}/kg (helps AI learn!)`}
                 </div>
               ) : (
                 <div className="flex gap-1.5">
                   <input
                     type="number"
-                    placeholder="Actual ₹/kg sold?"
+                    placeholder={lang === 'ta' ? 'விற்ற விலை ₹/கிலோ?' : 'Actual ₹/kg sold?'}
                     value={draftPrices[item.id] ?? ''}
                     onChange={(e) =>
                       setDraftPrices((p) => ({ ...p, [item.id]: e.target.value }))
@@ -206,7 +212,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
                     }}
                     className="bg-[#123526] text-white text-xs font-extrabold px-3 py-1.5 rounded-lg"
                   >
-                    Log
+                    {lang === 'ta' ? 'பதிவு' : 'Log'}
                   </button>
                 </div>
               )}
@@ -221,7 +227,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
         className="w-full py-3.5 rounded-2xl border-2 border-red-200 bg-red-50 hover:bg-red-100 text-red-800 font-extrabold text-xs flex items-center justify-center gap-2 transition"
       >
         <LogOut className="w-4 h-4" />
-        {t.signOut} (Re-run Voice Signup Demo)
+        {t.signOut}
       </button>
     </div>
   );

@@ -274,7 +274,11 @@ export const AiGuideBar: React.FC<AiGuideBarProps> = ({
             <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-emerald-800 uppercase tracking-wide">
               <Sparkles className="w-3 h-3" />
               {lang === 'ta' ? 'AI குரல் வழிகாட்டி' : 'AI Voice Guide'}
-              {speaking && <span className="text-emerald-600 animate-pulse">• Speaking</span>}
+              {speaking && (
+                <span className="text-emerald-600 animate-pulse">
+                  • {lang === 'ta' ? 'பேசுகிறது' : 'Speaking'}
+                </span>
+              )}
             </span>
             <div className="flex items-center gap-1 shrink-0">
               {inConversation && (
@@ -320,7 +324,7 @@ export const AiGuideBar: React.FC<AiGuideBarProps> = ({
                 }`}
               >
                 {autoSpeak ? <Volume2 className="w-3 h-3" /> : <VolumeX className="w-3 h-3" />}
-                <span>{autoSpeak ? 'AUTO' : 'OFF'}</span>
+                <span>{autoSpeak ? (lang === 'ta' ? 'தானியங்கி' : 'AUTO') : (lang === 'ta' ? 'நிறுத்தம்' : 'OFF')}</span>
               </button>
               <button
                 type="button"
@@ -358,7 +362,7 @@ export const AiGuideBar: React.FC<AiGuideBarProps> = ({
               >
                 {turn.role === 'ai' && turn.source === 'gemini_live' && (
                   <span className="block text-[9px] font-extrabold text-emerald-700 uppercase mb-0.5">
-                    ✨ Gemini AI Live
+                    ✨ {lang === 'ta' ? 'ஜெமினி AI நேரடி' : 'Gemini AI Live'}
                   </span>
                 )}
                 {turn.text}
@@ -367,7 +371,7 @@ export const AiGuideBar: React.FC<AiGuideBarProps> = ({
           ))}
           {thinking && (
             <div className="text-[11px] font-bold text-emerald-700 px-2 animate-pulse">
-              ✨ Thinking...
+              ✨ {lang === 'ta' ? 'பதில் தயாராகிறது...' : 'Thinking...'}
             </div>
           )}
           <div ref={threadEndRef} />
