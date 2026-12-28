@@ -6,7 +6,6 @@ import {
   Users,
   User,
   Mic,
-  Sprout,
   Globe,
   Download,
 } from 'lucide-react';
@@ -125,9 +124,21 @@ export default function App() {
     showToast(`Welcome ${profile.name}! Account created.`);
   };
 
-  const handleVoiceCommand = (cmd: ParsedCommand) => {
+  const handleVoiceCommand = (cmd: ParsedCommand): string => {
     const nextLang = cmd.switchLang ?? lang;
     if (cmd.switchLang) setLang(cmd.switchLang);
+
+    let nextDistrict = district;
+    if (cmd.districtId && farmer) {
+      nextDistrict = getDistrictById(cmd.districtId);
+      const updatedFarmer = {
+        ...farmer,
+        districtId: nextDistrict.id,
+        village: nextDistrict.name,
+      };
+      backendApi.saveFarmerProfile(updatedFarmer);
+      setFarmer(updatedFarmer);
+    }
 
     const patch: Partial<HarvestInput> = {};
     if (cmd.cropId) patch.cropId = cmd.cropId;
@@ -137,21 +148,79 @@ export default function App() {
     if (cmd.ambientTempC !== undefined) patch.ambientTempC = cmd.ambientTempC;
     if (cmd.hasColdStoreAccess !== undefined) patch.hasColdStoreAccess = cmd.hasColdStoreAccess;
 
-    const mergedInput = { ...input, ...patch };
-    if (Object.keys(patch).length > 0) {
+    const mergedInput: HarvestInput = {
+      ...input,
+      ...patch,
+      ...(cmd.districtId
+        ? {
+            ambientTempC: patch.ambientTempC ?? nextDistrict.defaultTempC,
+            humidityPct: nextDistrict.defaultHumidity,
+            arrivalSurgePct: Math.round(nextDistrict.arrivalPressure * 100),
+          }
+        : {}),
+    };
+
+    if (Object.keys(patch).length > 0 || cmd.districtId) {
       setInput(mergedInput);
     }
 
     if (cmd.switchMode) setViewMode(cmd.switchMode);
     if (cmd.switchTab) setTab(cmd.switchTab);
 
-    if (cmd.speakAdvice || Object.keys(patch).length > 0) {
-      const updated = backendApi.computeForecast(mergedInput, district);
-      setTimeout(() => {
-        speakText(updated.forecast.voiceScript[nextLang], nextLang);
-      }, 220);
+    const { forecast: fresh } = backendApi.computeForecast(mergedInput, nextDistrict);
+    const localRate = fresh.todayScenario.grossRevenue > 0
+      ? Math.round(fresh.todayScenario.grossRevenue / fresh.todayScenario.sellableKg)
+      : 0;
+
+    // Craft exact smart conversational AI reply for every intent
+    let reply = '';
+    if (cmd.intent === 'greeting') {
+      reply =
+        nextLang === 'ta'
+          ? `வணக்கம் ${farmer?.name ?? ''}! ${nextDistrict.nameTa} வானிலை, மண்டி விலை, குளிர் சேமிப்பு அல்லது லாபம் பற்றி கேளுங்கள்.`
+          : `Vanakkam ${farmer?.name ?? ''}! Ask me about ${nextDistrict.name} prices, cold storage, spoilage loss, or best buyers.`;
+    } else if (cmd.intent === 'district') {
+      reply =
+        nextLang === 'ta'
+          ? `${nextDistrict.nameTa} மாவட்டத்திற்கு மாற்றியாச்சு! இன்றைய மண்டி விலை ₹${localRate}/கிலோ. சிறந்த வழி: ${fresh.winner.title.ta} (~₹${fresh.winner.expectedNet.toLocaleString('en-IN')}).`
+          : `Switched to ${nextDistrict.name}! Today's rate is ₹${localRate}/kg at ${nextDistrict.localMandiName}. Best plan: ${fresh.winner.title.en} (~₹${fresh.winner.expectedNet.toLocaleString('en-IN')}).`;
+    } else if (cmd.intent === 'price_query') {
+      reply =
+        nextLang === 'ta'
+          ? `${nextDistrict.nameTa} மண்டியில் இன்றைய விலை ~₹${localRate}/கிலோ. ${fresh.headlineAdvice.ta}`
+          : `In ${nextDistrict.name}, today's rate is ~₹${localRate}/kg. ${fresh.headlineAdvice.en}`;
+    } else if (cmd.intent === 'loss_query') {
+      reply =
+        nextLang === 'ta'
+          ? `அதிக அபாயம்: ${fresh.topBottleneck.label.ta} (${fresh.topBottleneck.lossPct}%). வெளியில் வைத்தால் ${fresh.worstScenario.lostCrates} கிரேட் அழுகும்!`
+          : `Top risk: ${fresh.topBottleneck.label.en} (${fresh.topBottleneck.lossPct}%). Keeping outside risks losing ~${fresh.worstScenario.lostCrates} crates!`;
+    } else if (cmd.intent === 'buyer_query') {
+      const top = fresh.buyerMatches[0];
+      reply =
+        nextLang === 'ta'
+          ? `சிறந்த வாங்குபவர்: ${top.node.name} (${top.score}% match) — நிகரம் ₹${top.netPayout.toLocaleString('en-IN')}.`
+          : `Top buyer match: ${top.node.name} (${top.score}% match) — est. payout ₹${top.netPayout.toLocaleString('en-IN')}.`;
+    } else if (cmd.intent === 'map_query') {
+      reply =
+        nextLang === 'ta'
+          ? `${nextDistrict.nameTa} வரைபடம் திறக்கப்பட்டது — மண்டி, குளிர் சேமிப்பு மற்றும் பாதை அபாயத்தை பாருங்கள்.`
+          : `Opened ${nextDistrict.name} map with mandis, cold storage, and route risk lines.`;
+    } else if (cmd.intent === 'unknown') {
+      reply =
+        nextLang === 'ta'
+          ? 'புரியவில்லை — "மதுரை தக்காளி விலை", "80 கிரேட் தக்காளி" அல்லது "வரைபடம் காட்டு" என முயற்சி செய்யவும்.'
+          : 'Try asking: "Madurai tomato rate", "80 crate thakkali", "tamil la sollu", or "show map".';
+    } else {
+      reply = fresh.voiceScript[nextLang];
     }
-    showToast(cmd.summaryText);
+
+    if (cmd.intent !== 'unknown') {
+      setTimeout(() => {
+        speakText(reply, nextLang);
+      }, 150);
+    }
+    showToast(cmd.summaryText || reply);
+    return reply;
   };
 
   const handleSavePlan = () => {
@@ -224,16 +293,18 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#DAE9DE] via-[#EAF4EC] to-[#F3EFE2] flex justify-center relative overflow-x-hidden">
+    <div className="min-h-screen bg-gradient-to-b from-[#DCEEE2] via-[#ECF6EE] to-[#F3F7EE] flex justify-center relative overflow-x-hidden">
       <AnimatedBackground variant="app" />
       {/* Mobile-first App Shell */}
-      <div className="w-full max-w-[460px] min-h-screen bg-[#F4F7F2]/88 backdrop-blur-sm flex flex-col shadow-2xl relative z-10">
+      <div className="w-full max-w-[460px] min-h-screen bg-[#F4F7F2]/76 backdrop-blur-[2px] flex flex-col shadow-2xl relative z-10">
         {/* Sticky App Top Bar */}
-        <header className="sticky top-0 z-30 bg-[#123526] text-white px-4 py-3 flex items-center justify-between shadow-md">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-xl bg-emerald-400/20 border border-emerald-300/40 flex items-center justify-center">
-              <Sprout className="w-5 h-5 text-emerald-300" />
-            </div>
+        <header className="sticky top-0 z-30 bg-[#123526] text-white px-4 py-2.5 flex items-center justify-between shadow-md">
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/app-icon-192.png"
+              alt="AgriSense AI Logo"
+              className="w-9 h-9 rounded-xl bg-white p-0.5 object-contain shadow-sm"
+            />
             <div>
               <h1 className="text-sm font-black tracking-tight leading-none">
                 {t.appName}
@@ -379,6 +450,7 @@ export default function App() {
           onClose={() => setVoiceOpen(false)}
           lang={lang}
           currentInput={input}
+          districtName={lang === 'ta' ? district.nameTa : district.name}
           onExecuteCommand={handleVoiceCommand}
         />
       </div>

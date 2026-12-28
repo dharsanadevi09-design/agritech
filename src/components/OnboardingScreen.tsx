@@ -4,7 +4,6 @@ import {
   MicOff,
   MapPin,
   CheckCircle2,
-  Sprout,
   Globe,
   Volume2,
   Sparkles,
@@ -13,7 +12,7 @@ import {
 } from 'lucide-react';
 import { CropId, FarmerProfile, Language } from '../types';
 import { CROP_LIST, DISTRICTS, findNearestDistrict, getDistrictById } from '../data/agriData';
-import { parseOnboardingText } from '../engine/voiceParser';
+import { detectDistrictFuzzy, parseOnboardingText } from '../engine/voiceParser';
 import { speakText, startVoiceCapture } from '../services/speech';
 import { UI_TEXT } from '../i18n';
 import { AnimatedBackground } from './AnimatedBackground';
@@ -49,6 +48,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
   const [stopFn, setStopFn] = useState<(() => void) | null>(null);
   const [voiceError, setVoiceError] = useState('');
   const [locating, setLocating] = useState(false);
+  const [districtListening, setDistrictListening] = useState(false);
   const [voiceUsed, setVoiceUsed] = useState(false);
   const [showEdit, setShowEdit] = useState(false);
 
@@ -122,6 +122,24 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
     );
   };
 
+  const handleDistrictMic = () => {
+    if (districtListening) return;
+    setVoiceError('');
+    setDistrictListening(true);
+    startVoiceCapture(
+      lang,
+      (transcript) => {
+        const found = detectDistrictFuzzy(transcript);
+        if (found) {
+          setDistrictId(found);
+          setVoiceUsed(true);
+        }
+      },
+      () => setDistrictListening(false),
+      (msg) => setVoiceError(msg)
+    );
+  };
+
   const handleConfirm = () => {
     const finalDistrict = getDistrictById(districtId);
     const profile: FarmerProfile = {
@@ -153,9 +171,11 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
         {/* Top bar */}
         <div className="flex items-center justify-between text-white">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-400/20 border border-emerald-300/40 flex items-center justify-center">
-              <Sprout className="w-6 h-6 text-emerald-300" />
-            </div>
+            <img
+              src="/app-icon-192.png"
+              alt="AgriSense AI Logo"
+              className="w-11 h-11 rounded-2xl bg-white p-0.5 object-contain shadow-lg"
+            />
             <div>
               <h1 className="text-lg font-extrabold tracking-tight leading-none">
                 {t.appName}
@@ -328,11 +348,25 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                     {name || 'Murugan (default)'}
                   </div>
                 </div>
-                <div className="bg-white rounded-xl px-3 py-2 border border-emerald-100">
-                  <div className="text-[10px] font-bold text-slate-400 uppercase">District</div>
-                  <div className="font-extrabold text-slate-900 truncate">
-                    {lang === 'ta' ? currentDistrict.nameTa : currentDistrict.name}
+                <div className="bg-white rounded-xl px-2.5 py-2 border border-emerald-100 flex items-center justify-between gap-1">
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-bold text-slate-400 uppercase">District</div>
+                    <div className="font-extrabold text-slate-900 truncate">
+                      {lang === 'ta' ? currentDistrict.nameTa : currentDistrict.name}
+                    </div>
                   </div>
+                  <button
+                    type="button"
+                    onClick={handleDistrictMic}
+                    title="Speak district name"
+                    className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition ${
+                      districtListening
+                        ? 'bg-red-600 text-white animate-pulse'
+                        : 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                    }`}
+                  >
+                    <Mic className="w-3.5 h-3.5" />
+                  </button>
                 </div>
                 <div className="bg-white rounded-xl px-3 py-2 border border-emerald-100">
                   <div className="text-[10px] font-bold text-slate-400 uppercase">Phone</div>

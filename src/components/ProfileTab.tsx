@@ -11,6 +11,8 @@ import { ProfitShieldScene } from './AgriIllustrations';
 import { FarmerProfile, Language, SaleHistoryItem } from '../types';
 import { CROPS, DISTRICTS } from '../data/agriData';
 import { UI_TEXT } from '../i18n';
+import { detectDistrictFuzzy } from '../engine/voiceParser';
+import { startVoiceCapture } from '../services/speech';
 
 interface ProfileTabProps {
   farmer: FarmerProfile;
@@ -31,7 +33,29 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
 }) => {
   const t = UI_TEXT[lang];
   const [draftPrices, setDraftPrices] = useState<Record<string, string>>({});
+  const [distMicActive, setDistMicActive] = useState(false);
+  const [distMsg, setDistMsg] = useState('');
   const totalSaved = history.reduce((sum, h) => sum + h.savedAmount, 0);
+
+  const handleDistrictVoice = () => {
+    if (distMicActive) return;
+    setDistMsg('');
+    setDistMicActive(true);
+    startVoiceCapture(
+      lang,
+      (transcript) => {
+        const found = detectDistrictFuzzy(transcript);
+        if (found) {
+          onChangeDistrict(found);
+          setDistMsg(`✓ ${DISTRICTS.find((d) => d.id === found)?.name}`);
+        } else {
+          setDistMsg(`Heard: "${transcript}" — try Madurai, Salem, Erode...`);
+        }
+      },
+      () => setDistMicActive(false),
+      (msg) => setDistMsg(msg)
+    );
+  };
 
   return (
     <div className="flex flex-col gap-3.5 pb-4">
@@ -62,22 +86,38 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
           </div>
         </div>
 
-        {/* District Switcher */}
-        <div className="mt-4 bg-white/12 rounded-2xl p-2.5 flex items-center justify-between gap-2">
-          <span className="text-xs font-bold flex items-center gap-1 text-emerald-100">
-            <MapPin className="w-3.5 h-3.5" /> District
-          </span>
-          <select
-            value={farmer.districtId}
-            onChange={(e) => onChangeDistrict(e.target.value)}
-            className="bg-white text-slate-900 rounded-xl px-3 py-1.5 text-xs font-extrabold outline-none"
-          >
-            {DISTRICTS.map((d) => (
-              <option key={d.id} value={d.id}>
-                {lang === 'ta' ? d.nameTa : d.name}
-              </option>
-            ))}
-          </select>
+        {/* District Switcher + Voice Mic */}
+        <div className="mt-4 bg-white/12 rounded-2xl p-2.5 flex flex-col gap-1.5">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-xs font-bold flex items-center gap-1 text-emerald-100">
+              <MapPin className="w-3.5 h-3.5" /> District
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={handleDistrictVoice}
+                title="Speak district name"
+                className={`w-8 h-8 rounded-xl flex items-center justify-center transition ${
+                  distMicActive ? 'bg-red-500 text-white animate-pulse' : 'bg-amber-400 text-slate-950'
+                }`}
+              >
+                <Mic className="w-4 h-4" />
+              </button>
+              <select
+                value={farmer.districtId}
+                onChange={(e) => onChangeDistrict(e.target.value)}
+                className="bg-white text-slate-900 rounded-xl px-3 py-1.5 text-xs font-extrabold outline-none"
+              >
+                {DISTRICTS.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {lang === 'ta' ? d.nameTa : d.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+          {distMsg && (
+            <div className="text-[11px] font-bold text-amber-200 px-1">{distMsg}</div>
+          )}
         </div>
       </div>
 

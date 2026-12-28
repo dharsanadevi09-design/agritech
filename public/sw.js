@@ -1,5 +1,12 @@
-const CACHE_NAME = 'agrisense-ai-v1';
-const CORE_ASSETS = ['/', '/index.html', '/manifest.json', '/icon.svg'];
+const CACHE_NAME = 'agrisense-ai-v2';
+const CORE_ASSETS = [
+  '/',
+  '/index.html',
+  '/manifest.json',
+  '/app-icon-192.png',
+  '/app-icon-512.png',
+  '/favicon.png',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

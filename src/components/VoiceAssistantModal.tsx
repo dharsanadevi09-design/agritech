@@ -1,23 +1,24 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Mic, MicOff, X, Send, Sparkles, PlayCircle } from 'lucide-react';
+import { Mic, MicOff, X, Send, Sparkles, PlayCircle, Volume2 } from 'lucide-react';
 import { HarvestInput, Language } from '../types';
 import { parseVoiceCommand, ParsedCommand } from '../engine/voiceParser';
-import { startVoiceCapture } from '../services/speech';
+import { speakText, startVoiceCapture } from '../services/speech';
 
 interface VoiceAssistantModalProps {
   open: boolean;
   onClose: () => void;
   lang: Language;
   currentInput: HarvestInput;
-  onExecuteCommand: (cmd: ParsedCommand) => void;
+  districtName: string;
+  onExecuteCommand: (cmd: ParsedCommand) => string;
 }
 
 const QUICK_CMDS = [
+  'Madurai tomato rate',
+  'Salem',
   'nooru crate thakkali, 12 hour delay',
   '1 ton onion, cold storage',
-  '6 hours late aana enna aagum?',
   'tamil la sollu',
-  'Open expert mode',
   'Show map',
 ];
 
@@ -26,12 +27,14 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
   onClose,
   lang,
   currentInput,
+  districtName,
   onExecuteCommand,
 }) => {
   const [text, setText] = useState('');
   const [isListening, setIsListening] = useState(false);
   const [stopFn, setStopFn] = useState<(() => void) | null>(null);
   const [feedback, setFeedback] = useState('');
+  const [aiReply, setAiReply] = useState('');
   const [simulating, setSimulating] = useState(false);
   const latestTextRef = useRef('');
 
@@ -45,18 +48,14 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
     if (!raw.trim()) return;
     const cmd = parseVoiceCommand(raw, currentInput);
     setFeedback(cmd.summaryText);
-    onExecuteCommand(cmd);
-    setTimeout(() => {
-      onClose();
-      setText('');
-      setFeedback('');
-      setSimulating(false);
-    }, 950);
+    const reply = onExecuteCommand(cmd);
+    setAiReply(reply);
+    setSimulating(false);
   };
 
-  // Animated voice demo simulator (works even on PCs without a mic!)
   const simulateVoice = (phrase: string) => {
     setSimulating(true);
+    setAiReply('');
     setFeedback(lang === 'ta' ? 'கேட்கிறது...' : 'Listening...');
     let idx = 0;
     const timer = setInterval(() => {
@@ -66,9 +65,9 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
       if (idx >= phrase.length) {
         clearInterval(timer);
         setSimulating(false);
-        setTimeout(() => runCommand(phrase), 350);
+        setTimeout(() => runCommand(phrase), 260);
       }
-    }, 45);
+    }, 35);
   };
 
   const toggleMic = () => {
@@ -79,6 +78,7 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
     }
     setIsListening(true);
     setFeedback('');
+    setAiReply('');
     setText('');
     const stop = startVoiceCapture(
       lang,
@@ -86,9 +86,8 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
       () => {
         setIsListening(false);
         setStopFn(null);
-        // Smart auto-execute right after speaker finishes!
-        if (latestTextRef.current.trim().length > 2) {
-          setTimeout(() => runCommand(latestTextRef.current), 450);
+        if (latestTextRef.current.trim().length > 1) {
+          setTimeout(() => runCommand(latestTextRef.current), 280);
         }
       },
       (msg) => setFeedback(msg)
@@ -100,18 +99,20 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-end justify-center p-3">
-      <div className="w-full max-w-[440px] bg-white rounded-3xl p-5 shadow-2xl flex flex-col gap-3.5 screen-enter">
+      <div className="w-full max-w-[440px] bg-white rounded-3xl p-5 shadow-2xl flex flex-col gap-3 screen-enter">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
-              <Sparkles className="w-4 h-4" />
-            </span>
+          <div className="flex items-center gap-2.5">
+            <img
+              src="/app-icon-192.png"
+              alt="AgriSense AI"
+              className="w-9 h-9 rounded-xl border border-emerald-200 p-0.5 object-contain"
+            />
             <div>
               <h3 className="text-sm font-extrabold text-slate-900">
                 AgriSense Smart Voice AI
               </h3>
               <p className="text-[11px] text-slate-500 font-medium">
-                Auto-runs • English, Tanglish &amp; Tamil numbers
+                {districtName} • 12 TN Districts • Tamil &amp; Tanglish
               </p>
             </div>
           </div>
@@ -127,7 +128,7 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
         </div>
 
         {/* Mic + Equalizer Visualizer */}
-        <div className="flex flex-col items-center py-1.5">
+        <div className="flex flex-col items-center py-1">
           <div className="relative flex items-center justify-center">
             {activeWave && (
               <>
@@ -150,8 +151,7 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
             </button>
           </div>
 
-          {/* Animated Wave Bars */}
-          <div className="h-5 flex items-center gap-1 mt-2.5">
+          <div className="h-5 flex items-center gap-1 mt-2">
             {activeWave ? (
               [0, 1, 2, 3, 4, 5, 6].map((i) => (
                 <span
@@ -163,8 +163,8 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
             ) : (
               <span className="text-xs font-bold text-slate-600">
                 {lang === 'ta'
-                  ? 'மைக் அழுத்தி பேசுங்கள் — தானாக இயங்கும்!'
-                  : 'Tap mic & speak — auto-calculates when done!'}
+                  ? 'மாவட்டம், விலை, கிரேட் எதுவும் பேசுங்கள்!'
+                  : 'Say district, rate, crates, or "tamil la sollu"'}
               </span>
             )}
           </div>
@@ -176,7 +176,7 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
             value={text}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && runCommand(text)}
-            placeholder='e.g. "nooru crate thakkali, 12 hrs delay"'
+            placeholder='e.g. "Madurai tomato rate" or "Salem"'
             className="flex-1 bg-slate-100 border border-slate-200 focus:border-emerald-600 outline-none rounded-2xl px-3.5 py-2.5 text-sm font-medium"
           />
           <button
@@ -187,17 +187,49 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
           </button>
         </div>
 
-        {feedback && (
-          <div className="text-xs font-bold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 text-center">
+        {/* Smart AI Reply Bubble */}
+        {aiReply && (
+          <div className="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3 flex flex-col gap-2">
+            <div className="flex items-center justify-between">
+              <span className="inline-flex items-center gap-1 text-[10.5px] font-extrabold text-emerald-800 uppercase">
+                <Sparkles className="w-3.5 h-3.5" />
+                AI Response {feedback ? `• ${feedback}` : ''}
+              </span>
+              <button
+                onClick={() => speakText(aiReply, lang)}
+                className="inline-flex items-center gap-1 text-[10.5px] font-bold bg-white text-emerald-900 px-2 py-0.5 rounded-full border border-emerald-200"
+              >
+                <Volume2 className="w-3 h-3" /> Hear
+              </button>
+            </div>
+            <p className="text-xs font-bold text-slate-900 leading-relaxed">
+              {aiReply}
+            </p>
+            <button
+              onClick={() => {
+                setAiReply('');
+                setText('');
+                setFeedback('');
+                onClose();
+              }}
+              className="w-full py-2 rounded-xl bg-[#123526] text-white text-xs font-extrabold"
+            >
+              Done — View Updated Screen
+            </button>
+          </div>
+        )}
+
+        {!aiReply && feedback && (
+          <div className="text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-center">
             {feedback}
           </div>
         )}
 
-        {/* Quick Voice Demo chips (simulate live speech even without PC mic!) */}
+        {/* Quick Voice Demo chips */}
         <div className="flex flex-col gap-1.5">
           <span className="text-[10.5px] font-bold text-slate-400 uppercase flex items-center gap-1">
             <PlayCircle className="w-3.5 h-3.5 text-emerald-600" />
-            No mic? Tap to simulate voice command:
+            Tap to simulate voice command:
           </span>
           <div className="flex flex-wrap gap-1.5">
             {QUICK_CMDS.map((q) => (
