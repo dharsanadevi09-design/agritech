@@ -42,6 +42,7 @@ import {
 import { CROP_LIST, CROPS } from '../data/agriData';
 import { UI_TEXT } from '../i18n';
 import { speakText, stopSpeaking } from '../services/speech';
+import { ProduceArtwork } from './ProduceArtwork';
 import {
   HarvestScene,
   PackingScene,
@@ -108,6 +109,14 @@ export const PlanTab: React.FC<PlanTabProps> = ({
     fill: s.recommended ? '#059669' : s.avoid ? '#DC2626' : s.id === 'ship_city' ? '#0F766E' : '#64748B',
   }));
 
+  const categoryShelfData = CROP_LIST.filter((c) => c.category === crop.category)
+    .slice(0, 6)
+    .map((c) => ({
+      name: c.name.en.split(' ')[0],
+      ambient: c.shelfLifeAmbientDays,
+      cold: c.shelfLifeColdDays,
+    }));
+
   const priceFanData = forecast.priceFan.map((p) => ({
     ...p,
     band: p.p10 !== undefined && p.p90 !== undefined ? [p.p10, p.p90] : undefined,
@@ -117,10 +126,28 @@ export const PlanTab: React.FC<PlanTabProps> = ({
     <div className="flex flex-col gap-3.5 pb-4">
       {/* Compact Harvest Quick Entry */}
       <div className="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm flex flex-col gap-3">
+        {/* Selected Crop Studio Card + Quick Category Picker */}
+        <div className="flex items-center gap-3 bg-[#F6F9F3] rounded-2xl p-2 border border-[#DCE6D5]">
+          <div className="w-16 h-12 rounded-xl bg-white border border-slate-100 flex items-center justify-center shrink-0 overflow-hidden p-0.5">
+            <ProduceArtwork cropId={input.cropId} className="w-full h-full" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="text-[10px] font-bold uppercase text-[#557A46]">
+              {crop.category} • {crop.season}
+            </div>
+            <div className="text-sm font-black text-slate-900 truncate">
+              {crop.name[lang]}
+            </div>
+            <div className="text-[10.5px] font-semibold text-slate-500">
+              {crop.shelfLifeAmbientDays}d ambient → <strong className="text-sky-700">{crop.shelfLifeColdDays}d cold</strong>
+            </div>
+          </div>
+        </div>
+
         {/* Crop Pills */}
         <div>
           <div className="text-[11px] font-bold text-slate-500 uppercase mb-1.5">
-            {t.selectCrop}
+            {t.selectCrop} ({CROP_LIST.length})
           </div>
           <div className="flex gap-1.5 overflow-x-auto pb-1">
             {CROP_LIST.map((c) => {
@@ -347,6 +374,36 @@ export const PlanTab: React.FC<PlanTabProps> = ({
               <div className="text-red-700 font-medium">
                 {forecast.topBottleneck.detail[lang]}
               </div>
+            </div>
+          </div>
+
+          {/* Quick Visual Profit Chart right inside Farmer Mode! */}
+          <div className="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+            <div className="flex items-center justify-between mb-1.5">
+              <span className="text-xs font-extrabold text-slate-900">
+                {lang === 'ta' ? 'எளிய லாப ஒப்பீடு (₹)' : 'Visual Profit Chart (₹)'}
+              </span>
+              <button
+                onClick={() => onToggleMode('expert')}
+                className="text-[10.5px] font-extrabold text-emerald-700 hover:underline"
+              >
+                Full Charts →
+              </button>
+            </div>
+            <div className="h-36 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={barData} margin={{ top: 6, right: 6, left: -12, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                  <XAxis dataKey="name" tick={{ fontSize: 11, fontWeight: 700 }} />
+                  <YAxis tick={{ fontSize: 10 }} tickFormatter={(v) => `₹${Math.round(v / 1000)}k`} />
+                  <Tooltip formatter={(val) => [`₹${Number(val).toLocaleString('en-IN')}`, 'Net Profit']} />
+                  <Bar dataKey="net" radius={[8, 8, 0, 0]}>
+                    {barData.map((entry, idx) => (
+                      <Cell key={idx} fill={entry.fill} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
             </div>
           </div>
 
@@ -646,6 +703,31 @@ export const PlanTab: React.FC<PlanTabProps> = ({
             <p className="text-[11px] text-center font-bold text-emerald-800 mt-1.5">
               Winner: {forecast.winner.title.en} — ₹{forecast.winner.expectedNet.toLocaleString('en-IN')} ({district.name})
             </p>
+          </div>
+
+          {/* Chart D: Category Shelf-Life Boost (Ambient vs Cold Storage Days) */}
+          <div className="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+            <div className="flex items-center justify-between mb-2">
+              <div className="text-xs font-extrabold text-slate-900 capitalize">
+                {crop.category} Shelf-Life Boost (Days)
+              </div>
+              <div className="flex gap-2 text-[10px] font-bold">
+                <span className="text-amber-600">● Ambient</span>
+                <span className="text-sky-600">● Cold Store</span>
+              </div>
+            </div>
+            <div className="h-40 w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={categoryShelfData} margin={{ top: 5, right: 8, left: -20, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
+                  <XAxis dataKey="name" tick={{ fontSize: 10, fontWeight: 700 }} />
+                  <YAxis tick={{ fontSize: 10 }} unit="d" />
+                  <Tooltip />
+                  <Bar dataKey="ambient" name="Ambient Days" fill="#F59E0B" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="cold" name="Cold Days" fill="#0284C7" radius={[6, 6, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
           </div>
         </div>
       )}

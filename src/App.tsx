@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   Home,
+  Store,
   Calculator,
   MapPin,
   Users,
@@ -23,6 +24,7 @@ import { backendApi } from './api/backendApi';
 import { UI_TEXT } from './i18n';
 import { OnboardingScreen } from './components/OnboardingScreen';
 import { HomeTab } from './components/HomeTab';
+import { MarketTab } from './components/MarketTab';
 import { PlanTab } from './components/PlanTab';
 import { MapTab } from './components/MapTab';
 import { BuyersTab } from './components/BuyersTab';
@@ -205,6 +207,11 @@ export default function App() {
         nextLang === 'ta'
           ? `${nextDistrict.nameTa} வரைபடம் திறக்கப்பட்டது — மண்டி, குளிர் சேமிப்பு மற்றும் பாதை அபாயத்தை பாருங்கள்.`
           : `Opened ${nextDistrict.name} map with mandis, cold storage, and route risk lines.`;
+    } else if (cmd.intent === 'market_query') {
+      reply =
+        nextLang === 'ta'
+          ? `உழவர் சந்தை திறக்கப்பட்டது — 24 காய்கறிகள், பழங்கள் & பூக்கள் மற்றும் நேரடி விலை சார்ட் பாருங்கள்.`
+          : `Opened Farmers' Market with 24 Vegetables, Fruits & Flowers plus live mandi rate charts.`;
     } else if (cmd.intent === 'unknown') {
       reply =
         nextLang === 'ta'
@@ -286,10 +293,10 @@ export default function App() {
   const t = UI_TEXT[lang];
   const navItems: { id: AppTab; label: string; icon: React.ReactNode }[] = [
     { id: 'home', label: t.tabHome, icon: <Home className="w-5 h-5" /> },
-    { id: 'plan', label: t.tabPlan, icon: <Calculator className="w-5 h-5" /> },
+    { id: 'market', label: lang === 'ta' ? 'சந்தை' : 'Market', icon: <Store className="w-5 h-5" /> },
+    { id: 'plan', label: lang === 'ta' ? 'சார்ட்' : 'Charts', icon: <Calculator className="w-5 h-5" /> },
     { id: 'map', label: t.tabMap, icon: <MapPin className="w-5 h-5" /> },
     { id: 'match', label: t.tabMatch, icon: <Users className="w-5 h-5" /> },
-    { id: 'profile', label: t.tabProfile, icon: <User className="w-5 h-5" /> },
   ];
 
   return (
@@ -345,6 +352,17 @@ export default function App() {
               <Globe className="w-3 h-3" />
               {lang === 'en' ? 'தமிழ்' : 'EN'}
             </button>
+            <button
+              onClick={() => setTab('profile')}
+              aria-label="Open Farmer Profile"
+              className={`w-8 h-8 rounded-full flex items-center justify-center border transition ${
+                tab === 'profile'
+                  ? 'bg-amber-400 text-slate-950 border-amber-300'
+                  : 'bg-white/15 text-white border-white/25 hover:bg-white/25'
+              }`}
+            >
+              <User className="w-4 h-4" />
+            </button>
           </div>
         </header>
 
@@ -360,6 +378,19 @@ export default function App() {
               lang={lang}
               onNavigate={setTab}
               onOpenVoice={() => setVoiceOpen(true)}
+            />
+          )}
+          {tab === 'market' && (
+            <MarketTab
+              district={district}
+              selectedCropId={input.cropId}
+              lang={lang}
+              onSelectCrop={(cropId) => {
+                setInput((prev) => ({ ...prev, cropId }));
+                setTab('plan');
+                showToast('Loaded crop profit & risk charts!');
+              }}
+              onOpenDistrictSwitcher={() => setTab('profile')}
             />
           )}
           {tab === 'plan' && (

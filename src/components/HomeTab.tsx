@@ -165,17 +165,17 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       {/* 3 Big Farmer Action Cards with Friendly Illustrations */}
       <div className="flex flex-col gap-2.5">
         <button
-          onClick={() => onNavigate('plan')}
-          className="bg-white/95 rounded-2xl border border-slate-200 hover:border-emerald-500 p-3 flex items-center justify-between shadow-sm active:scale-[0.99] transition"
+          onClick={() => onNavigate('market')}
+          className="bg-white/95 rounded-2xl border border-slate-200 hover:border-[#7A9A58] p-3 flex items-center justify-between shadow-sm active:scale-[0.99] transition"
         >
           <div className="flex items-center gap-3 text-left">
             <HarvestScene className="w-14 h-14 shrink-0" />
             <div>
               <div className="text-[15px] font-extrabold text-slate-900">
-                {t.checkHarvest}
+                {lang === 'ta' ? 'உழவர் சந்தை (24 பயிர்கள்)' : 'Farmers’ Market (24 Crops)'}
               </div>
               <div className="text-xs text-slate-500 font-medium">
-                {t.checkHarvestSub}
+                {lang === 'ta' ? 'காய்கறி, பழம், பூக்கள் & விலை சார்ட்' : 'Vegetables, Fruits, Flowers & rate charts'}
               </div>
             </div>
           </div>

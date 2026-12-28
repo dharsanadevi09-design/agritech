@@ -90,7 +90,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
         <div className="mt-4 bg-white/12 rounded-2xl p-2.5 flex flex-col gap-1.5">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-bold flex items-center gap-1 text-emerald-100">
-              <MapPin className="w-3.5 h-3.5" /> District
+              <MapPin className="w-3.5 h-3.5" /> District (38 TN)
             </span>
             <div className="flex items-center gap-1.5">
               <button

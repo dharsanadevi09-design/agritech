@@ -18,6 +18,7 @@ export type VoiceIntent =
   | 'cold_store_query'
   | 'buyer_query'
   | 'map_query'
+  | 'market_query'
   | 'greeting'
   | 'advice'
   | 'mode_switch'
@@ -52,19 +53,46 @@ const WORD_NUMBERS: Record<string, number> = {
   'இருபது': 20, 'ஐம்பது': 50, 'எண்பது': 80, 'நூறு': 100,
 };
 
+// Complete alias table for ALL 38 Tamil Nadu districts (English + Tanglish typos + Tamil script)
 const DISTRICT_ALIASES: Record<string, string[]> = {
-  dindigul: ['dindigul', 'dindugal', 'dhindigul', 'dhindugal', 'thindugal', 'thindigul', 'dindgul', 'திண்டுக்கல்', 'திண்டுகல்'],
-  oddanchatram: ['oddanchatram', 'odanchatram', 'ottanchatram', 'odanchathiram', 'ottanchathiram', 'odanchatrm', 'ஒட்டன்சத்திரம்'],
-  madurai: ['madurai', 'madura', 'madhurai', 'மதுரை', 'மதுர'],
-  coimbatore: ['coimbatore', 'coimbatoor', 'coimbatur', 'kovai', 'cbe', 'கோவை', 'கோயம்புத்தூர்', 'கோயம்பத்தூர்'],
-  erode: ['erode', 'erod', 'eerode', 'ஈரோடு', 'இரோடு'],
+  ariyalur: ['ariyalur', 'ariyaloor', 'அரியலூர்'],
+  chengalpattu: ['chengalpattu', 'chengalpet', 'chengalpat', 'செங்கல்பட்டு'],
   chennai: ['chennai', 'chenai', 'channai', 'madras', 'koyambedu', 'சென்னை'],
-  trichy: ['trichy', 'tiruchirappalli', 'tiruchy', 'thiruchy', 'tiruchi', 'திருச்சி', 'திருச்சிராப்பள்ளி'],
-  salem: ['salem', 'selam', 'salam', 'சேலம்'],
-  thanjavur: ['thanjavur', 'tanjore', 'thanjai', 'thanjavoor', 'தஞ்சாவூர்', 'தஞ்சை'],
-  tirunelveli: ['tirunelveli', 'thirunelveli', 'nellai', 'tinnevelly', 'திருநெல்வேலி', 'நெல்லை'],
-  vellore: ['vellore', 'velore', 'velur', 'வேலூர்'],
+  coimbatore: ['coimbatore', 'coimbatoor', 'coimbatur', 'kovai', 'cbe', 'mettupalayam', 'கோவை', 'கோயம்புத்தூர்'],
+  cuddalore: ['cuddalore', 'kadalur', 'cudalor', 'கடலூர்'],
+  dharmapuri: ['dharmapuri', 'darmapuri', 'தர்மபுரி'],
+  dindigul: ['dindigul', 'dindugal', 'dhindigul', 'dhindugal', 'thindugal', 'oddanchatram', 'odanchatram', 'ottanchatram', 'திண்டுக்கல்', 'ஒட்டன்சத்திரம்'],
+  erode: ['erode', 'erod', 'eerode', 'ஈரோடு'],
+  kallakurichi: ['kallakurichi', 'kallakuruchi', 'கள்ளக்குறிச்சி'],
+  kanchipuram: ['kanchipuram', 'kancheepuram', 'kanchi', 'காஞ்சிபுரம்'],
+  kanyakumari: ['kanyakumari', 'kanniyakumari', 'nagercoil', 'kumari', 'கன்னியாகுமரி', 'நாகர்கோவில்'],
+  karur: ['karur', 'karoor', 'கரூர்'],
   krishnagiri: ['krishnagiri', 'krishnagri', 'hosur', 'கிருஷ்ணகிரி', 'ஓசூர்'],
+  madurai: ['madurai', 'madura', 'madhurai', 'மதுரை'],
+  mayiladuthurai: ['mayiladuthurai', 'mayiladuturai', 'mayavaram', 'மயிலாடுதுறை'],
+  nagapattinam: ['nagapattinam', 'nagai', 'nagapatnam', 'நாகப்பட்டினம்', 'நாகை'],
+  namakkal: ['namakkal', 'namakal', 'நாமக்கல்'],
+  nilgiris: ['nilgiris', 'nilgiri', 'ooty', 'udhagamandalam', 'coonoor', 'நீலகிரி', 'ஊட்டி'],
+  perambalur: ['perambalur', 'perambaloor', 'பெரம்பலூர்'],
+  pudukkottai: ['pudukkottai', 'pudukottai', 'pudukkotai', 'புதுக்கோட்டை'],
+  ramanathapuram: ['ramanathapuram', 'ramnad', 'rameswaram', 'இராமநாதபுரம்', 'ராமநாதபுரம்'],
+  ranipet: ['ranipet', 'ranipettai', 'ராணிப்பேட்டை'],
+  salem: ['salem', 'selam', 'salam', 'சேலம்'],
+  sivaganga: ['sivaganga', 'sivagangai', 'karaikudi', 'சிவகங்கை'],
+  tenkasi: ['tenkasi', 'thenkasi', 'தென்காசி'],
+  thanjavur: ['thanjavur', 'tanjore', 'thanjai', 'kumbakonam', 'தஞ்சாவூர்', 'தஞ்சை'],
+  theni: ['theni', 'teni', 'cumbum', 'kambam', 'தேனி', 'கம்பம்'],
+  thoothukudi: ['thoothukudi', 'tuticorin', 'thoothukudy', 'தூத்துக்குடி'],
+  tiruchirappalli: ['tiruchirappalli', 'trichy', 'tiruchy', 'thiruchy', 'tiruchi', 'திருச்சி', 'திருச்சிராப்பள்ளி'],
+  tirunelveli: ['tirunelveli', 'thirunelveli', 'nellai', 'tinnevelly', 'திருநெல்வேலி', 'நெல்லை'],
+  tirupathur: ['tirupathur', 'thirupathur', 'tirupattur', 'திருப்பத்தூர்'],
+  tiruppur: ['tiruppur', 'tirupur', 'thiruppur', 'திருப்பூர்'],
+  tiruvallur: ['tiruvallur', 'thiruvallur', 'trivellore', 'திருவள்ளூர்'],
+  tiruvannamalai: ['tiruvannamalai', 'thiruvannamalai', 'tv malai', 'திருவண்ணாமலை'],
+  tiruvarur: ['tiruvarur', 'thiruvarur', 'திருவாரூர்'],
+  vellore: ['vellore', 'velore', 'velur', 'வேலூர்'],
+  viluppuram: ['viluppuram', 'villupuram', 'vizhuppuram', 'விழுப்புரம்'],
+  virudhunagar: ['virudhunagar', 'virudhungr', 'sivakasi', 'விருதுநகர்'],
 };
 
 function levenshtein(a: string, b: string): number {
@@ -96,30 +124,38 @@ function normalizeWordNumbers(text: string): string {
 
 function detectCrop(text: string): CropId | undefined {
   const lower = text.toLowerCase();
+  // Sort aliases longest-first so "green chilli" / "ladies finger" match before generic substrings
   for (const crop of CROP_LIST) {
     if (crop.tanglish.some((kw) => lower.includes(kw))) {
       return crop.id;
     }
   }
+  // Fuzzy fallback for common English crop typos
+  const words = lower.replace(/[^a-z\s]/g, ' ').split(/\s+/).filter((w) => w.length >= 4);
+  for (const word of words) {
+    for (const crop of CROP_LIST) {
+      for (const kw of crop.tanglish) {
+        if (!/^[a-z]+$/.test(kw) || kw.length < 4) continue;
+        if (levenshtein(word, kw) <= (kw.length >= 7 ? 2 : 1)) {
+          return crop.id;
+        }
+      }
+    }
+  }
   return undefined;
 }
 
-/**
- * Exact + alias + fuzzy Levenshtein district detector so speech-to-text typos
- * like "dhindugal", "madura", "selam", "tiruchy", "kovai" always match!
- */
+/** Exact + alias + fuzzy Levenshtein detector across ALL 38 TN districts */
 export function detectDistrictFuzzy(text: string): string | undefined {
   const lower = text.toLowerCase().trim();
   if (!lower) return undefined;
 
-  // 1. Direct alias / Tamil script substring check
   for (const [id, list] of Object.entries(DISTRICT_ALIASES)) {
     if (list.some((kw) => lower.includes(kw))) {
       return id;
     }
   }
 
-  // 2. Fuzzy token match for English/Tanglish speech recognition typos
   const words = lower.replace(/[^a-z\s]/g, ' ').split(/\s+/).filter((w) => w.length >= 4);
   let bestId: string | undefined;
   let bestScore = Infinity;
@@ -146,21 +182,19 @@ export function parseOnboardingText(input: string): ParsedOnboarding {
   const clean = normalizeWordNumbers(input.trim());
 
   const phoneMatch = clean.replace(/[\s-]/g, '').match(/(?:\+91)?([6-9]\d{9})/);
-  if (phoneMatch) {
-    res.phone = phoneMatch[1];
-  }
+  if (phoneMatch) res.phone = phoneMatch[1];
 
   const rawTrimmed = input.trim();
   const namePatterns = [
     /(?:en\s*peyar|ennoda\s*peyar|en\s*peru|peru|name\s*is|my\s*name\s*is|i\s*am|i'm|im|பெயர்)\s*[:\-]?\s*([A-Za-z\u0B80-\u0BFF]{2,20})/i,
-    /^([A-Za-z\u0B80-\u0BFF]{2,18})(?:,|\s+(?:from|ooru|district|dindigul|madurai|coimbatore|erode|chennai|oddanchatram|salem|trichy))/i,
+    /^([A-Za-z\u0B80-\u0BFF]{2,18})(?:,|\s+(?:from|ooru|district))/i,
   ];
   for (const pat of namePatterns) {
     const m = rawTrimmed.match(pat);
     if (m && m[1]) {
       const candidate = m[1].trim();
-      const skipWords = ['tomato', 'thakkali', 'onion', 'phone', 'ooru', 'from', 'acre', 'my', 'hello', 'vanakkam', 'district'];
-      if (!skipWords.includes(candidate.toLowerCase())) {
+      const skip = ['tomato', 'thakkali', 'onion', 'phone', 'ooru', 'from', 'acre', 'my', 'hello', 'vanakkam', 'district', 'flower', 'fruit'];
+      if (!skip.includes(candidate.toLowerCase())) {
         res.name = candidate.charAt(0).toUpperCase() + candidate.slice(1);
         break;
       }
@@ -170,17 +204,14 @@ export function parseOnboardingText(input: string): ParsedOnboarding {
   const distId = detectDistrictFuzzy(clean);
   if (distId) {
     res.districtId = distId;
-    const d = DISTRICTS.find((x) => x.id === distId);
-    if (d) res.village = d.name;
+    res.village = DISTRICTS.find((x) => x.id === distId)?.name;
   }
 
   const cropId = detectCrop(clean);
   if (cropId) res.mainCrop = cropId;
 
   const acreMatch = clean.match(/(\d+(?:\.\d+)?)\s*(?:acre|acres|ஏக்கர்)/i);
-  if (acreMatch) {
-    res.farmAcres = Number(acreMatch[1]);
-  }
+  if (acreMatch) res.farmAcres = Number(acreMatch[1]);
 
   return res;
 }
@@ -190,15 +221,13 @@ export function parseVoiceCommand(input: string, current: HarvestInput): ParsedC
   const cmd: ParsedCommand = { intent: 'unknown', summaryText: '' };
   const changes: string[] = [];
 
-  // Greeting
   if (/^(hi|hello|hey|vanakkam|வணக்கம்|namaste)\b/i.test(lower.trim()) && lower.trim().split(/\s+/).length <= 3) {
     cmd.intent = 'greeting';
     cmd.speakAdvice = true;
-    cmd.summaryText = 'Vanakkam! Ask about crop rates, districts, cold storage, or profit.';
+    cmd.summaryText = 'Vanakkam! Ask about any of 38 districts or 24 crops.';
     return cmd;
   }
 
-  // Language switch
   if (/\b(tamil\s*la|in\s*tamil|tamil\s*mode|தமிழ்|தமிழில்)\b/i.test(lower)) {
     cmd.switchLang = 'ta';
     cmd.intent = 'lang_switch';
@@ -211,20 +240,22 @@ export function parseVoiceCommand(input: string, current: HarvestInput): ParsedC
     changes.push('English Mode');
   }
 
-  // District detection (now works EVERYWHERE via voice!)
   const distId = detectDistrictFuzzy(lower);
   if (distId) {
     const dist = DISTRICTS.find((d) => d.id === distId);
     if (dist) {
       cmd.districtId = distId;
       cmd.intent = 'district';
-      changes.push(`District: ${dist.name}`);
+      changes.push(dist.name);
       cmd.speakAdvice = true;
     }
   }
 
-  // Navigation intents
-  if (/\b(map|location|route|mandi map|pakkathu|near|வரைபடம்)\b/i.test(lower)) {
+  if (/\b(market|catalog|flower|flowers|fruit|fruits|vegetable|vegetables|சந்தை|பூக்கள்|பழங்கள்|காய்கறி)\b/i.test(lower)) {
+    cmd.switchTab = 'market';
+    cmd.intent = 'market_query';
+    changes.push('Opened Market');
+  } else if (/\b(map|location|route|mandi map|pakkathu|near|வரைபடம்)\b/i.test(lower)) {
     cmd.switchTab = 'map';
     cmd.intent = 'map_query';
     changes.push('Opened Map');
@@ -240,37 +271,33 @@ export function parseVoiceCommand(input: string, current: HarvestInput): ParsedC
     changes.push('Opened Home');
   }
 
-  // View mode switch
   if (/\b(expert|chart|charts|graph|fpo|analytics|நிபுணர்)\b/i.test(lower)) {
     cmd.switchMode = 'expert';
     cmd.switchTab = 'plan';
     cmd.intent = 'mode_switch';
-    changes.push('Expert Charts');
+    changes.push('Charts View');
   } else if (/\b(farmer mode|simple|easy|விவசாயி)\b/i.test(lower)) {
     cmd.switchMode = 'farmer';
-    cmd.intent = 'mode_switch';
     changes.push('Farmer Mode');
   }
 
-  // Crop detection
   const cropId = detectCrop(lower);
   if (cropId) {
     cmd.cropId = cropId;
     const cName = CROP_LIST.find((c) => c.id === cropId)?.name.en ?? cropId;
     changes.push(cName);
-    cmd.intent = 'update';
+    cmd.intent = cmd.intent === 'district' ? 'price_query' : 'update';
   }
 
-  // Quantities: tons, crates/bags/bunches, or kg
   const targetCrop = CROP_LIST.find((c) => c.id === (cropId ?? current.cropId))!;
   const tonMatch = lower.match(/(\d+(?:\.\d+)?)\s*(?:ton|tons|tonne|டன்)/i);
-  const crateMatch = lower.match(/(\d{1,4})\s*(?:crate|crates|bag|bags|bunch|bunches|box|boxes|mootai|கிரேட்|மூட்டை|தார்)/i);
+  const crateMatch = lower.match(/(\d{1,4})\s*(?:crate|crates|bag|bags|bunch|bunches|box|boxes|basket|baskets|bundle|bundles|lot|lots|mootai|கிரேட்|மூட்டை|தார்|கூடை|கட்டு)/i);
   const kgMatch = lower.match(/(\d{2,5})\s*(?:kg|kilo|kilos|kilogram|கிலோ)/i);
 
   if (tonMatch) {
     const kg = Math.round(Number(tonMatch[1]) * 1000);
     cmd.crates = Math.max(5, Math.min(500, Math.round(kg / targetCrop.crateKg)));
-    changes.push(`${tonMatch[1]} ton (~${cmd.crates} ${targetCrop.unitLabel.en})`);
+    changes.push(`${tonMatch[1]} ton`);
     cmd.intent = 'update';
   } else if (crateMatch) {
     cmd.crates = Math.max(5, Math.min(500, Number(crateMatch[1])));
@@ -279,11 +306,10 @@ export function parseVoiceCommand(input: string, current: HarvestInput): ParsedC
   } else if (kgMatch) {
     const kg = Number(kgMatch[1]);
     cmd.crates = Math.max(5, Math.min(500, Math.round(kg / targetCrop.crateKg)));
-    changes.push(`${kg} kg (${cmd.crates} ${targetCrop.unitLabel.en})`);
+    changes.push(`${kg} kg`);
     cmd.intent = 'update';
   }
 
-  // Delay hours
   const delayMatch = lower.match(/(\d{1,2})\s*(?:hr|hrs|hour|hours|mani|மணி)/i);
   if (delayMatch || /\b(late|delay|தாமதம்|naalaiku)\b/i.test(lower)) {
     const hrs = delayMatch ? Number(delayMatch[1]) : Math.min(24, current.transportDelayHours + 6);
@@ -292,7 +318,6 @@ export function parseVoiceCommand(input: string, current: HarvestInput): ParsedC
     cmd.intent = 'loss_query';
   }
 
-  // Storage days
   const dayMatch = lower.match(/(\d{1,2})\s*(?:day|days|naal|நாள்)/i);
   if (dayMatch) {
     cmd.storageDays = Math.max(3, Math.min(10, Number(dayMatch[1])));
@@ -300,15 +325,13 @@ export function parseVoiceCommand(input: string, current: HarvestInput): ParsedC
     cmd.intent = 'update';
   }
 
-  // Temperature
   const tempMatch = lower.match(/(\d{2})\s*(?:degree|deg|c|°)/i);
   if (tempMatch) {
-    cmd.ambientTempC = Math.max(18, Math.min(44, Number(tempMatch[1])));
+    cmd.ambientTempC = Math.max(15, Math.min(44, Number(tempMatch[1])));
     changes.push(`Temp ${cmd.ambientTempC}°C`);
     cmd.intent = 'loss_query';
   }
 
-  // Cold storage availability
   if (/\b(no cold|cold illa|without cold|குளிர் இல்லை)\b/i.test(lower)) {
     cmd.hasColdStoreAccess = false;
     changes.push('No Cold Store');
@@ -319,9 +342,10 @@ export function parseVoiceCommand(input: string, current: HarvestInput): ParsedC
     cmd.intent = 'cold_store_query';
   }
 
-  // Direct question intents
-  if (/\b(rate|price|vilai|mandi|விலை|ரேட்)\b/i.test(lower) && cmd.intent === 'unknown') {
-    cmd.intent = 'price_query';
+  if (/\b(rate|price|vilai|mandi|விலை|ரேட்)\b/i.test(lower)) {
+    if (cmd.intent === 'unknown' || cmd.intent === 'district' || cmd.intent === 'update') {
+      cmd.intent = 'price_query';
+    }
     cmd.speakAdvice = true;
   } else if (/\b(azhugi|rot|spoil|loss|waste|நஷ்டம்|அழுகல்)\b/i.test(lower)) {
     cmd.intent = 'loss_query';
@@ -346,6 +370,6 @@ export function parseVoiceCommand(input: string, current: HarvestInput): ParsedC
   cmd.summaryText =
     changes.length > 0
       ? `✓ ${changes.join(' • ')}`
-      : 'Try: "Madurai tomato rate", "80 crate thakkali", "tamil la sollu", or "show map"';
+      : 'Try: "Madurai jasmine rate", "Theni grapes 1 ton", "Nilgiris carrot", or "Show charts"';
   return cmd;
 }

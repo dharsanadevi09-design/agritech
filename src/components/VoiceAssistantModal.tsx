@@ -14,12 +14,12 @@ interface VoiceAssistantModalProps {
 }
 
 const QUICK_CMDS = [
-  'Madurai tomato rate',
-  'Salem',
-  'nooru crate thakkali, 12 hour delay',
-  '1 ton onion, cold storage',
+  'Madurai jasmine rate',
+  'Nilgiris carrot 12 hr delay',
+  'Theni grapes 1 ton',
+  'Krishnagiri mango',
   'tamil la sollu',
-  'Show map',
+  'Show charts',
 ];
 
 export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
@@ -112,7 +112,7 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
                 AgriSense Smart Voice AI
               </h3>
               <p className="text-[11px] text-slate-500 font-medium">
-                {districtName} • 12 TN Districts • Tamil &amp; Tanglish
+                {districtName} • All 38 TN Districts • 24 Crops
               </p>
             </div>
           </div>

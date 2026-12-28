@@ -1,10 +1,40 @@
 export type Language = 'en' | 'ta';
 export type ViewMode = 'farmer' | 'expert';
-export type AppTab = 'home' | 'plan' | 'map' | 'match' | 'profile';
-export type CropId = 'tomato' | 'onion' | 'banana' | 'chilli' | 'potato';
+export type AppTab = 'home' | 'market' | 'plan' | 'map' | 'match' | 'profile';
+export type CropCategory = 'vegetable' | 'fruit' | 'flower';
+
+export type CropId =
+  // Vegetables (9)
+  | 'tomato'
+  | 'onion'
+  | 'potato'
+  | 'chilli'
+  | 'brinjal'
+  | 'carrot'
+  | 'drumstick'
+  | 'cabbage'
+  | 'okra'
+  // Fruits (8)
+  | 'banana'
+  | 'mango'
+  | 'grapes'
+  | 'apple'
+  | 'pomegranate'
+  | 'guava'
+  | 'watermelon'
+  | 'papaya'
+  // Flowers (7)
+  | 'jasmine'
+  | 'rose'
+  | 'marigold'
+  | 'tuberose'
+  | 'chrysanthemum'
+  | 'crossandra'
+  | 'lotus';
 
 export interface CropInfo {
   id: CropId;
+  category: CropCategory;
   name: { en: string; ta: string };
   tanglish: string[];
   emoji: string;
@@ -14,10 +44,15 @@ export interface CropInfo {
   idealTempC: number;
   shelfLifeAmbientDays: number;
   shelfLifeColdDays: number;
-  q10Perishability: number; // higher = rots faster in heat
-  priceVolatility: number; // 0.1 - 0.35
+  q10Perishability: number;
+  priceVolatility: number;
   coldStoreCostPerKgPerDay: number;
   color: string;
+  season: 'All Season' | 'Summer' | 'Winter' | 'Monsoon';
+  rating: number;
+  ratedCount: number;
+  badge: string;
+  description: { en: string; ta: string };
 }
 
 export interface DistrictInfo {
@@ -32,7 +67,7 @@ export interface DistrictInfo {
   cityMandiName: string;
   cityMandiDistanceKm: number;
   priceMultiplier: number;
-  arrivalPressure: number; // -0.2 (shortage/high price) to +0.35 (oversupply/crash)
+  arrivalPressure: number;
 }
 
 export interface FarmerProfile {
@@ -53,8 +88,8 @@ export interface HarvestInput {
   ambientTempC: number;
   humidityPct: number;
   transportDelayHours: number;
-  arrivalSurgePct: number; // -20 to +40
-  storageDays: number; // 1 to 10
+  arrivalSurgePct: number;
+  storageDays: number;
   hasColdStoreAccess: boolean;
 }
 
@@ -127,7 +162,6 @@ export interface MarketNode {
   verified: boolean;
   rating: number;
   phone: string;
-  // dynamic fields
   pricePerKg?: number;
   arrivalLevel?: 'low' | 'normal' | 'high';
   capacityTons?: number;
@@ -139,7 +173,7 @@ export interface MarketNode {
 
 export interface BuyerMatch {
   node: MarketNode;
-  score: number; // 0 - 100
+  score: number;
   netPayout: number;
   transportCost: number;
   transitLossPct: number;
