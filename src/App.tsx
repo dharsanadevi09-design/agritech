@@ -17,6 +17,7 @@ import {
   Language,
   SaleHistoryItem,
   ViewMode,
+  WeatherForecastBundle,
   WeatherLive,
 } from './types';
 import { getDistrictById, CROPS } from './data/agriData';
@@ -72,6 +73,7 @@ export default function App() {
     source: 'estimated',
     modalPriceKg: null,
   });
+  const [weather7d, setWeather7d] = useState<WeatherForecastBundle | null>(null);
 
   const [input, setInput] = useState<HarvestInput>({
     cropId: farmer?.mainCrop ?? 'tomato',
@@ -94,7 +96,7 @@ export default function App() {
     return () => window.removeEventListener('beforeinstallprompt', handler);
   }, []);
 
-  // Fetch real live weather whenever district changes
+  // Fetch real live weather + 7-day rain/heat forecast whenever district changes
   useEffect(() => {
     let active = true;
     backendApi.fetchLiveWeather(district).then((w) => {
@@ -106,6 +108,10 @@ export default function App() {
         humidityPct: w.humidityPct,
         arrivalSurgePct: Math.round(district.arrivalPressure * 100),
       }));
+    });
+    backendApi.fetch7DayWeatherForecast(district).then((bundle) => {
+      if (!active) return;
+      setWeather7d(bundle);
     });
     return () => {
       active = false;
@@ -435,6 +441,7 @@ export default function App() {
               farmer={farmer}
               district={district}
               weather={weather}
+              weather7d={weather7d}
               liveMandi={liveMandi}
               activeCropId={input.cropId}
               forecast={forecast}
@@ -463,6 +470,7 @@ export default function App() {
               onChangeInput={(patch) => setInput((prev) => ({ ...prev, ...patch }))}
               forecast={forecast}
               district={district}
+              weather7d={weather7d}
               marketNodes={marketNodes}
               lang={lang}
               viewMode={viewMode}

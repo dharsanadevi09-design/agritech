@@ -23,11 +23,13 @@ import {
   ForecastOutput,
   Language,
   SaleHistoryItem,
+  WeatherForecastBundle,
   WeatherLive,
 } from '../types';
 import { CROPS, CROP_LIST } from '../data/agriData';
 import { calculateTotalSavedRecursive } from '../engine/aiEngine';
 import type { LiveMandiPrice } from '../api/backendApi';
+import { WeatherForecastCard } from './WeatherForecastCard';
 import { UI_TEXT } from '../i18n';
 import { speakText } from '../services/speech';
 
@@ -35,6 +37,7 @@ interface HomeTabProps {
   farmer: FarmerProfile;
   district: DistrictInfo;
   weather: WeatherLive;
+  weather7d: WeatherForecastBundle | null;
   liveMandi: LiveMandiPrice;
   activeCropId: CropId;
   forecast: ForecastOutput;
@@ -48,6 +51,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
   farmer,
   district,
   weather,
+  weather7d,
   liveMandi,
   activeCropId,
   forecast,
@@ -156,6 +160,16 @@ export const HomeTab: React.FC<HomeTabProps> = ({
           </div>
         </div>
       </div>
+
+      {/* 7-Day Open-Meteo Weather Risk Alert Banner & Strip */}
+      {weather7d && (
+        <WeatherForecastCard
+          bundle={weather7d}
+          districtName={lang === 'ta' ? district.nameTa : district.name}
+          lang={lang}
+          showChart={false}
+        />
+      )}
 
       {/* Live Quick Recommendation Teaser */}
       <button

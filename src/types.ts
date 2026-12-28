@@ -89,6 +89,31 @@ export interface WeatherLive {
   updatedAt: string;
 }
 
+export interface DailyWeatherForecast {
+  date: string;
+  dayLabel: string;
+  dayLabelTa: string;
+  maxTempC: number;
+  rainProbPct: number;
+  rainMm: number;
+  weatherCode: number;
+  condition: 'sunny' | 'cloudy' | 'rain' | 'storm';
+  risk: RiskLevel;
+  riskTag: { en: string; ta: string };
+}
+
+export interface WeatherForecastBundle {
+  days: DailyWeatherForecast[];
+  source: 'live' | 'cached';
+  updatedAt: string;
+  severity: RiskLevel;
+  hazardDay?: DailyWeatherForecast;
+  bestDispatchDay: string;
+  bestDispatchDayTa: string;
+  alertTitle: { en: string; ta: string };
+  alertMessage: { en: string; ta: string };
+}
+
 export interface SpoilagePoint {
   day: number;
   label: string;

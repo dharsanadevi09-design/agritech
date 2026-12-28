@@ -38,11 +38,13 @@ import {
   Language,
   MarketNode,
   ViewMode,
+  WeatherForecastBundle,
 } from '../types';
 import { CROP_LIST, CROPS } from '../data/agriData';
 import { UI_TEXT } from '../i18n';
 import { speakText, stopSpeaking } from '../services/speech';
 import { ProduceArtwork } from './ProduceArtwork';
+import { WeatherForecastCard } from './WeatherForecastCard';
 import {
   HarvestScene,
   PackingScene,
@@ -57,6 +59,7 @@ interface PlanTabProps {
   onChangeInput: (patch: Partial<HarvestInput>) => void;
   forecast: ForecastOutput;
   district: DistrictInfo;
+  weather7d: WeatherForecastBundle | null;
   marketNodes: MarketNode[];
   lang: Language;
   viewMode: ViewMode;
@@ -70,6 +73,7 @@ export const PlanTab: React.FC<PlanTabProps> = ({
   onChangeInput,
   forecast,
   district,
+  weather7d,
   marketNodes,
   lang,
   viewMode,
@@ -577,6 +581,16 @@ export const PlanTab: React.FC<PlanTabProps> = ({
               </div>
             </div>
           </div>
+
+          {/* 7-Day Weather Forecast Risk Chart & Dispatch Alert */}
+          {weather7d && (
+            <WeatherForecastCard
+              bundle={weather7d}
+              districtName={lang === 'ta' ? district.nameTa : district.name}
+              lang={lang}
+              showChart={true}
+            />
+          )}
 
           {/* Bottleneck Pipeline */}
           <div className="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
