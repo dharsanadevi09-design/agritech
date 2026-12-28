@@ -34,7 +34,7 @@ import { VoiceAssistantModal } from './components/VoiceAssistantModal';
 import { AiGuideBar, buildContextualPrompt } from './components/AiGuideBar';
 import { AnimatedBackground } from './components/AnimatedBackground';
 import { parseVoiceCommand, ParsedCommand } from './engine/voiceParser';
-import { speakText } from './services/speech';
+import { speakText, stopSpeaking } from './services/speech';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -51,7 +51,7 @@ export default function App() {
     backendApi.getHistory()
   );
   const [voiceOpen, setVoiceOpen] = useState(false);
-  const [autoVoiceGuide, setAutoVoiceGuide] = useState(false);
+  const [autoVoiceGuide, setAutoVoiceGuide] = useState(true);
   const [lastAiAction, setLastAiAction] = useState('');
   const [toast, setToast] = useState('');
   const [justSaved, setJustSaved] = useState(false);
@@ -158,6 +158,20 @@ export default function App() {
     setInput((prev) => ({ ...prev, cropId: profile.mainCrop }));
     setTab('home');
     showToast(`Welcome ${profile.name}! Account created.`);
+    if (autoVoiceGuide) {
+      const nextDist = getDistrictById(profile.districtId);
+      const nextCrop = CROPS[profile.mainCrop];
+      const homePrompt = buildContextualPrompt(
+        'home',
+        viewMode,
+        nextDist,
+        nextCrop,
+        input.crates,
+        profile.name
+      );
+      stopSpeaking();
+      speakText(homePrompt.question[lang], lang);
+    }
   };
 
   const handleVoiceCommand = async (
@@ -315,9 +329,40 @@ export default function App() {
     [tab, viewMode, district, input.cropId, input.crates, farmer?.name, lastAiAction]
   );
 
+  // Speaks the page-specific AI question SYNCHRONOUSLY inside user click gestures
+  // so Chrome/Android/iOS browsers never block automatic voice guidance!
+  const speakPageQuestion = (
+    nextTab: AppTab,
+    opts?: {
+      mode?: ViewMode;
+      dist?: typeof district;
+      cropId?: typeof input.cropId;
+      action?: string;
+      langOverride?: Language;
+    }
+  ) => {
+    if (!autoVoiceGuide) return;
+    const targetLang = opts?.langOverride ?? lang;
+    const targetMode = opts?.mode ?? viewMode;
+    const targetDist = opts?.dist ?? district;
+    const targetCrop = CROPS[opts?.cropId ?? input.cropId];
+    const nextPrompt = buildContextualPrompt(
+      nextTab,
+      targetMode,
+      targetDist,
+      targetCrop,
+      input.crates,
+      farmer?.name ?? 'Farmer',
+      opts?.action
+    );
+    stopSpeaking();
+    speakText(nextPrompt.question[targetLang], targetLang);
+  };
+
   const goToTab = (next: AppTab) => {
     setLastAiAction('');
     setTab(next);
+    speakPageQuestion(next);
   };
 
   const handleQuickPromptReply = (command: string) => {
@@ -354,7 +399,9 @@ export default function App() {
     const updatedFarmer = { ...farmer, districtId, village: nextDist.name };
     backendApi.saveFarmerProfile(updatedFarmer);
     setFarmer(updatedFarmer);
-    setLastAiAction(`Switched to ${nextDist.name}`);
+    const action = `Switched to ${nextDist.name}`;
+    setLastAiAction(action);
+    speakPageQuestion(tab, { dist: nextDist, action });
     showToast(`Switched location to ${nextDist.name}`);
   };
 
@@ -431,8 +478,11 @@ export default function App() {
             )}
             <button
               onClick={() => {
-                setViewMode((m) => (m === 'farmer' ? 'expert' : 'farmer'));
+                const nextMode: ViewMode = viewMode === 'farmer' ? 'expert' : 'farmer';
+                setViewMode(nextMode);
+                setLastAiAction('');
                 setTab('plan');
+                speakPageQuestion('plan', { mode: nextMode });
               }}
               className={`text-[10.5px] font-extrabold px-2.5 py-1 rounded-full border transition ${
                 viewMode === 'expert'
@@ -443,7 +493,11 @@ export default function App() {
               {viewMode === 'expert' ? '★ Expert' : 'Farmer'}
             </button>
             <button
-              onClick={() => setLang((l) => (l === 'en' ? 'ta' : 'en'))}
+              onClick={() => {
+                const nextLang: Language = lang === 'en' ? 'ta' : 'en';
+                setLang(nextLang);
+                speakPageQuestion(tab, { langOverride: nextLang });
+              }}
               className="flex items-center gap-1 bg-white/15 hover:bg-white/25 border border-white/25 text-white text-[10.5px] font-bold px-2.5 py-1 rounded-full"
             >
               <Globe className="w-3 h-3" />
@@ -497,8 +551,10 @@ export default function App() {
               lang={lang}
               onSelectCrop={(cropId) => {
                 setInput((prev) => ({ ...prev, cropId }));
-                setLastAiAction(`Selected ${CROPS[cropId].name.en}`);
+                const action = `Selected ${CROPS[cropId].name.en}`;
+                setLastAiAction(action);
                 setTab('plan');
+                speakPageQuestion('plan', { cropId, action });
                 showToast('Loaded crop profit & risk charts!');
               }}
               onOpenDistrictSwitcher={() => setTab('profile')}
@@ -519,7 +575,11 @@ export default function App() {
               marketNodes={marketNodes}
               lang={lang}
               viewMode={viewMode}
-              onToggleMode={setViewMode}
+              onToggleMode={(nextMode) => {
+                setViewMode(nextMode);
+                setLastAiAction('');
+                speakPageQuestion('plan', { mode: nextMode });
+              }}
               onSavePlan={handleSavePlan}
               justSaved={justSaved}
             />
