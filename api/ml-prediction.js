@@ -13,6 +13,7 @@ export default async function handler(req, res) {
     .trim()
     .replace(/\/+$/, '');
 
+  const action = String(req.query.action || 'predict').trim().toLowerCase();
   const crop = String(req.query.crop || 'Green Chilli').trim();
   const market = String(req.query.market || 'Tenkasi').trim();
 
@@ -29,8 +30,33 @@ export default async function handler(req, res) {
   const timeout = setTimeout(() => controller.abort(), 25000);
 
   try {
+    // Allow frontend to auto-discover newly trained crops & markets from FastAPI
+    if (action === 'supported-options') {
+      const optRes = await fetch(`${baseUrl}/api/supported-options`, {
+        signal: controller.signal,
+      });
+      if (!optRes.ok) {
+        return res.status(200).json({
+          connected: false,
+          crops: [],
+          markets: [],
+          reason: `ML backend returned HTTP ${optRes.status} for supported-options`,
+          repo: 'https://github.com/afrin-511/-agrisense-ai-backend',
+        });
+      }
+      const options = await optRes.json();
+      return res.status(200).json({
+        connected: true,
+        crops: Array.isArray(options?.crops) ? options.crops : [],
+        markets: Array.isArray(options?.markets) ? options.markets : [],
+        algorithm: options?.algorithm || null,
+        dataset: options?.dataset || null,
+        repo: 'https://github.com/afrin-511/-agrisense-ai-backend',
+      });
+    }
+
     const predUrl = `${baseUrl}/api/price-prediction?crop=${encodeURIComponent(crop)}&market=${encodeURIComponent(market)}`;
-    const metricsUrl = `${baseUrl}/api/model-metrics`;
+    const metricsUrl = `${baseUrl}/api/model-metrics?crop=${encodeURIComponent(crop)}&market=${encodeURIComponent(market)}`;
 
     const [predRes, metricsRes] = await Promise.all([
       fetch(predUrl, { signal: controller.signal }),

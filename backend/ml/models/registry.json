@@ -1,0 +1,669 @@
+{
+  "sources": [
+    "afrin-511/-agrisense-ai-backend (Tenkasi Green Chilli, Jan-Nov 2025, 282 rows)",
+    "CEDA Agrimarket / Agmarknet Tamil Nadu (2020-2023, 46,239 daily median rows)",
+    "Agmarknet Uzhavar Sandhai Tamil Nadu (2025-08-25, 1,396 district-crop pairs)"
+  ],
+  "time_series_models_count": 83,
+  "snapshot_2025_pairs_count": 1396,
+  "avg_ceda_mae_qtl": 510.19,
+  "avg_ceda_r2": -0.611,
+  "tenkasi_chilli_metrics": {
+    "mae": 580.0,
+    "rmse": 731.37,
+    "r2_score": -0.0949,
+    "previous_price_baseline_mae": 625.93,
+    "moving_average_mae": 539.68,
+    "training_records": 214,
+    "testing_records": 54
+  },
+  "time_series_crops": [
+    "Banana",
+    "Black Gram",
+    "Bottle Gourd",
+    "Coconut",
+    "Cotton",
+    "Dry Chillies",
+    "Green Chilli",
+    "Green Gram",
+    "Groundnut",
+    "Maize",
+    "Paddy (Common)",
+    "Sunflower",
+    "Turmeric"
+  ],
+  "time_series_districts": [
+    "Ariyalur",
+    "Coimbatore",
+    "Cuddalore",
+    "Dindigul",
+    "Erode",
+    "Kanchipuram",
+    "Kanyakumari",
+    "Madurai",
+    "Nagapattinam",
+    "Namakkal",
+    "Ramanathapuram",
+    "Salem",
+    "Tenkasi",
+    "Thanjavur",
+    "Theni",
+    "Tiruvannamalai",
+    "Tiruvarur",
+    "Vellore",
+    "Villupuram",
+    "Virudhunagar"
+  ],
+  "snapshot_crops": [
+    "Amla",
+    "Apple",
+    "Ash Gourd",
+    "Banana",
+    "Beans",
+    "Beetroot",
+    "Bitter Gourd",
+    "Bottle Gourd",
+    "Brinjal",
+    "Broad Beans",
+    "Cabbage",
+    "Carrot",
+    "Cauliflower",
+    "Cluster Beans",
+    "Coconut",
+    "Cucumber",
+    "Custard Apple",
+    "Drumstick",
+    "Fig",
+    "Garlic",
+    "Ginger",
+    "Grapes",
+    "Green Chilli",
+    "Guava",
+    "Jackfruit",
+    "Jasmine",
+    "Lady's Finger",
+    "Lemon",
+    "Mango",
+    "Marigold",
+    "Muskmelon",
+    "Onion",
+    "Orange",
+    "Papaya",
+    "Pear",
+    "Pineapple",
+    "Pomegranate",
+    "Potato",
+    "Pumpkin",
+    "Radish",
+    "Raw Banana",
+    "Ridge Gourd",
+    "Rose",
+    "Sapota",
+    "Small Onion",
+    "Snake Gourd",
+    "Sweet Lime",
+    "Sweet Potato",
+    "Tapioca",
+    "Tomato",
+    "Tuberose",
+    "Watermelon",
+    "Yam"
+  ],
+  "snapshot_districts": [
+    "Ariyalur",
+    "Chengalpattu",
+    "Coimbatore",
+    "Cuddalore",
+    "Dharmapuri",
+    "Dindigul",
+    "Erode",
+    "Kallakurichi",
+    "Kanchipuram",
+    "Kanyakumari",
+    "Karur",
+    "Krishnagiri",
+    "Madurai",
+    "Nagapattinam",
+    "Namakkal",
+    "Nilgiris",
+    "Perambalur",
+    "Pudukkottai",
+    "Ramanathapuram",
+    "Ranipet",
+    "Salem",
+    "Sivaganga",
+    "Tenkasi",
+    "Thanjavur",
+    "Theni",
+    "Thoothukudi",
+    "Tiruchirappalli",
+    "Tirunelveli",
+    "Tirupathur",
+    "Tiruppur",
+    "Tiruvallur",
+    "Tiruvannamalai",
+    "Tiruvarur",
+    "Vellore",
+    "Villupuram",
+    "Virudhunagar"
+  ],
+  "all_crops": [
+    "Amla",
+    "Apple",
+    "Ash Gourd",
+    "Banana",
+    "Beans",
+    "Beetroot",
+    "Bitter Gourd",
+    "Black Gram",
+    "Bottle Gourd",
+    "Brinjal",
+    "Broad Beans",
+    "Cabbage",
+    "Carrot",
+    "Cauliflower",
+    "Cluster Beans",
+    "Coconut",
+    "Cotton",
+    "Cucumber",
+    "Custard Apple",
+    "Drumstick",
+    "Dry Chillies",
+    "Fig",
+    "Garlic",
+    "Ginger",
+    "Grapes",
+    "Green Chilli",
+    "Green Gram",
+    "Groundnut",
+    "Guava",
+    "Jackfruit",
+    "Jasmine",
+    "Lady's Finger",
+    "Lemon",
+    "Maize",
+    "Mango",
+    "Marigold",
+    "Muskmelon",
+    "Onion",
+    "Orange",
+    "Paddy (Common)",
+    "Papaya",
+    "Pear",
+    "Pineapple",
+    "Pomegranate",
+    "Potato",
+    "Pumpkin",
+    "Radish",
+    "Raw Banana",
+    "Ridge Gourd",
+    "Rose",
+    "Sapota",
+    "Small Onion",
+    "Snake Gourd",
+    "Sunflower",
+    "Sweet Lime",
+    "Sweet Potato",
+    "Tapioca",
+    "Tomato",
+    "Tuberose",
+    "Turmeric",
+    "Watermelon",
+    "Yam"
+  ],
+  "all_districts": [
+    "Ariyalur",
+    "Chengalpattu",
+    "Coimbatore",
+    "Cuddalore",
+    "Dharmapuri",
+    "Dindigul",
+    "Erode",
+    "Kallakurichi",
+    "Kanchipuram",
+    "Kanyakumari",
+    "Karur",
+    "Krishnagiri",
+    "Madurai",
+    "Nagapattinam",
+    "Namakkal",
+    "Nilgiris",
+    "Perambalur",
+    "Pudukkottai",
+    "Ramanathapuram",
+    "Ranipet",
+    "Salem",
+    "Sivaganga",
+    "Tenkasi",
+    "Thanjavur",
+    "Theni",
+    "Thoothukudi",
+    "Tiruchirappalli",
+    "Tirunelveli",
+    "Tirupathur",
+    "Tiruppur",
+    "Tiruvallur",
+    "Tiruvannamalai",
+    "Tiruvarur",
+    "Vellore",
+    "Villupuram",
+    "Virudhunagar"
+  ],
+  "time_series_pairs": [
+    {
+      "crop": "Green Chilli",
+      "district": "Tenkasi",
+      "source": "tenkasi_chilli_ml"
+    },
+    {
+      "crop": "Banana",
+      "district": "Theni",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Black Gram",
+      "district": "Ariyalur",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Black Gram",
+      "district": "Cuddalore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Black Gram",
+      "district": "Nagapattinam",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Black Gram",
+      "district": "Namakkal",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Black Gram",
+      "district": "Salem",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Black Gram",
+      "district": "Thanjavur",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Black Gram",
+      "district": "Tiruvannamalai",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Black Gram",
+      "district": "Vellore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Black Gram",
+      "district": "Villupuram",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Bottle Gourd",
+      "district": "Dindigul",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Coconut",
+      "district": "Coimbatore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Coconut",
+      "district": "Dindigul",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Coconut",
+      "district": "Erode",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Coconut",
+      "district": "Kanyakumari",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Coconut",
+      "district": "Madurai",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Coconut",
+      "district": "Namakkal",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Coconut",
+      "district": "Salem",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Coconut",
+      "district": "Theni",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Coconut",
+      "district": "Tiruvannamalai",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Coconut",
+      "district": "Villupuram",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Cotton",
+      "district": "Cuddalore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Cotton",
+      "district": "Dindigul",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Cotton",
+      "district": "Erode",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Cotton",
+      "district": "Madurai",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Cotton",
+      "district": "Nagapattinam",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Cotton",
+      "district": "Salem",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Cotton",
+      "district": "Thanjavur",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Cotton",
+      "district": "Theni",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Cotton",
+      "district": "Tiruvarur",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Cotton",
+      "district": "Villupuram",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Dry Chillies",
+      "district": "Ariyalur",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Dry Chillies",
+      "district": "Coimbatore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Dry Chillies",
+      "district": "Erode",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Dry Chillies",
+      "district": "Ramanathapuram",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Dry Chillies",
+      "district": "Vellore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Green Gram",
+      "district": "Cuddalore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Green Gram",
+      "district": "Vellore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Green Gram",
+      "district": "Villupuram",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Groundnut",
+      "district": "Ariyalur",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Groundnut",
+      "district": "Coimbatore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Groundnut",
+      "district": "Cuddalore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Groundnut",
+      "district": "Erode",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Groundnut",
+      "district": "Nagapattinam",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Groundnut",
+      "district": "Namakkal",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Groundnut",
+      "district": "Salem",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Groundnut",
+      "district": "Tiruvannamalai",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Groundnut",
+      "district": "Vellore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Groundnut",
+      "district": "Villupuram",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Maize",
+      "district": "Ariyalur",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Maize",
+      "district": "Coimbatore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Maize",
+      "district": "Cuddalore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Maize",
+      "district": "Dindigul",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Maize",
+      "district": "Erode",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Maize",
+      "district": "Namakkal",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Maize",
+      "district": "Salem",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Maize",
+      "district": "Theni",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Maize",
+      "district": "Tiruvannamalai",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Maize",
+      "district": "Vellore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Maize",
+      "district": "Villupuram",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Maize",
+      "district": "Virudhunagar",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Paddy (Common)",
+      "district": "Coimbatore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Paddy (Common)",
+      "district": "Cuddalore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Paddy (Common)",
+      "district": "Erode",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Paddy (Common)",
+      "district": "Kanchipuram",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Paddy (Common)",
+      "district": "Kanyakumari",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Paddy (Common)",
+      "district": "Madurai",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Paddy (Common)",
+      "district": "Nagapattinam",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Paddy (Common)",
+      "district": "Salem",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Paddy (Common)",
+      "district": "Thanjavur",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Paddy (Common)",
+      "district": "Theni",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Paddy (Common)",
+      "district": "Tiruvannamalai",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Paddy (Common)",
+      "district": "Tiruvarur",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Paddy (Common)",
+      "district": "Vellore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Paddy (Common)",
+      "district": "Villupuram",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Sunflower",
+      "district": "Erode",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Sunflower",
+      "district": "Villupuram",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Turmeric",
+      "district": "Coimbatore",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Turmeric",
+      "district": "Erode",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Turmeric",
+      "district": "Namakkal",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Turmeric",
+      "district": "Salem",
+      "source": "ceda_ts_ml"
+    },
+    {
+      "crop": "Turmeric",
+      "district": "Vellore",
+      "source": "ceda_ts_ml"
+    }
+  ]
+}

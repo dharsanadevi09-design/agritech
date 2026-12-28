@@ -68,7 +68,8 @@ interface PlanTabProps {
   onToggleMode: (mode: ViewMode) => void;
   onSavePlan: () => void;
   justSaved: boolean;
-  onSelectTenkasiChilli: () => void;
+  activeLiveMandiKg?: number | null;
+  onSelectCropDistrict: (cropId: CropId, districtId: string) => void;
 }
 
 export const PlanTab: React.FC<PlanTabProps> = ({
@@ -83,7 +84,8 @@ export const PlanTab: React.FC<PlanTabProps> = ({
   onToggleMode,
   onSavePlan,
   justSaved,
-  onSelectTenkasiChilli,
+  activeLiveMandiKg = null,
+  onSelectCropDistrict,
 }) => {
   const t = UI_TEXT[lang];
   const crop = CROPS[input.cropId];
@@ -626,12 +628,13 @@ export const PlanTab: React.FC<PlanTabProps> = ({
             </div>
           </div>
 
-          {/* Teammate Python FastAPI ML Backend (Tenkasi Green Chilli Linear Regression) */}
+          {/* Price Forecast (All 64 Crops x 38 TN Districts) + Live FastAPI ML Backend */}
           <MlBackendCard
             lang={lang}
             activeCropId={input.cropId}
             activeDistrictId={district.id}
-            onSelectTenkasiChilli={onSelectTenkasiChilli}
+            activeLiveMandiKg={activeLiveMandiKg}
+            onSelectCropDistrict={onSelectCropDistrict}
           />
 
           {/* 7-Day Weather Forecast Risk Chart & Dispatch Alert */}

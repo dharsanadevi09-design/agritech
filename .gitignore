@@ -20,3 +20,8 @@ Thumbs.db
 # Editor directories
 .vscode/
 .idea/
+
+# Python backend venv & cache
+backend/.venv/
+__pycache__/
+*.py[cod]

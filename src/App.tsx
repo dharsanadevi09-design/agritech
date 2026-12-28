@@ -711,19 +711,24 @@ export default function App() {
               }}
               onSavePlan={handleSavePlan}
               justSaved={justSaved}
-              onSelectTenkasiChilli={() => {
-                if (farmer) {
-                  const tenkasi = getDistrictById('tenkasi');
-                  const updated = { ...farmer, districtId: tenkasi.id, village: tenkasi.name };
+              activeLiveMandiKg={activeLivePriceKg}
+              onSelectCropDistrict={(nextCropId, nextDistrictId) => {
+                const targetDist = getDistrictById(nextDistrictId);
+                if (farmer && nextDistrictId !== farmer.districtId) {
+                  const updated = {
+                    ...farmer,
+                    districtId: targetDist.id,
+                    village: targetDist.name,
+                  };
                   backendApi.saveFarmerProfile(updated);
                   setFarmer(updated);
                 }
-                setInput((prev) => ({ ...prev, cropId: 'chilli' }));
+                setInput((prev) => ({ ...prev, cropId: nextCropId }));
                 setViewMode('expert');
                 showToast(
                   lang === 'ta'
-                    ? 'தென்காசி பச்சை மிளகாய் ML மாதிரி ஏற்றப்பட்டது!'
-                    : 'Loaded Tenkasi Green Chilli ML model!'
+                    ? `${CROPS[nextCropId].name.ta} • ${targetDist.nameTa} சார்ட் ஏற்றப்பட்டது!`
+                    : `Loaded ${CROPS[nextCropId].name.en} • ${targetDist.name}!`
                 );
               }}
             />
