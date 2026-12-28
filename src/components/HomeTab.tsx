@@ -25,6 +25,7 @@ import {
   WeatherLive,
 } from '../types';
 import { CROPS } from '../data/agriData';
+import type { LiveMandiPrice } from '../api/backendApi';
 import { UI_TEXT } from '../i18n';
 import { speakText } from '../services/speech';
 
@@ -32,6 +33,7 @@ interface HomeTabProps {
   farmer: FarmerProfile;
   district: DistrictInfo;
   weather: WeatherLive;
+  liveMandi: LiveMandiPrice;
   forecast: ForecastOutput;
   history: SaleHistoryItem[];
   lang: Language;
@@ -43,6 +45,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
   farmer,
   district,
   weather,
+  liveMandi,
   forecast,
   history,
   lang,
@@ -219,23 +222,35 @@ export const HomeTab: React.FC<HomeTabProps> = ({
         </button>
       </div>
 
-      {/* Market Snapshot */}
-      <div className="bg-slate-900 text-white rounded-2xl p-3.5 flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <TrendingUp className="w-5 h-5 text-emerald-400" />
-          <div>
-            <div className="text-[11px] text-slate-400 font-semibold">
-              {district.localMandiName}
+      {/* Market Snapshot with Live vs Estimated Honesty Badge */}
+      <div className="bg-slate-900 text-white rounded-2xl p-3.5 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <TrendingUp className="w-5 h-5 text-emerald-400 shrink-0" />
+          <div className="min-w-0">
+            <div className="text-[10.5px] text-slate-300 font-semibold flex items-center gap-1.5 flex-wrap">
+              <span className="truncate">{liveMandi.marketName || district.localMandiName}</span>
+              <span
+                className={`text-[9px] font-extrabold px-1.5 py-0.5 rounded-full ${
+                  liveMandi.source === 'live_agmarknet'
+                    ? 'bg-emerald-500/25 text-emerald-300 border border-emerald-400/40'
+                    : 'bg-amber-400/20 text-amber-300 border border-amber-300/30'
+                }`}
+              >
+                {liveMandi.source === 'live_agmarknet' ? 'LIVE' : 'EST.'}
+              </span>
             </div>
-            <div className="text-sm font-extrabold">
+            <div className="text-sm font-extrabold truncate">
               {crop.emoji} {crop.name[lang]}: ₹
-              {Math.round(crop.basePriceKg * district.priceMultiplier)}/kg today
+              {liveMandi.source === 'live_agmarknet' && liveMandi.modalPriceKg
+                ? liveMandi.modalPriceKg
+                : Math.round(crop.basePriceKg * district.priceMultiplier)}
+              /kg today
             </div>
           </div>
         </div>
         <button
           onClick={onOpenVoice}
-          className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-full transition"
+          className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold px-3 py-1.5 rounded-full transition shrink-0"
         >
           {t.voiceFab}
         </button>

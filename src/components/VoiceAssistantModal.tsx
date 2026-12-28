@@ -10,7 +10,8 @@ interface VoiceAssistantModalProps {
   lang: Language;
   currentInput: HarvestInput;
   districtName: string;
-  onExecuteCommand: (cmd: ParsedCommand) => string;
+  rateSource: 'live_agmarknet' | 'estimated';
+  onExecuteCommand: (cmd: ParsedCommand, rawQuestion: string) => Promise<{ reply: string; source: 'gemini_live' | 'local' }>;
 }
 
 const QUICK_CMDS = [
@@ -28,6 +29,7 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
   lang,
   currentInput,
   districtName,
+  rateSource,
   onExecuteCommand,
 }) => {
   const [text, setText] = useState('');
@@ -35,6 +37,8 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
   const [stopFn, setStopFn] = useState<(() => void) | null>(null);
   const [feedback, setFeedback] = useState('');
   const [aiReply, setAiReply] = useState('');
+  const [aiSource, setAiSource] = useState<'gemini_live' | 'local'>('local');
+  const [thinking, setThinking] = useState(false);
   const [simulating, setSimulating] = useState(false);
   const latestTextRef = useRef('');
 
@@ -44,13 +48,19 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
 
   if (!open) return null;
 
-  const runCommand = (raw: string) => {
+  const runCommand = async (raw: string) => {
     if (!raw.trim()) return;
     const cmd = parseVoiceCommand(raw, currentInput);
     setFeedback(cmd.summaryText);
-    const reply = onExecuteCommand(cmd);
-    setAiReply(reply);
+    setThinking(true);
     setSimulating(false);
+    try {
+      const result = await onExecuteCommand(cmd, raw);
+      setAiReply(result.reply);
+      setAiSource(result.source);
+    } finally {
+      setThinking(false);
+    }
   };
 
   const simulateVoice = (phrase: string) => {
@@ -112,7 +122,7 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
                 AgriSense Smart Voice AI
               </h3>
               <p className="text-[11px] text-slate-500 font-medium">
-                {districtName} • All 38 TN Districts • 24 Crops
+                {districtName} • {rateSource === 'live_agmarknet' ? '🟢 Live Agmarknet' : '🟡 Est. Rates'} • Gemini Ready
               </p>
             </div>
           </div>
@@ -188,12 +198,17 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
         </div>
 
         {/* Smart AI Reply Bubble */}
+        {thinking && !aiReply && (
+          <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-center text-xs font-bold text-emerald-800 animate-pulse">
+            ✨ Asking AgriSense Gemini AI...
+          </div>
+        )}
         {aiReply && (
           <div className="bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3 flex flex-col gap-2">
-            <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1 text-[10.5px] font-extrabold text-emerald-800 uppercase">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1 text-[10px] font-extrabold text-emerald-800 uppercase">
                 <Sparkles className="w-3.5 h-3.5" />
-                AI Response {feedback ? `• ${feedback}` : ''}
+                {aiSource === 'gemini_live' ? 'Gemini AI Live' : 'Smart AI'} {feedback ? `• ${feedback}` : ''}
               </span>
               <button
                 onClick={() => speakText(aiReply, lang)}

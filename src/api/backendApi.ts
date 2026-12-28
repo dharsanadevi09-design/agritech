@@ -1,13 +1,31 @@
 import {
+  CropId,
   DistrictInfo,
   FarmerProfile,
   ForecastOutput,
   HarvestInput,
+  Language,
   SaleHistoryItem,
   WeatherLive,
 } from '../types';
 import { buildMarketNodesForDistrict } from '../data/agriData';
 import { runAgriSenseForecast } from '../engine/aiEngine';
+
+export interface LiveMandiPrice {
+  source: 'live_agmarknet' | 'estimated';
+  modalPriceKg: number | null;
+  minPriceKg?: number;
+  maxPriceKg?: number;
+  marketName?: string;
+  arrivalDate?: string;
+  scope?: 'district' | 'state';
+}
+
+export interface AskAIResponse {
+  source: 'gemini_live' | 'local_fallback';
+  reply: string | null;
+  model?: string;
+}
 
 const FARMER_KEY = 'agrisense_farmer_v1';
 const HISTORY_KEY = 'agrisense_history_v1';
@@ -133,5 +151,57 @@ export const backendApi = {
     const marketNodes = buildMarketNodesForDistrict(district, input.cropId, input.transportDelayHours);
     const forecast: ForecastOutput = runAgriSenseForecast(input, district, marketNodes);
     return { marketNodes, forecast };
+  },
+
+  async fetchLiveMandiPrice(district: DistrictInfo, cropId: CropId): Promise<LiveMandiPrice> {
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 5000);
+      const url = `/api/mandi-prices?district=${encodeURIComponent(district.name)}&crop=${encodeURIComponent(cropId)}`;
+      const res = await fetch(url, { signal: controller.signal });
+      clearTimeout(timeout);
+      if (!res.ok) throw new Error('Mandi endpoint unavailable');
+      const ct = res.headers.get('content-type') || '';
+      if (!ct.includes('application/json')) throw new Error('Non-JSON response');
+      return (await res.json()) as LiveMandiPrice;
+    } catch {
+      return { source: 'estimated', modalPriceKg: null };
+    }
+  },
+
+  async askGeminiAI(payload: {
+    question: string;
+    lang: Language;
+    district: string;
+    crop: string;
+    crates: number;
+    kg: number;
+    localRateKg: number;
+    rateSource: string;
+    tempC: number;
+    humidityPct: number;
+    bestPlan: string;
+    bestNet: number;
+    worstPlan: string;
+    worstLostCrates: number;
+    topRisk: string;
+  }): Promise<AskAIResponse> {
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 9000);
+      const res = await fetch('/api/ask-ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      clearTimeout(timeout);
+      if (!res.ok) throw new Error('Ask AI endpoint unavailable');
+      const ct = res.headers.get('content-type') || '';
+      if (!ct.includes('application/json')) throw new Error('Non-JSON response');
+      return (await res.json()) as AskAIResponse;
+    } catch {
+      return { source: 'local_fallback', reply: null };
+    }
   },
 };

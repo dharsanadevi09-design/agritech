@@ -19,8 +19,8 @@ import {
   ViewMode,
   WeatherLive,
 } from './types';
-import { getDistrictById } from './data/agriData';
-import { backendApi } from './api/backendApi';
+import { getDistrictById, CROPS } from './data/agriData';
+import { backendApi, LiveMandiPrice } from './api/backendApi';
 import { UI_TEXT } from './i18n';
 import { OnboardingScreen } from './components/OnboardingScreen';
 import { HomeTab } from './components/HomeTab';
@@ -68,6 +68,10 @@ export default function App() {
     source: 'cached',
     updatedAt: 'Loading...',
   });
+  const [liveMandi, setLiveMandi] = useState<LiveMandiPrice>({
+    source: 'estimated',
+    modalPriceKg: null,
+  });
 
   const [input, setInput] = useState<HarvestInput>({
     cropId: farmer?.mainCrop ?? 'tomato',
@@ -108,6 +112,18 @@ export default function App() {
     };
   }, [district.id]);
 
+  // Fetch real live Agmarknet mandi price whenever district or crop changes
+  useEffect(() => {
+    let active = true;
+    backendApi.fetchLiveMandiPrice(district, input.cropId).then((res) => {
+      if (!active) return;
+      setLiveMandi(res);
+    });
+    return () => {
+      active = false;
+    };
+  }, [district.id, input.cropId]);
+
   const { marketNodes, forecast } = useMemo(
     () => backendApi.computeForecast(input, district),
     [input, district]
@@ -126,7 +142,10 @@ export default function App() {
     showToast(`Welcome ${profile.name}! Account created.`);
   };
 
-  const handleVoiceCommand = (cmd: ParsedCommand): string => {
+  const handleVoiceCommand = async (
+    cmd: ParsedCommand,
+    rawQuestion: string
+  ): Promise<{ reply: string; source: 'gemini_live' | 'local' }> => {
     const nextLang = cmd.switchLang ?? lang;
     if (cmd.switchLang) setLang(cmd.switchLang);
 
@@ -170,11 +189,38 @@ export default function App() {
     if (cmd.switchTab) setTab(cmd.switchTab);
 
     const { forecast: fresh } = backendApi.computeForecast(mergedInput, nextDistrict);
-    const localRate = fresh.todayScenario.grossRevenue > 0
-      ? Math.round(fresh.todayScenario.grossRevenue / fresh.todayScenario.sellableKg)
-      : 0;
+    const cropInfo = CROPS[mergedInput.cropId];
+    const localRate =
+      liveMandi.source === 'live_agmarknet' && liveMandi.modalPriceKg
+        ? liveMandi.modalPriceKg
+        : Math.round(cropInfo.basePriceKg * nextDistrict.priceMultiplier);
 
-    // Craft exact smart conversational AI reply for every intent
+    // Try real Google Gemini API via /api/ask-ai (safe Vercel serverless route!)
+    const gemini = await backendApi.askGeminiAI({
+      question: rawQuestion,
+      lang: nextLang,
+      district: nextDistrict.name,
+      crop: cropInfo.name.en,
+      crates: mergedInput.crates,
+      kg: fresh.totalKg,
+      localRateKg: localRate,
+      rateSource: liveMandi.source === 'live_agmarknet' ? 'Live Agmarknet Govt Mandi' : 'Estimated Baseline',
+      tempC: mergedInput.ambientTempC,
+      humidityPct: mergedInput.humidityPct,
+      bestPlan: fresh.winner.title.en,
+      bestNet: fresh.winner.expectedNet,
+      worstPlan: fresh.worstScenario.title.en,
+      worstLostCrates: fresh.worstScenario.lostCrates,
+      topRisk: `${fresh.topBottleneck.label.en} (${fresh.topBottleneck.lossPct}%)`,
+    });
+
+    if (gemini.source === 'gemini_live' && gemini.reply) {
+      speakText(gemini.reply, nextLang);
+      showToast(cmd.summaryText || '✨ Gemini AI answered!');
+      return { reply: gemini.reply, source: 'gemini_live' };
+    }
+
+    // Smart instant local fallback (zero API key / offline safe!)
     let reply = '';
     if (cmd.intent === 'greeting') {
       reply =
@@ -189,8 +235,8 @@ export default function App() {
     } else if (cmd.intent === 'price_query') {
       reply =
         nextLang === 'ta'
-          ? `${nextDistrict.nameTa} மண்டியில் இன்றைய விலை ~₹${localRate}/கிலோ. ${fresh.headlineAdvice.ta}`
-          : `In ${nextDistrict.name}, today's rate is ~₹${localRate}/kg. ${fresh.headlineAdvice.en}`;
+          ? `${nextDistrict.nameTa} மண்டியில் இன்றைய விலை ~₹${localRate}/கிலோ (${liveMandi.source === 'live_agmarknet' ? 'Live' : 'Estimated'}). ${fresh.headlineAdvice.ta}`
+          : `In ${nextDistrict.name}, today's rate is ~₹${localRate}/kg (${liveMandi.source === 'live_agmarknet' ? 'Live Agmarknet' : 'Estimated'}). ${fresh.headlineAdvice.en}`;
     } else if (cmd.intent === 'loss_query') {
       reply =
         nextLang === 'ta'
@@ -227,7 +273,7 @@ export default function App() {
       }, 150);
     }
     showToast(cmd.summaryText || reply);
-    return reply;
+    return { reply, source: 'local' };
   };
 
   const handleSavePlan = () => {
@@ -373,6 +419,7 @@ export default function App() {
               farmer={farmer}
               district={district}
               weather={weather}
+              liveMandi={liveMandi}
               forecast={forecast}
               history={history}
               lang={lang}
@@ -482,6 +529,7 @@ export default function App() {
           lang={lang}
           currentInput={input}
           districtName={lang === 'ta' ? district.nameTa : district.name}
+          rateSource={liveMandi.source}
           onExecuteCommand={handleVoiceCommand}
         />
       </div>
