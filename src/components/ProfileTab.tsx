@@ -1,0 +1,187 @@
+import React, { useState } from 'react';
+import {
+  UserCheck,
+  Mic,
+  MapPin,
+  LogOut,
+  ShieldCheck,
+  History,
+  Check,
+} from 'lucide-react';
+import { FarmerProfile, Language, SaleHistoryItem } from '../types';
+import { CROPS, DISTRICTS } from '../data/agriData';
+import { UI_TEXT } from '../i18n';
+
+interface ProfileTabProps {
+  farmer: FarmerProfile;
+  history: SaleHistoryItem[];
+  lang: Language;
+  onChangeDistrict: (districtId: string) => void;
+  onFeedbackSubmit: (id: string, actualPriceKg: number) => void;
+  onResetFarmer: () => void;
+}
+
+export const ProfileTab: React.FC<ProfileTabProps> = ({
+  farmer,
+  history,
+  lang,
+  onChangeDistrict,
+  onFeedbackSubmit,
+  onResetFarmer,
+}) => {
+  const t = UI_TEXT[lang];
+  const [draftPrices, setDraftPrices] = useState<Record<string, string>>({});
+  const totalSaved = history.reduce((sum, h) => sum + h.savedAmount, 0);
+
+  return (
+    <div className="flex flex-col gap-3.5 pb-4">
+      {/* Farmer Account Card */}
+      <div className="bg-gradient-to-br from-[#123526] to-[#2D6A4F] text-white rounded-3xl p-4.5 shadow-md">
+        <div className="flex items-center gap-3.5">
+          <div className="w-14 h-14 rounded-2xl bg-amber-400 text-slate-950 font-black text-2xl flex items-center justify-center shadow-sm">
+            {farmer.name.charAt(0).toUpperCase()}
+          </div>
+          <div className="flex-1 min-w-0">
+            <h2 className="text-lg font-extrabold truncate">{farmer.name}</h2>
+            <p className="text-xs text-emerald-100 font-medium">
+              +91 {farmer.phone} • {farmer.farmAcres} acres
+            </p>
+            <div className="flex items-center gap-1.5 mt-1">
+              <span className="inline-flex items-center gap-1 text-[10px] font-bold bg-white/15 px-2 py-0.5 rounded-full">
+                {farmer.voiceCreated ? (
+                  <>
+                    <Mic className="w-3 h-3 text-emerald-300" /> Voice Onboarded
+                  </>
+                ) : (
+                  <>
+                    <UserCheck className="w-3 h-3 text-emerald-300" /> Verified Farmer
+                  </>
+                )}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* District Switcher */}
+        <div className="mt-4 bg-white/12 rounded-2xl p-2.5 flex items-center justify-between gap-2">
+          <span className="text-xs font-bold flex items-center gap-1 text-emerald-100">
+            <MapPin className="w-3.5 h-3.5" /> District
+          </span>
+          <select
+            value={farmer.districtId}
+            onChange={(e) => onChangeDistrict(e.target.value)}
+            className="bg-white text-slate-900 rounded-xl px-3 py-1.5 text-xs font-extrabold outline-none"
+          >
+            {DISTRICTS.map((d) => (
+              <option key={d.id} value={d.id}>
+                {lang === 'ta' ? d.nameTa : d.name}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {/* Impact Summary */}
+      <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex items-center justify-between">
+        <div className="flex items-center gap-2.5">
+          <ShieldCheck className="w-8 h-8 text-emerald-700" />
+          <div>
+            <div className="text-[11px] font-bold text-emerald-800">
+              {t.seasonSaved}
+            </div>
+            <div className="text-xl font-black text-emerald-950">
+              ₹{totalSaved.toLocaleString('en-IN')}
+            </div>
+          </div>
+        </div>
+        <div className="text-right text-[11px] font-bold text-emerald-800">
+          {history.length} saved plans
+        </div>
+      </div>
+
+      {/* Saved Harvest Plans & Feedback Loop */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col gap-3">
+        <div className="flex items-center gap-2">
+          <History className="w-4 h-4 text-emerald-700" />
+          <h3 className="text-sm font-extrabold text-slate-900">
+            {t.historyTitle}
+          </h3>
+        </div>
+        <p className="text-[11px] text-slate-500 font-medium -mt-2">
+          {t.feedbackHint}
+        </p>
+
+        {history.map((item) => {
+          const crop = CROPS[item.cropId];
+          return (
+            <div
+              key={item.id}
+              className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col gap-2"
+            >
+              <div className="flex items-start justify-between">
+                <div>
+                  <div className="text-xs font-extrabold text-slate-900">
+                    {crop.emoji} {crop.name[lang]} • {item.crates} {crop.unitLabel[lang]} ({item.kg} kg)
+                  </div>
+                  <div className="text-[11px] text-slate-500 font-semibold">
+                    {item.date} • {item.recommendedOption}
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="text-sm font-black text-emerald-800">
+                    ₹{item.expectedProfit.toLocaleString('en-IN')}
+                  </div>
+                  {item.savedAmount > 0 && (
+                    <div className="text-[10px] font-extrabold text-emerald-600">
+                      +₹{item.savedAmount.toLocaleString('en-IN')} saved
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {item.actualPriceKg ? (
+                <div className="text-[11px] font-bold text-teal-800 bg-teal-50 border border-teal-200 rounded-lg px-2.5 py-1 flex items-center gap-1">
+                  <Check className="w-3.5 h-3.5" />
+                  Feedback logged: actually sold at ₹{item.actualPriceKg}/kg (helps AI learn!)
+                </div>
+              ) : (
+                <div className="flex gap-1.5">
+                  <input
+                    type="number"
+                    placeholder="Actual ₹/kg sold?"
+                    value={draftPrices[item.id] ?? ''}
+                    onChange={(e) =>
+                      setDraftPrices((p) => ({ ...p, [item.id]: e.target.value }))
+                    }
+                    className="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold outline-none focus:border-emerald-600"
+                  />
+                  <button
+                    onClick={() => {
+                      const val = Number(draftPrices[item.id]);
+                      if (val > 0) {
+                        onFeedbackSubmit(item.id, val);
+                        setDraftPrices((p) => ({ ...p, [item.id]: '' }));
+                      }
+                    }}
+                    className="bg-[#123526] text-white text-xs font-extrabold px-3 py-1.5 rounded-lg"
+                  >
+                    Log
+                  </button>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Reset / Re-run Onboarding for Judges */}
+      <button
+        onClick={onResetFarmer}
+        className="w-full py-3.5 rounded-2xl border-2 border-red-200 bg-red-50 hover:bg-red-100 text-red-800 font-extrabold text-xs flex items-center justify-center gap-2 transition"
+      >
+        <LogOut className="w-4 h-4" />
+        {t.signOut} (Re-run Voice Signup Demo)
+      </button>
+    </div>
+  );
+};

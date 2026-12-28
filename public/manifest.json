@@ -1,0 +1,20 @@
+{
+  "name": "AgriSense AI",
+  "short_name": "AgriSense",
+  "description": "Voice-first Supply-Chain Loss & Price-Risk Forecasting for Farmers",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#123526",
+  "theme_color": "#123526",
+  "lang": "en-IN",
+  "categories": ["agriculture", "business", "productivity"],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

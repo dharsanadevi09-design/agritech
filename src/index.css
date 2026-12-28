@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@layer base {
+  html, body, #root {
+    min-height: 100%;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Custom sleek scrollbar for mobile feel */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(18, 53, 38, 0.22);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* Soft pulse ring for Voice Mic */
+@keyframes micPulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  70% { transform: scale(1.42); opacity: 0; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+.mic-ring {
+  animation: micPulse 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes waveBar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.wave-bar {
+  animation: waveBar 0.85s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Better range sliders for outdoor touch */
+input[type="range"].agri-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: #DCE5DF;
+  outline: none;
+}
+
+input[type="range"].agri-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #1B5E3F;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(18, 53, 38, 0.35);
+  cursor: pointer;
+}
+
+/* Ensure Leaflet map stays cleanly inside mobile shell */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 1;
+}
+
+.safe-pb {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}

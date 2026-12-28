@@ -1,0 +1,176 @@
+export type Language = 'en' | 'ta';
+export type ViewMode = 'farmer' | 'expert';
+export type AppTab = 'home' | 'plan' | 'map' | 'match' | 'profile';
+export type CropId = 'tomato' | 'onion' | 'banana' | 'chilli' | 'potato';
+
+export interface CropInfo {
+  id: CropId;
+  name: { en: string; ta: string };
+  tanglish: string[];
+  emoji: string;
+  crateKg: number;
+  unitLabel: { en: string; ta: string };
+  basePriceKg: number;
+  idealTempC: number;
+  shelfLifeAmbientDays: number;
+  shelfLifeColdDays: number;
+  q10Perishability: number; // higher = rots faster in heat
+  priceVolatility: number; // 0.1 - 0.35
+  coldStoreCostPerKgPerDay: number;
+  color: string;
+}
+
+export interface DistrictInfo {
+  id: string;
+  name: string;
+  nameTa: string;
+  lat: number;
+  lng: number;
+  defaultTempC: number;
+  defaultHumidity: number;
+  localMandiName: string;
+  cityMandiName: string;
+  cityMandiDistanceKm: number;
+  priceMultiplier: number;
+  arrivalPressure: number; // -0.2 (shortage/high price) to +0.35 (oversupply/crash)
+}
+
+export interface FarmerProfile {
+  id: string;
+  name: string;
+  phone: string;
+  districtId: string;
+  village: string;
+  mainCrop: CropId;
+  farmAcres: number;
+  createdAt: string;
+  voiceCreated: boolean;
+}
+
+export interface HarvestInput {
+  cropId: CropId;
+  crates: number;
+  ambientTempC: number;
+  humidityPct: number;
+  transportDelayHours: number;
+  arrivalSurgePct: number; // -20 to +40
+  storageDays: number; // 1 to 10
+  hasColdStoreAccess: boolean;
+}
+
+export interface WeatherLive {
+  tempC: number;
+  humidityPct: number;
+  condition: string;
+  windKmh: number;
+  source: 'live' | 'cached';
+  updatedAt: string;
+}
+
+export interface SpoilagePoint {
+  day: number;
+  label: string;
+  ambientPct: number;
+  coldPct: number;
+  transitImpactPct: number;
+}
+
+export interface PriceForecastPoint {
+  dayOffset: number;
+  label: string;
+  actual?: number;
+  p10?: number;
+  p50?: number;
+  p90?: number;
+}
+
+export type RiskLevel = 'low' | 'medium' | 'high';
+
+export interface BottleneckStage {
+  id: string;
+  label: { en: string; ta: string };
+  detail: { en: string; ta: string };
+  lossPct: number;
+  risk: RiskLevel;
+}
+
+export interface ScenarioResult {
+  id: 'sell_today' | 'store_ambient' | 'cold_store' | 'ship_city';
+  title: { en: string; ta: string };
+  shortTag: { en: string; ta: string };
+  expectedNet: number;
+  p10Net: number;
+  p90Net: number;
+  lossPct: number;
+  lostCrates: number;
+  lostKg: number;
+  sellableKg: number;
+  grossRevenue: number;
+  storageCost: number;
+  transportCost: number;
+  deltaVsToday: number;
+  deltaPct: number;
+  risk: RiskLevel;
+  recommended: boolean;
+  avoid: boolean;
+  reason: { en: string; ta: string };
+}
+
+export interface MarketNode {
+  id: string;
+  name: string;
+  type: 'mandi' | 'cold_storage' | 'buyer' | 'fpo';
+  lat: number;
+  lng: number;
+  distanceKm: number;
+  travelHours: number;
+  verified: boolean;
+  rating: number;
+  phone: string;
+  // dynamic fields
+  pricePerKg?: number;
+  arrivalLevel?: 'low' | 'normal' | 'high';
+  capacityTons?: number;
+  dailyCostPerCrate?: number;
+  pickupReady?: boolean;
+  cropsAccepted: CropId[];
+  routeRisk: RiskLevel;
+}
+
+export interface BuyerMatch {
+  node: MarketNode;
+  score: number; // 0 - 100
+  netPayout: number;
+  transportCost: number;
+  transitLossPct: number;
+  tag: { en: string; ta: string };
+  reason: { en: string; ta: string };
+}
+
+export interface ForecastOutput {
+  totalKg: number;
+  spoilageCurve: SpoilagePoint[];
+  priceFan: PriceForecastPoint[];
+  bottlenecks: BottleneckStage[];
+  topBottleneck: BottleneckStage;
+  scenarios: ScenarioResult[];
+  winner: ScenarioResult;
+  todayScenario: ScenarioResult;
+  worstScenario: ScenarioResult;
+  buyerMatches: BuyerMatch[];
+  headlineAdvice: { en: string; ta: string };
+  voiceScript: { en: string; ta: string };
+  whatsappText: string;
+}
+
+export interface SaleHistoryItem {
+  id: string;
+  date: string;
+  cropId: CropId;
+  crates: number;
+  kg: number;
+  recommendedOption: string;
+  expectedProfit: number;
+  savedAmount: number;
+  actualPriceKg?: number;
+}
