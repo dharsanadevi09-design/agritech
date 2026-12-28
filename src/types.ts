@@ -4,33 +4,20 @@ export type AppTab = 'home' | 'market' | 'plan' | 'map' | 'match' | 'profile';
 export type CropCategory = 'vegetable' | 'fruit' | 'flower';
 
 export type CropId =
-  // Vegetables (9)
-  | 'tomato'
-  | 'onion'
-  | 'potato'
-  | 'chilli'
-  | 'brinjal'
-  | 'carrot'
-  | 'drumstick'
-  | 'cabbage'
-  | 'okra'
-  // Fruits (8)
-  | 'banana'
-  | 'mango'
-  | 'grapes'
-  | 'apple'
-  | 'pomegranate'
-  | 'guava'
-  | 'watermelon'
-  | 'papaya'
-  // Flowers (7)
-  | 'jasmine'
-  | 'rose'
-  | 'marigold'
-  | 'tuberose'
-  | 'chrysanthemum'
-  | 'crossandra'
-  | 'lotus';
+  // Fruits (20)
+  | 'apple' | 'banana' | 'mango' | 'orange' | 'grapes' | 'papaya' | 'guava'
+  | 'pomegranate' | 'watermelon' | 'muskmelon' | 'pineapple' | 'sapota' | 'lemon'
+  | 'sweet_lime' | 'jackfruit' | 'custard_apple' | 'amla' | 'dragon_fruit' | 'fig' | 'pear'
+  // Vegetables (30)
+  | 'tomato' | 'onion' | 'small_onion' | 'potato' | 'brinjal' | 'drumstick' | 'okra'
+  | 'chilli' | 'carrot' | 'beetroot' | 'cabbage' | 'cauliflower' | 'beans' | 'broad_beans'
+  | 'cluster_beans' | 'bottle_gourd' | 'bitter_gourd' | 'snake_gourd' | 'ridge_gourd'
+  | 'ash_gourd' | 'pumpkin' | 'cucumber' | 'radish' | 'sweet_potato' | 'tapioca'
+  | 'raw_banana' | 'yam' | 'garlic' | 'ginger' | 'coconut'
+  // Flowers (14 unique — Crossandra / Kanakambaram unified with both aliases)
+  | 'jasmine' | 'rose' | 'marigold' | 'chrysanthemum' | 'tuberose' | 'crossandra'
+  | 'lotus' | 'hibiscus' | 'mullai' | 'nerium' | 'globe_amaranth' | 'sunflower'
+  | 'lily' | 'daffodil';
 
 export interface CropInfo {
   id: CropId;

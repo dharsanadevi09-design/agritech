@@ -272,8 +272,8 @@ export default function App() {
     } else if (cmd.intent === 'market_query') {
       reply =
         nextLang === 'ta'
-          ? `உழவர் சந்தை திறக்கப்பட்டது — 24 காய்கறிகள், பழங்கள் & பூக்கள் மற்றும் விலை சார்ட் பாருங்கள்.`
-          : `Opened Farmers' Market with 24 Vegetables, Fruits & Flowers plus rate charts.`;
+          ? `உழவர் சந்தை திறக்கப்பட்டது — 64 காய்கறிகள், பழங்கள் & பூக்கள் மற்றும் விலை சார்ட் பாருங்கள்.`
+          : `Opened Farmers' Market with 64 Fruits, Vegetables & Flowers plus rate charts.`;
     } else if (cmd.intent === 'unknown') {
       reply =
         nextLang === 'ta'

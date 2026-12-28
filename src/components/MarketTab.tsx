@@ -86,7 +86,7 @@ export const MarketTab: React.FC<MarketTabProps> = ({
               {lang === 'ta' ? 'உழவர் சந்தை' : 'Farmers’ Market'}
             </h2>
             <p className="text-[11px] font-semibold text-slate-500 mt-0.5">
-              24 Crops • Vegetables, Fruits &amp; Flowers
+              {CROP_LIST.length} Crops • Vegetables, Fruits &amp; Flowers
             </p>
           </div>
           <button

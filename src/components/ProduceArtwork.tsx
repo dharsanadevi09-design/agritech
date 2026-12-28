@@ -301,6 +301,338 @@ export const ProduceArtwork: React.FC<ProduceArtworkProps> = ({
             </g>
           </>
         );
+      // ===== NEW STUDIO ARTWORK FOR 40 ADDED FRUITS, VEGGIES & FLOWERS =====
+      case 'orange':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="36" ry="6" fill="#0F172A" opacity="0.08" />
+            <circle cx="84" cy="54" r="21" fill="#FED7AA" stroke="#EA580C" strokeWidth="4.5" />
+            <path d="M84 37V71M67 54H101M72 42L96 66M96 42L72 66" stroke="#FB923C" strokeWidth="2" opacity="0.65" />
+            <circle cx="52" cy="50" r="28" fill="#F97316" />
+            <ellipse cx="42" cy="39" rx="8" ry="4.5" fill="#FFEDD5" opacity="0.5" transform="rotate(-25 42 39)" />
+            <path d="M52 22 C60 12 72 14 70 22 C62 24 56 24 52 22 Z" fill="#15803D" />
+          </>
+        );
+      case 'muskmelon':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="38" ry="6" fill="#0F172A" opacity="0.08" />
+            <circle cx="64" cy="49" r="30" fill="#FCD34D" stroke="#D97706" strokeWidth="2" />
+            <path d="M40 34 Q64 49 88 34 M40 64 Q64 49 88 64 M64 19 V79" stroke="#D97706" strokeWidth="1.5" opacity="0.45" fill="none" />
+          </>
+        );
+      case 'pineapple':
+        return (
+          <>
+            <ellipse cx="66" cy="84" rx="28" ry="5" fill="#0F172A" opacity="0.08" />
+            <path d="M54 34 L42 10 L58 26 L66 6 L74 26 L90 10 L78 34 Z" fill="#16A34A" />
+            <ellipse cx="66" cy="56" rx="24" ry="26" fill="#F59E0B" />
+            <path d="M48 44 L84 68 M48 68 L84 44 M44 56 H88" stroke="#92400E" strokeWidth="2" opacity="0.45" />
+          </>
+        );
+      case 'sapota':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="34" ry="6" fill="#0F172A" opacity="0.08" />
+            <ellipse cx="52" cy="52" rx="24" ry="22" fill="#B45309" />
+            <ellipse cx="82" cy="56" rx="21" ry="19" fill="#92400E" />
+            <ellipse cx="46" cy="42" rx="7" ry="3.5" fill="#FDE68A" opacity="0.35" transform="rotate(-20 46 42)" />
+          </>
+        );
+      case 'lemon':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="34" ry="6" fill="#0F172A" opacity="0.08" />
+            <ellipse cx="52" cy="52" rx="26" ry="21" fill="#FACC15" transform="rotate(-14 52 52)" />
+            <circle cx="84" cy="56" r="19" fill="#FEF9C3" stroke="#EAB308" strokeWidth="4" />
+            <path d="M84 41V71M69 56H99" stroke="#FACC15" strokeWidth="2" opacity="0.6" />
+          </>
+        );
+      case 'sweet_lime':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="34" ry="6" fill="#0F172A" opacity="0.08" />
+            <circle cx="52" cy="50" r="27" fill="#A3E635" stroke="#65A30D" strokeWidth="2" />
+            <circle cx="84" cy="55" r="20" fill="#ECFCCB" stroke="#84CC16" strokeWidth="4" />
+            <path d="M52 23 C60 13 70 15 68 23 Z" fill="#15803D" />
+          </>
+        );
+      case 'jackfruit':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="40" ry="6" fill="#0F172A" opacity="0.08" />
+            <ellipse cx="66" cy="50" rx="38" ry="26" fill="#84CC16" stroke="#4D7C0F" strokeWidth="2.5" />
+            {[[42, 42], [56, 38], [72, 38], [86, 44], [48, 56], [64, 54], [80, 58]].map(([x, y], i) => (
+              <circle key={i} cx={x} cy={y} r="3" fill="#4D7C0F" opacity="0.55" />
+            ))}
+          </>
+        );
+      case 'custard_apple':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="32" ry="6" fill="#0F172A" opacity="0.08" />
+            <circle cx="66" cy="50" r="29" fill="#65A30D" />
+            {[[52, 38], [68, 36], [80, 44], [50, 54], [64, 52], [78, 58], [58, 66], [70, 66]].map(([x, y], i) => (
+              <circle key={i} cx={x} cy={y} r="7.5" fill="#BEF264" stroke="#3F6212" strokeWidth="1.2" />
+            ))}
+          </>
+        );
+      case 'amla':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="36" ry="5" fill="#0F172A" opacity="0.08" />
+            <circle cx="48" cy="54" r="18" fill="#A3E635" stroke="#65A30D" strokeWidth="1.5" />
+            <circle cx="80" cy="56" r="17" fill="#84CC16" stroke="#4D7C0F" strokeWidth="1.5" />
+            <circle cx="64" cy="36" r="16" fill="#BEF264" stroke="#65A30D" strokeWidth="1.5" />
+          </>
+        );
+      case 'dragon_fruit':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="34" ry="6" fill="#0F172A" opacity="0.08" />
+            <ellipse cx="52" cy="50" rx="22" ry="29" fill="#DB2777" />
+            <path d="M36 30 L26 24 M68 30 L78 24 M34 52 L22 50 M70 52 L82 50" stroke="#22C55E" strokeWidth="4.5" strokeLinecap="round" />
+            <ellipse cx="86" cy="54" rx="20" ry="24" fill="#FFFFFF" stroke="#DB2777" strokeWidth="4" />
+            {[[80, 46], [90, 48], [84, 56], [90, 62], [79, 60]].map(([x, y], i) => (
+              <circle key={i} cx={x} cy={y} r="1.8" fill="#1C1917" />
+            ))}
+          </>
+        );
+      case 'fig':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="32" ry="6" fill="#0F172A" opacity="0.08" />
+            <path d="M52 24 C66 36 74 52 72 68 C70 80 34 80 32 68 C30 52 38 36 52 24 Z" fill="#6B21A8" />
+            <circle cx="84" cy="58" r="19" fill="#FB7185" stroke="#581C87" strokeWidth="4" />
+          </>
+        );
+      case 'pear':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="30" ry="6" fill="#0F172A" opacity="0.08" />
+            <path d="M66 22 C76 22 76 38 86 50 C96 62 88 80 66 80 C44 80 36 62 46 50 C56 38 56 22 66 22 Z" fill="#A3E635" stroke="#65A30D" strokeWidth="1.5" />
+            <path d="M66 22 V12" stroke="#78350F" strokeWidth="3.5" strokeLinecap="round" />
+            <path d="M67 16 C75 11 82 15 79 21 Z" fill="#15803D" />
+          </>
+        );
+      case 'small_onion':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="36" ry="5" fill="#0F172A" opacity="0.08" />
+            {[[42, 56, 15], [64, 52, 16], [86, 58, 14], [54, 42, 13], [74, 44, 13]].map(([cx, cy, r], i) => (
+              <circle key={i} cx={cx} cy={cy} r={r} fill="url(#onionGrad)" />
+            ))}
+          </>
+        );
+      case 'beetroot':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="30" ry="6" fill="#0F172A" opacity="0.08" />
+            <path d="M66 26 C56 12 44 10 40 16 M66 26 C68 10 78 8 84 16" stroke="#15803D" strokeWidth="4.5" strokeLinecap="round" fill="none" />
+            <circle cx="66" cy="52" r="27" fill="#9F1239" />
+            <ellipse cx="56" cy="40" rx="8" ry="4" fill="#FECDD3" opacity="0.35" transform="rotate(-25 56 40)" />
+          </>
+        );
+      case 'cauliflower':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="36" ry="6" fill="#0F172A" opacity="0.08" />
+            <path d="M28 52 C28 74 44 82 66 82 C88 82 104 74 104 52 Z" fill="#22C55E" />
+            <circle cx="52" cy="44" r="18" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1.5" />
+            <circle cx="80" cy="44" r="18" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1.5" />
+            <circle cx="66" cy="34" r="20" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.5" />
+          </>
+        );
+      case 'beans':
+      case 'broad_beans':
+      case 'cluster_beans':
+        return (
+          <>
+            <ellipse cx="66" cy="80" rx="40" ry="5" fill="#0F172A" opacity="0.08" />
+            <path d="M22 62 C50 42 78 30 112 22" stroke="#15803D" strokeWidth="9" strokeLinecap="round" fill="none" />
+            <path d="M20 46 C48 28 78 24 108 32" stroke="#22C55E" strokeWidth="8.5" strokeLinecap="round" fill="none" />
+            <path d="M28 72 C56 54 84 46 114 48" stroke="#16A34A" strokeWidth="8" strokeLinecap="round" fill="none" />
+          </>
+        );
+      case 'bottle_gourd':
+      case 'snake_gourd':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="40" ry="5" fill="#0F172A" opacity="0.08" />
+            <path d="M24 58 C42 26 78 20 110 38 C114 54 96 74 72 68 C48 64 32 72 24 58 Z" fill="#84CC16" stroke="#4D7C0F" strokeWidth="2" />
+            <ellipse cx="60" cy="42" rx="18" ry="5" fill="#ECFCCB" opacity="0.55" transform="rotate(-12 60 42)" />
+          </>
+        );
+      case 'bitter_gourd':
+      case 'ridge_gourd':
+      case 'cucumber':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="40" ry="5" fill="#0F172A" opacity="0.08" />
+            <ellipse cx="66" cy="50" rx="44" ry="18" fill={cropId === 'cucumber' ? '#22C55E' : '#15803D'} transform="rotate(-14 66 50)" />
+            <path d="M32 58 L98 40" stroke="#86EFAC" strokeWidth="3.5" strokeDasharray="6 5" opacity="0.6" />
+          </>
+        );
+      case 'ash_gourd':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="38" ry="6" fill="#0F172A" opacity="0.08" />
+            <ellipse cx="66" cy="50" rx="36" ry="26" fill="#D9F99D" stroke="#65A30D" strokeWidth="2.5" />
+            <path d="M66 24 V16" stroke="#4D7C0F" strokeWidth="4" strokeLinecap="round" />
+          </>
+        );
+      case 'pumpkin':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="38" ry="6" fill="#0F172A" opacity="0.08" />
+            <path d="M66 28 V14" stroke="#15803D" strokeWidth="5" strokeLinecap="round" />
+            <ellipse cx="48" cy="52" rx="22" ry="26" fill="#EA580C" />
+            <ellipse cx="84" cy="52" rx="22" ry="26" fill="#EA580C" />
+            <ellipse cx="66" cy="52" rx="22" ry="28" fill="#F97316" stroke="#C2410C" strokeWidth="1.5" />
+          </>
+        );
+      case 'radish':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="30" ry="5" fill="#0F172A" opacity="0.08" />
+            <path d="M66 26 C56 10 44 10 40 18 M66 26 C74 8 86 10 88 18" stroke="#16A34A" strokeWidth="4.5" strokeLinecap="round" fill="none" />
+            <path d="M50 28 H82 L66 80 Z" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="2" />
+          </>
+        );
+      case 'sweet_potato':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="38" ry="5" fill="#0F172A" opacity="0.08" />
+            <ellipse cx="66" cy="50" rx="40" ry="20" fill="#BE123C" transform="rotate(-12 66 50)" />
+            <ellipse cx="58" cy="44" rx="14" ry="5" fill="#FECDD3" opacity="0.35" transform="rotate(-12 58 44)" />
+          </>
+        );
+      case 'tapioca':
+      case 'yam':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="38" ry="6" fill="#0F172A" opacity="0.08" />
+            <ellipse cx="66" cy="52" rx="38" ry="22" fill={cropId === 'yam' ? '#78350F' : '#A16207'} transform="rotate(-8 66 52)" />
+            <ellipse cx="60" cy="44" rx="14" ry="5" fill="#FEF3C7" opacity="0.28" transform="rotate(-8 60 44)" />
+          </>
+        );
+      case 'raw_banana':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="38" ry="6" fill="#0F172A" opacity="0.08" />
+            <path d="M26 42 C36 76 76 80 108 54 C84 62 52 60 36 32 Z" fill="#65A30D" />
+            <path d="M34 32 C46 66 82 68 110 40 C86 50 56 48 42 22 Z" fill="#84CC16" />
+          </>
+        );
+      case 'garlic':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="32" ry="6" fill="#0F172A" opacity="0.08" />
+            <path d="M66 16 C60 28 38 38 38 56 C38 72 50 80 66 80 C82 80 94 72 94 56 C94 38 72 28 66 16 Z" fill="#FAF8F5" stroke="#D6D3D1" strokeWidth="2" />
+            <path d="M66 18 C54 38 54 64 58 78 M66 18 C78 38 78 64 74 78" stroke="#D6D3D1" strokeWidth="1.8" fill="none" />
+          </>
+        );
+      case 'ginger':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="36" ry="5" fill="#0F172A" opacity="0.08" />
+            <path d="M30 60 C26 44 46 38 58 46 C62 28 84 26 88 42 C104 38 110 56 94 66 C76 76 40 76 30 60 Z" fill="#D97706" stroke="#92400E" strokeWidth="2" />
+          </>
+        );
+      case 'coconut':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="36" ry="6" fill="#0F172A" opacity="0.08" />
+            <circle cx="52" cy="52" r="27" fill="#78350F" />
+            <circle cx="84" cy="56" r="21" fill="#FFFFFF" stroke="#78350F" strokeWidth="6" />
+          </>
+        );
+      case 'hibiscus':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="34" ry="6" fill="#0F172A" opacity="0.07" />
+            <g transform="translate(66,48)">
+              {[0, 72, 144, 216, 288].map((deg) => (
+                <ellipse key={deg} cx="0" cy="-18" rx="13" ry="18" fill="#DC2626" transform={`rotate(${deg})`} />
+              ))}
+              <circle cx="0" cy="0" r="8" fill="#7F1D1D" />
+              <line x1="0" y1="0" x2="18" y2="-18" stroke="#FDE047" strokeWidth="3.5" strokeLinecap="round" />
+            </g>
+          </>
+        );
+      case 'mullai':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="34" ry="6" fill="#0F172A" opacity="0.07" />
+            <circle cx="66" cy="48" r="28" fill="#F0FDFA" />
+            {[[52, 42], [80, 44], [66, 30], [66, 62], [50, 58]].map(([cx, cy], i) => (
+              <g key={i} transform={`translate(${cx},${cy})`}>
+                {[0, 60, 120, 180, 240, 300].map((deg) => (
+                  <ellipse key={deg} cx="0" cy="-7" rx="3.2" ry="8" fill="#FFFFFF" stroke="#99F6E4" strokeWidth="1" transform={`rotate(${deg})`} />
+                ))}
+                <circle cx="0" cy="0" r="2.8" fill="#14B8A6" />
+              </g>
+            ))}
+          </>
+        );
+      case 'nerium':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="32" ry="6" fill="#0F172A" opacity="0.07" />
+            <g transform="translate(66,48)">
+              {[0, 72, 144, 216, 288].map((deg) => (
+                <ellipse key={deg} cx="0" cy="-17" rx="11" ry="17" fill="#EC4899" transform={`rotate(${deg})`} />
+              ))}
+              <circle cx="0" cy="0" r="7" fill="#FCE7F3" />
+            </g>
+          </>
+        );
+      case 'globe_amaranth':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="32" ry="5" fill="#0F172A" opacity="0.07" />
+            <circle cx="52" cy="46" r="16" fill="#9333EA" />
+            <circle cx="80" cy="44" r="16" fill="#A855F7" />
+            <circle cx="66" cy="62" r="15" fill="#7E22CE" />
+          </>
+        );
+      case 'sunflower':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="34" ry="5" fill="#0F172A" opacity="0.08" />
+            <g transform="translate(66,48)">
+              {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
+                <ellipse key={deg} cx="0" cy="-22" rx="6" ry="13" fill="#FACC15" transform={`rotate(${deg})`} />
+              ))}
+              <circle cx="0" cy="0" r="14" fill="#78350F" />
+              <circle cx="0" cy="0" r="9" fill="#92400E" />
+            </g>
+          </>
+        );
+      case 'lily':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="32" ry="5" fill="#0F172A" opacity="0.07" />
+            <g transform="translate(66,48)">
+              {[0, 60, 120, 180, 240, 300].map((deg) => (
+                <ellipse key={deg} cx="0" cy="-18" rx="7" ry="19" fill="#FFFFFF" stroke="#BAE6FD" strokeWidth="1.5" transform={`rotate(${deg})`} />
+              ))}
+              <circle cx="0" cy="0" r="6" fill="#F59E0B" />
+            </g>
+          </>
+        );
+      case 'daffodil':
+        return (
+          <>
+            <ellipse cx="66" cy="82" rx="32" ry="5" fill="#0F172A" opacity="0.07" />
+            <g transform="translate(66,48)">
+              {[0, 60, 120, 180, 240, 300].map((deg) => (
+                <ellipse key={deg} cx="0" cy="-18" rx="8" ry="16" fill="#FEF08A" stroke="#EAB308" strokeWidth="1" transform={`rotate(${deg})`} />
+              ))}
+              <circle cx="0" cy="0" r="11" fill="#F59E0B" stroke="#D97706" strokeWidth="2" />
+            </g>
+          </>
+        );
     }
   };
 

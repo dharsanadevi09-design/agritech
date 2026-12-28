@@ -25,7 +25,7 @@ import {
   SaleHistoryItem,
   WeatherLive,
 } from '../types';
-import { CROPS } from '../data/agriData';
+import { CROPS, CROP_LIST } from '../data/agriData';
 import { calculateTotalSavedRecursive } from '../engine/aiEngine';
 import type { LiveMandiPrice } from '../api/backendApi';
 import { UI_TEXT } from '../i18n';
@@ -184,7 +184,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
             <HarvestScene className="w-14 h-14 shrink-0" />
             <div>
               <div className="text-[15px] font-extrabold text-slate-900">
-                {lang === 'ta' ? 'உழவர் சந்தை (24 பயிர்கள்)' : 'Farmers’ Market (24 Crops)'}
+                {lang === 'ta' ? `உழவர் சந்தை (${CROP_LIST.length} பயிர்கள்)` : `Farmers’ Market (${CROP_LIST.length} Crops)`}
               </div>
               <div className="text-xs text-slate-500 font-medium">
                 {lang === 'ta' ? 'காய்கறி, பழம், பூக்கள் & விலை சார்ட்' : 'Vegetables, Fruits, Flowers & rate charts'}
