@@ -31,8 +31,9 @@ import { MapTab } from './components/MapTab';
 import { BuyersTab } from './components/BuyersTab';
 import { ProfileTab } from './components/ProfileTab';
 import { VoiceAssistantModal } from './components/VoiceAssistantModal';
+import { AiGuideBar, buildContextualPrompt } from './components/AiGuideBar';
 import { AnimatedBackground } from './components/AnimatedBackground';
-import { ParsedCommand } from './engine/voiceParser';
+import { parseVoiceCommand, ParsedCommand } from './engine/voiceParser';
 import { speakText } from './services/speech';
 
 interface BeforeInstallPromptEvent extends Event {
@@ -50,6 +51,8 @@ export default function App() {
     backendApi.getHistory()
   );
   const [voiceOpen, setVoiceOpen] = useState(false);
+  const [autoVoiceGuide, setAutoVoiceGuide] = useState(false);
+  const [lastAiAction, setLastAiAction] = useState('');
   const [toast, setToast] = useState('');
   const [justSaved, setJustSaved] = useState(false);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(
@@ -298,6 +301,31 @@ export default function App() {
     return { reply, source: 'local', reason: gemini.reason };
   };
 
+  const aiPrompt = useMemo(
+    () =>
+      buildContextualPrompt(
+        tab,
+        viewMode,
+        district,
+        CROPS[input.cropId],
+        input.crates,
+        farmer?.name ?? 'Farmer',
+        lastAiAction
+      ),
+    [tab, viewMode, district, input.cropId, input.crates, farmer?.name, lastAiAction]
+  );
+
+  const goToTab = (next: AppTab) => {
+    setLastAiAction('');
+    setTab(next);
+  };
+
+  const handleQuickPromptReply = (command: string) => {
+    const cmd = parseVoiceCommand(command, input);
+    setLastAiAction('');
+    handleVoiceCommand(cmd, command);
+  };
+
   const handleSavePlan = () => {
     const item: SaleHistoryItem = {
       id: `plan-${Date.now()}`,
@@ -326,6 +354,7 @@ export default function App() {
     const updatedFarmer = { ...farmer, districtId, village: nextDist.name };
     backendApi.saveFarmerProfile(updatedFarmer);
     setFarmer(updatedFarmer);
+    setLastAiAction(`Switched to ${nextDist.name}`);
     showToast(`Switched location to ${nextDist.name}`);
   };
 
@@ -421,7 +450,7 @@ export default function App() {
               {lang === 'en' ? 'தமிழ்' : 'EN'}
             </button>
             <button
-              onClick={() => setTab('profile')}
+              onClick={() => goToTab('profile')}
               aria-label="Open Farmer Profile"
               className={`w-8 h-8 rounded-full flex items-center justify-center border transition ${
                 tab === 'profile'
@@ -436,6 +465,16 @@ export default function App() {
 
         {/* ONLY Middle Content Scrolls */}
         <main key={tab} className="flex-1 min-h-0 px-3.5 pt-3.5 pb-20 overflow-y-auto overscroll-contain screen-enter">
+          {/* Persistent Smart Context-Aware AI 1st Question Bar on EVERY page & click */}
+          <AiGuideBar
+            prompt={aiPrompt}
+            lang={lang}
+            autoSpeak={autoVoiceGuide}
+            onToggleAutoSpeak={() => setAutoVoiceGuide((v) => !v)}
+            onQuickAnswer={handleQuickPromptReply}
+            onOpenMic={() => setVoiceOpen(true)}
+          />
+
           {tab === 'home' && (
             <HomeTab
               farmer={farmer}
@@ -447,7 +486,7 @@ export default function App() {
               forecast={forecast}
               history={history}
               lang={lang}
-              onNavigate={setTab}
+              onNavigate={goToTab}
               onOpenVoice={() => setVoiceOpen(true)}
             />
           )}
@@ -458,6 +497,7 @@ export default function App() {
               lang={lang}
               onSelectCrop={(cropId) => {
                 setInput((prev) => ({ ...prev, cropId }));
+                setLastAiAction(`Selected ${CROPS[cropId].name.en}`);
                 setTab('plan');
                 showToast('Loaded crop profit & risk charts!');
               }}
@@ -467,7 +507,12 @@ export default function App() {
           {tab === 'plan' && (
             <PlanTab
               input={input}
-              onChangeInput={(patch) => setInput((prev) => ({ ...prev, ...patch }))}
+              onChangeInput={(patch) => {
+                setInput((prev) => ({ ...prev, ...patch }));
+                if (patch.cropId) setLastAiAction(`Switched to ${CROPS[patch.cropId].name.en}`);
+                else if (patch.hasColdStoreAccess !== undefined)
+                  setLastAiAction(patch.hasColdStoreAccess ? 'Cold Storage ON' : 'Cold Storage OFF');
+              }}
               forecast={forecast}
               district={district}
               weather7d={weather7d}
@@ -532,7 +577,7 @@ export default function App() {
             return (
               <button
                 key={item.id}
-                onClick={() => setTab(item.id)}
+                onClick={() => goToTab(item.id)}
                 className={`flex flex-col items-center gap-0.5 px-3 py-1 rounded-2xl transition ${
                   active
                     ? 'text-[#123526] bg-emerald-50'
