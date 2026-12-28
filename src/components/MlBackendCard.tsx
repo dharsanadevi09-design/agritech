@@ -152,21 +152,42 @@ export const MlBackendCard: React.FC<MlBackendCardProps> = ({
         </ResponsiveContainer>
       </div>
 
-      {/* Live Metrics if Connected */}
-      {result?.connected && result.metrics && (
-        <div className="flex flex-wrap gap-1.5 text-[10px] font-bold text-teal-900 bg-teal-50 border border-teal-100 rounded-xl px-2.5 py-1.5">
-          {Object.entries(result.metrics).map(([k, v]) => (
-            <span key={k} className="bg-white px-2 py-0.5 rounded-full border border-teal-200">
-              {k.toUpperCase()}: {typeof v === 'number' ? v.toFixed(2) : v}
+      {/* Live Prediction Metadata & Metrics if Connected */}
+      {result?.connected && result.prediction && (
+        <div className="flex flex-col gap-1.5 bg-teal-50 border border-teal-100 rounded-xl px-2.5 py-2">
+          <div className="flex items-center justify-between text-[10px] font-bold text-teal-900 flex-wrap gap-1">
+            <span>
+              {lang === 'ta'
+                ? `கடைசி பதிவு: ${result.prediction.last_recorded_date}`
+                : `Last recorded: ${result.prediction.last_recorded_date}`}
             </span>
-          ))}
+            <span>
+              {lang === 'ta'
+                ? `கணிப்பு தேதி: ${result.prediction.prediction_date}`
+                : `Predicted for: ${result.prediction.prediction_date}`}
+            </span>
+          </div>
+          {result.metrics && (
+            <div className="flex flex-wrap gap-1.5 text-[10px] font-bold text-teal-900">
+              {Object.entries(result.metrics).map(([k, v]) => (
+                <span key={k} className="bg-white px-2 py-0.5 rounded-full border border-teal-200">
+                  {k.toUpperCase()}: {typeof v === 'number' ? v.toFixed(2) : v}
+                </span>
+              ))}
+            </div>
+          )}
+          <p className="text-[9.5px] font-medium text-teal-800 leading-snug">
+            {lang === 'ta'
+              ? 'குறிப்பு: இது 2025 வரலாற்று தரவின் சோதனை கணிப்பு; நேரடி சந்தை விலை அல்ல.'
+              : result.prediction.note}
+          </p>
         </div>
       )}
 
       {!result?.connected && result?.reason && (
         <p className="text-[10px] font-medium text-slate-500 leading-snug">
           {lang === 'ta'
-            ? 'குறிப்பு: `afrin-511/-agrisense-ai-backend` Render-ல் deploy ஆனவுடன் Vercel-ல் `ML_BACKEND_URL` சேர்க்கவும்.'
+            ? 'குறிப்பு: afrin-511/-agrisense-ai-backend Render-ல் deploy ஆனவுடன் Vercel-ல் ML_BACKEND_URL (அல்லது உள்ளூரில் VITE_ML_BACKEND_URL) சேர்க்கவும்.'
             : result.reason}
         </p>
       )}

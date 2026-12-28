@@ -25,9 +25,10 @@ export default async function handler(req, res) {
     });
   }
 
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 25000);
+
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12000);
     const predUrl = `${baseUrl}/api/price-prediction?crop=${encodeURIComponent(crop)}&market=${encodeURIComponent(market)}`;
     const metricsUrl = `${baseUrl}/api/model-metrics`;
 
@@ -35,7 +36,6 @@ export default async function handler(req, res) {
       fetch(predUrl, { signal: controller.signal }),
       fetch(metricsUrl, { signal: controller.signal }).catch(() => null),
     ]);
-    clearTimeout(timeout);
 
     if (!predRes.ok) {
       const errText = await predRes.text();
@@ -48,6 +48,19 @@ export default async function handler(req, res) {
     }
 
     const prediction = await predRes.json();
+    if (
+      !prediction ||
+      typeof prediction.predicted_price !== 'number' ||
+      typeof prediction.last_recorded_price !== 'number'
+    ) {
+      return res.status(200).json({
+        connected: false,
+        source: 'unsupported_or_error',
+        reason: 'Configured ML_BACKEND_URL did not return the expected AgriSense FastAPI prediction schema.',
+        repo: 'https://github.com/afrin-511/-agrisense-ai-backend',
+      });
+    }
+
     const metricsData = metricsRes && metricsRes.ok ? await metricsRes.json() : null;
 
     return res.status(200).json({
@@ -64,5 +77,7 @@ export default async function handler(req, res) {
       reason: err instanceof Error ? err.message : 'Unable to reach FastAPI ML backend',
       repo: 'https://github.com/afrin-511/-agrisense-ai-backend',
     });
+  } finally {
+    clearTimeout(timeout);
   }
 }
