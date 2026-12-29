@@ -1,0 +1,84 @@
+﻿Crop,District,Algorithm,Dataset,Days,MAE_Rs_per_Qtl,RMSE_Rs_per_Qtl,R2_Score
+Green Chilli,Tenkasi,Linear Regression,Agmarknet 2025,282,580.0,731.37,-0.0949
+Banana,Theni,Ridge Time-Series,CEDA 2020-2023,1007,27.72,131.55,-0.159
+Black Gram,Ariyalur,Ridge Time-Series,CEDA 2020-2023,75,369.49,482.15,0.049
+Black Gram,Cuddalore,Ridge Time-Series,CEDA 2020-2023,671,600.52,815.71,0.343
+Black Gram,Nagapattinam,Ridge Time-Series,CEDA 2020-2023,58,677.2,745.36,-3.133
+Black Gram,Namakkal,Ridge Time-Series,CEDA 2020-2023,47,2436.48,2504.86,-34.078
+Black Gram,Salem,Ridge Time-Series,CEDA 2020-2023,49,332.53,450.15,-7.97
+Black Gram,Thanjavur,Ridge Time-Series,CEDA 2020-2023,54,4807.4,5073.09,-5.533
+Black Gram,Tiruvannamalai,Ridge Time-Series,CEDA 2020-2023,188,1004.32,1415.19,-0.445
+Black Gram,Vellore,Ridge Time-Series,CEDA 2020-2023,508,900.72,1251.03,-0.114
+Black Gram,Villupuram,Ridge Time-Series,CEDA 2020-2023,876,328.14,411.1,0.585
+Bottle Gourd,Dindigul,Ridge Time-Series,CEDA 2020-2023,65,103.26,123.06,-2.895
+Coconut,Coimbatore,Ridge Time-Series,CEDA 2020-2023,1452,75.24,103.65,0.797
+Coconut,Dindigul,Ridge Time-Series,CEDA 2020-2023,978,236.22,366.73,-0.066
+Coconut,Erode,Ridge Time-Series,CEDA 2020-2023,1283,186.19,373.01,0.128
+Coconut,Kanyakumari,Ridge Time-Series,CEDA 2020-2023,126,451.87,529.94,-0.671
+Coconut,Madurai,Ridge Time-Series,CEDA 2020-2023,326,6.49,8.44,0.697
+Coconut,Namakkal,Ridge Time-Series,CEDA 2020-2023,597,217.58,336.38,-0.105
+Coconut,Salem,Ridge Time-Series,CEDA 2020-2023,1133,92.47,139.77,-0.128
+Coconut,Theni,Ridge Time-Series,CEDA 2020-2023,1181,158.79,286.61,-0.197
+Coconut,Tiruvannamalai,Ridge Time-Series,CEDA 2020-2023,84,1004.53,1225.5,-0.186
+Coconut,Villupuram,Ridge Time-Series,CEDA 2020-2023,115,180.33,210.1,-0.334
+Cotton,Cuddalore,Ridge Time-Series,CEDA 2020-2023,560,473.95,681.17,0.323
+Cotton,Dindigul,Ridge Time-Series,CEDA 2020-2023,164,240.06,289.7,-3.445
+Cotton,Erode,Ridge Time-Series,CEDA 2020-2023,477,115.8,171.17,0.481
+Cotton,Madurai,Ridge Time-Series,CEDA 2020-2023,1216,239.78,443.29,0.564
+Cotton,Nagapattinam,Ridge Time-Series,CEDA 2020-2023,246,399.39,699.63,0.81
+Cotton,Salem,Ridge Time-Series,CEDA 2020-2023,1028,214.26,288.22,0.76
+Cotton,Thanjavur,Ridge Time-Series,CEDA 2020-2023,181,367.0,475.78,0.67
+Cotton,Theni,Ridge Time-Series,CEDA 2020-2023,1243,307.38,436.07,0.457
+Cotton,Tiruvarur,Ridge Time-Series,CEDA 2020-2023,132,116.11,209.72,0.35
+Cotton,Villupuram,Ridge Time-Series,CEDA 2020-2023,597,633.98,915.67,0.267
+Dry Chillies,Ariyalur,Ridge Time-Series,CEDA 2020-2023,120,3851.23,4611.94,0.478
+Dry Chillies,Coimbatore,Ridge Time-Series,CEDA 2020-2023,114,440.22,544.08,-1.007
+Dry Chillies,Erode,Ridge Time-Series,CEDA 2020-2023,130,1216.77,1475.36,0.099
+Dry Chillies,Ramanathapuram,Ridge Time-Series,CEDA 2020-2023,46,721.74,751.06,0.0
+Dry Chillies,Vellore,Ridge Time-Series,CEDA 2020-2023,417,2612.63,3552.07,0.047
+Green Gram,Cuddalore,Ridge Time-Series,CEDA 2020-2023,131,1171.91,1598.74,-0.467
+Green Gram,Vellore,Ridge Time-Series,CEDA 2020-2023,84,1375.9,1754.73,-0.262
+Green Gram,Villupuram,Ridge Time-Series,CEDA 2020-2023,569,1004.87,1274.43,-0.094
+Groundnut,Ariyalur,Ridge Time-Series,CEDA 2020-2023,206,672.59,894.6,-0.115
+Groundnut,Coimbatore,Ridge Time-Series,CEDA 2020-2023,809,190.05,300.28,0.31
+Groundnut,Cuddalore,Ridge Time-Series,CEDA 2020-2023,740,495.96,725.44,0.33
+Groundnut,Erode,Ridge Time-Series,CEDA 2020-2023,517,311.92,394.18,-0.279
+Groundnut,Nagapattinam,Ridge Time-Series,CEDA 2020-2023,193,343.98,436.69,0.649
+Groundnut,Namakkal,Ridge Time-Series,CEDA 2020-2023,391,466.11,719.3,0.135
+Groundnut,Salem,Ridge Time-Series,CEDA 2020-2023,636,561.56,899.91,-0.101
+Groundnut,Tiruvannamalai,Ridge Time-Series,CEDA 2020-2023,792,421.82,552.39,0.47
+Groundnut,Vellore,Ridge Time-Series,CEDA 2020-2023,885,379.55,491.5,0.376
+Groundnut,Villupuram,Ridge Time-Series,CEDA 2020-2023,928,264.7,416.86,0.309
+Maize,Ariyalur,Ridge Time-Series,CEDA 2020-2023,612,67.15,89.09,0.312
+Maize,Coimbatore,Ridge Time-Series,CEDA 2020-2023,1229,51.86,70.61,0.496
+Maize,Cuddalore,Ridge Time-Series,CEDA 2020-2023,517,136.07,201.47,-0.033
+Maize,Dindigul,Ridge Time-Series,CEDA 2020-2023,175,191.76,254.79,-0.057
+Maize,Erode,Ridge Time-Series,CEDA 2020-2023,1177,70.2,182.23,0.238
+Maize,Namakkal,Ridge Time-Series,CEDA 2020-2023,239,86.68,118.48,-0.249
+Maize,Salem,Ridge Time-Series,CEDA 2020-2023,733,51.8,82.34,0.449
+Maize,Theni,Ridge Time-Series,CEDA 2020-2023,1060,45.68,147.09,0.486
+Maize,Tiruvannamalai,Ridge Time-Series,CEDA 2020-2023,142,199.23,233.75,-3.184
+Maize,Vellore,Ridge Time-Series,CEDA 2020-2023,304,221.68,300.42,-0.163
+Maize,Villupuram,Ridge Time-Series,CEDA 2020-2023,952,35.95,46.65,0.857
+Maize,Virudhunagar,Ridge Time-Series,CEDA 2020-2023,68,131.15,147.18,-0.469
+Paddy (Common),Coimbatore,Ridge Time-Series,CEDA 2020-2023,1182,58.89,80.65,0.791
+Paddy (Common),Cuddalore,Ridge Time-Series,CEDA 2020-2023,806,136.32,182.32,0.264
+Paddy (Common),Erode,Ridge Time-Series,CEDA 2020-2023,83,632.5,718.2,-2.269
+Paddy (Common),Kanchipuram,Ridge Time-Series,CEDA 2020-2023,573,77.55,144.17,0.65
+Paddy (Common),Kanyakumari,Ridge Time-Series,CEDA 2020-2023,69,302.13,347.88,-4.916
+Paddy (Common),Madurai,Ridge Time-Series,CEDA 2020-2023,996,59.04,97.45,0.627
+Paddy (Common),Nagapattinam,Ridge Time-Series,CEDA 2020-2023,440,22.96,63.74,0.701
+Paddy (Common),Salem,Ridge Time-Series,CEDA 2020-2023,524,130.74,174.88,-0.052
+Paddy (Common),Thanjavur,Ridge Time-Series,CEDA 2020-2023,729,66.73,93.77,0.55
+Paddy (Common),Theni,Ridge Time-Series,CEDA 2020-2023,1270,31.52,51.09,0.016
+Paddy (Common),Tiruvannamalai,Ridge Time-Series,CEDA 2020-2023,903,107.86,150.19,0.727
+Paddy (Common),Tiruvarur,Ridge Time-Series,CEDA 2020-2023,383,21.08,76.36,0.782
+Paddy (Common),Vellore,Ridge Time-Series,CEDA 2020-2023,965,79.31,110.99,0.832
+Paddy (Common),Villupuram,Ridge Time-Series,CEDA 2020-2023,955,51.53,78.74,0.773
+Sunflower,Erode,Ridge Time-Series,CEDA 2020-2023,145,109.05,128.91,0.095
+Sunflower,Villupuram,Ridge Time-Series,CEDA 2020-2023,47,1058.53,1243.41,-0.687
+Turmeric,Coimbatore,Ridge Time-Series,CEDA 2020-2023,1001,295.08,608.64,0.925
+Turmeric,Erode,Ridge Time-Series,CEDA 2020-2023,836,612.13,1003.94,0.821
+Turmeric,Namakkal,Ridge Time-Series,CEDA 2020-2023,948,545.2,868.09,0.905
+Turmeric,Salem,Ridge Time-Series,CEDA 2020-2023,1090,392.94,679.2,0.916
+Turmeric,Vellore,Ridge Time-Series,CEDA 2020-2023,80,1946.76,2184.79,0.103

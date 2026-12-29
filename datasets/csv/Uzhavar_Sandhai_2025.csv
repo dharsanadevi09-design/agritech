@@ -1,0 +1,1397 @@
+﻿Crop,District,Market,Arrival_Date,Min_Price,Max_Price,Modal_Price,Modal_INR_per_Kg
+Amla,Chengalpattu,Thirukalukundram(Uzhavar Sandhai ),2025-08-25,6000,9000,8500,85.0
+Amla,Coimbatore,Pollachi(Uzhavar Sandhai ),2025-08-25,6000,8500,8500,85.0
+Amla,Cuddalore,Cuddalore(Uzhavar Sandhai ),2025-08-25,9000,9000,9000,90.0
+Amla,Dharmapuri,Harur(Uzhavar Sandhai ),2025-08-25,4800,8000,5500,55.0
+Amla,Dindigul,Palani(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Amla,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,8000,8000,8000,80.0
+Amla,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,7000,8000,8000,80.0
+Amla,Kanyakumari,Vadaseri,2025-08-25,5500,6000,6000,60.0
+Amla,Karur,Kulithalai(Uzhavar Sandhai ),2025-08-25,5500,8000,8000,80.0
+Amla,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),2025-08-25,7000,10000,9000,90.0
+Amla,Madurai,Melur(Uzhavar Sandhai ),2025-08-25,7000,8000,8000,80.0
+Amla,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),2025-08-25,6000,6000,6000,60.0
+Amla,Namakkal,Kumarapalayam(Uzhavar Sandhai ),2025-08-25,6000,8500,7000,70.0
+Amla,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,7500,8000,8000,80.0
+Amla,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,8000,8000,8000,80.0
+Amla,Salem,Mettur(Uzhavar Sandhai ),2025-08-25,5000,7000,6500,65.0
+Amla,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Amla,Thanjavur,Kumbakonam (Uzhavar Sandhai ),2025-08-25,8000,8000,8000,80.0
+Amla,Theni,Theni(Uzhavar Sandhai ),2025-08-25,6000,6000,6000,60.0
+Amla,Thoothukudi,Tuticorin(Uzhavar Sandhai ),2025-08-25,6500,7000,7000,70.0
+Amla,Tiruchirappalli,Lalgudi(Uzhavar Sandhai ),2025-08-25,8000,9000,9000,90.0
+Amla,Tirunelveli,Melapalayam(Uzhavar Sandhai ),2025-08-25,6000,7000,6750,67.5
+Amla,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,7000,7000,7000,70.0
+Amla,Tiruppur,Palladam(Uzhavar Sandhai ),2025-08-25,4000,8000,5000,50.0
+Amla,Tiruvannamalai,Polur(Uzhavar Sandhai ),2025-08-25,6000,10000,8000,80.0
+Amla,Tiruvarur,Tiruthuraipoondi(Uzhavar Sandhai ),2025-08-25,10000,10000,10000,100.0
+Amla,Vellore,Vellore,2025-08-25,6000,7000,6500,65.0
+Amla,Villupuram,Tindivanam,2025-08-25,6000,7000,6500,65.0
+Apple,Chengalpattu,Guduvancheri(Uzhavar Sandhai ),2025-08-25,12000,20000,14000,140.0
+Apple,Coimbatore,Vadavalli(Uzhavar Sandhai ),2025-08-25,10000,17000,15000,150.0
+Apple,Erode,Sampath Nagar(Uzhavar Sandhai ),2025-08-25,17000,17500,17500,175.0
+Apple,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,12000,15000,15000,150.0
+Apple,Krishnagiri,Hosur(Uzhavar Sandhai ),2025-08-25,12000,15000,15000,150.0
+Apple,Madurai,Anna nagar(Uzhavar Sandhai ),2025-08-25,18000,26000,22000,220.0
+Apple,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,15000,16000,16000,160.0
+Apple,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,16000,22000,22000,220.0
+Apple,Salem,Hasthampatti(Uzhavar Sandhai ),2025-08-25,13200,20000,17000,170.0
+Apple,Thanjavur,Thanjavur(Uzhavar Sandhai ),2025-08-25,20000,20000,20000,200.0
+Apple,Theni,Theni(Uzhavar Sandhai ),2025-08-25,8000,28000,28000,280.0
+Apple,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),2025-08-25,10000,18000,18000,180.0
+Apple,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,16000,18000,18000,180.0
+Apple,Tiruvarur,Mannargudi I(Uzhavar Sandhai ),2025-08-25,9000,16000,16000,160.0
+Apple,Vellore,Katpadi (Uzhavar Sandhai ),2025-08-25,18000,20000,20000,200.0
+Ash Gourd,Ariyalur,Jeyankondam (Uzhavar Sandhai ),2025-08-25,1200,1500,1500,15.0
+Ash Gourd,Chengalpattu,Guduvancheri(Uzhavar Sandhai ),2025-08-25,1200,3000,2300,23.0
+Ash Gourd,Coimbatore,Singanallur(Uzhavar Sandhai ),2025-08-25,1500,3000,2600,26.0
+Ash Gourd,Cuddalore,Cuddalore(Uzhavar Sandhai ),2025-08-25,2000,2500,2500,25.0
+Ash Gourd,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,1200,2000,1700,17.0
+Ash Gourd,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,1800,3000,2500,25.0
+Ash Gourd,Erode,Gobichettipalayam(Uzhavar Sandhai ),2025-08-25,1500,2600,2000,20.0
+Ash Gourd,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,2500,2500,2500,25.0
+Ash Gourd,Kanchipuram,Padappai(Uzhavar Sandhai ),2025-08-25,1500,2000,2000,20.0
+Ash Gourd,Kanyakumari,Vadaseri,2025-08-25,4500,4800,4800,48.0
+Ash Gourd,Karur,Kulithalai(Uzhavar Sandhai ),2025-08-25,1500,3000,2750,27.5
+Ash Gourd,Krishnagiri,Denkanikottai(Uzhavar Sandhai ),2025-08-25,2000,2500,2500,25.0
+Ash Gourd,Madurai,Anaiyur(Uzhavar Sandhai ),2025-08-25,1500,2000,1800,18.0
+Ash Gourd,Nagapattinam,Mayiladuthurai(Uzhavar Sandhai ),2025-08-25,1500,2000,2000,20.0
+Ash Gourd,Namakkal,Kumarapalayam(Uzhavar Sandhai ),2025-08-25,1200,3000,2000,20.0
+Ash Gourd,Nilgiris,Gudalur(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Ash Gourd,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,1500,1500,1500,15.0
+Ash Gourd,Pudukkottai,Aranthangi(Uzhavar Sandhai ),2025-08-25,800,1500,1000,10.0
+Ash Gourd,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,2000,2400,2300,23.0
+Ash Gourd,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,2500,3000,2750,27.5
+Ash Gourd,Salem,Thammampatti (Uzhavar Sandhai ),2025-08-25,1500,2600,2000,20.0
+Ash Gourd,Sivaganga,Singampunari(Uzhavar Sandhai ),2025-08-25,1800,2200,2200,22.0
+Ash Gourd,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,1500,2000,1750,17.5
+Ash Gourd,Thanjavur,Papanasam(Uzhavar Sandhai ),2025-08-25,2000,2000,2000,20.0
+Ash Gourd,Theni,Periyakulam(Uzhavar Sandhai ),2025-08-25,1400,2400,1750,17.5
+Ash Gourd,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,1000,2000,1750,17.5
+Ash Gourd,Tiruchirappalli,Lalgudi(Uzhavar Sandhai ),2025-08-25,1500,2400,2000,20.0
+Ash Gourd,Tirunelveli,NGO Colony(Uzhavar Sandhai ),2025-08-25,1000,1600,1600,16.0
+Ash Gourd,Tiruppur,Dharapuram(Uzhavar Sandhai ),2025-08-25,1000,2000,2000,20.0
+Ash Gourd,Tiruvallur,Tiruvallur(Uzhavar Sandhai ),2025-08-25,2500,2500,2500,25.0
+Ash Gourd,Tiruvannamalai,Arani(Uzhavar Sandhai ),2025-08-25,1500,3000,2500,25.0
+Ash Gourd,Tiruvarur,Mannargudi II(Uzhavar Sandhai ),2025-08-25,1800,3000,2200,22.0
+Ash Gourd,Vellore,Gudiyatham(Uzhavar Sandhai ),2025-08-25,2000,2500,2000,20.0
+Ash Gourd,Villupuram,Ulundurpettai,2025-08-25,1500,2500,2000,20.0
+Ash Gourd,Virudhunagar,Sivakasi(Uzhavar Sandhai ),2025-08-25,1500,3000,2500,25.0
+Banana,Ariyalur,Jeyankondam (Uzhavar Sandhai ),2025-08-25,4600,5000,5000,50.0
+Banana,Chengalpattu,Thirukalukundram(Uzhavar Sandhai ),2025-08-25,4000,4500,4500,45.0
+Banana,Coimbatore,Mettupalayam(Uzhavar Sandhai ),2025-08-25,3500,8000,8000,80.0
+Banana,Cuddalore,Cuddalore(Uzhavar Sandhai ),2025-08-25,2000,7000,7000,70.0
+Banana,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,4000,5000,4600,46.0
+Banana,Erode,Periyar Nagar(Uzhavar Sandhai ),2025-08-25,1800,2000,2000,20.0
+Banana,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Banana,Kanyakumari,Vadaseri,2025-08-25,5500,6000,6000,60.0
+Banana,Karur,Velayuthampalayam(Uzhavar Sandhai ),2025-08-25,6000,7000,7000,70.0
+Banana,Krishnagiri,Avallapalli(Uzhavar Sandhai ),2025-08-25,4000,11000,8000,80.0
+Banana,Madurai,Anaiyur(Uzhavar Sandhai ),2025-08-25,3000,5000,4000,40.0
+Banana,Nagapattinam,Mayiladuthurai(Uzhavar Sandhai ),2025-08-25,3500,5000,4500,45.0
+Banana,Namakkal,Kumarapalayam(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Banana,Nilgiris,Coonoor(Uzhavar Sandhai ),2025-08-25,4000,6000,6000,60.0
+Banana,Pudukkottai,Viralimalai(Uzhavar Sandhai ),2025-08-25,6700,8000,8000,80.0
+Banana,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,4500,5000,5000,50.0
+Banana,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Banana,Salem,Hasthampatti(Uzhavar Sandhai ),2025-08-25,3500,5000,4000,40.0
+Banana,Thanjavur,Pattukottai(Uzhavar Sandhai ),2025-08-25,3500,6000,6000,60.0
+Banana,Theni,Bodinayakanur(Uzhavar Sandhai ),2025-08-25,4000,6000,5000,50.0
+Banana,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Banana,Tiruchirappalli,Musiri(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Banana,Tirupathur,Natrampalli(Uzhavar Sandhai ),2025-08-25,4000,6000,5500,55.0
+Banana,Tiruppur,Dharapuram(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Banana,Tiruvannamalai,Tamarainagar(Uzhavar Sandhai ),2025-08-25,4200,7000,5500,55.0
+Banana,Vellore,Thirupathur,2025-08-25,4000,4000,4000,40.0
+Banana,Villupuram,Ulundurpettai,2025-08-25,4000,5000,5000,50.0
+Banana,Virudhunagar,Rajapalayam(Uzhavar Sandhai ),2025-08-25,3200,5000,4000,40.0
+Beans,Ariyalur,Jeyankondam (Uzhavar Sandhai ),2025-08-25,8000,10600,9600,96.0
+Beans,Chengalpattu,Medavakkam(Uzhavar Sandhai ),2025-08-25,5000,9000,8000,80.0
+Beans,Coimbatore,Pollachi(Uzhavar Sandhai ),2025-08-25,6500,8500,8000,80.0
+Beans,Cuddalore,Viruthachalam(Uzhavar Sandhai ),2025-08-25,7000,8000,7500,75.0
+Beans,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,5800,10000,8800,88.0
+Beans,Dindigul,Chinnalapatti(Uzhavar Sandhai ),2025-08-25,6800,9000,8500,85.0
+Beans,Erode,Sampath Nagar(Uzhavar Sandhai ),2025-08-25,4800,8200,8000,80.0
+Beans,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,8500,8500,8500,85.0
+Beans,Kanchipuram,Kancheepuram(Uzhavar Sandhai ),2025-08-25,4500,8000,6000,60.0
+Beans,Kanyakumari,Vadaseri,2025-08-25,9000,9500,9500,95.0
+Beans,Karur,Karur(Uzhavar Sandhai ),2025-08-25,7400,9000,9000,90.0
+Beans,Krishnagiri,Denkanikottai(Uzhavar Sandhai ),2025-08-25,5000,7000,7000,70.0
+Beans,Madurai,Anaiyur(Uzhavar Sandhai ),2025-08-25,7000,11000,11000,110.0
+Beans,Nagapattinam,Sirkali(Uzhavar Sandhai ),2025-08-25,7000,7000,7000,70.0
+Beans,Namakkal,Mohanur(Uzhavar Sandhai ),2025-08-25,6000,9000,8000,80.0
+Beans,Nilgiris,Coonoor(Uzhavar Sandhai ),2025-08-25,6000,7500,7000,70.0
+Beans,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,8000,10000,10000,100.0
+Beans,Pudukkottai,Pudukottai(Uzhavar Sandhai ),2025-08-25,7500,8500,8500,85.0
+Beans,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,9000,10000,10000,100.0
+Beans,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,5500,6000,6000,60.0
+Beans,Salem,Ammapet(Uzhavar Sandhai ),2025-08-25,6000,9600,9000,90.0
+Beans,Sivaganga,Devakottai (Uzhavar Sandhai ),2025-08-25,7500,11500,11200,112.0
+Beans,Tenkasi,Sankarankoil(Uzhavar Sandhai ),2025-08-25,8000,10000,9000,90.0
+Beans,Thanjavur,Kumbakonam (Uzhavar Sandhai ),2025-08-25,7400,9000,8500,85.0
+Beans,Theni,Andipatti(Uzhavar Sandhai ),2025-08-25,8000,10600,10000,100.0
+Beans,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,7000,9000,8250,82.5
+Beans,Tiruchirappalli,Manachanallur(Uzhavar Sandhai ),2025-08-25,7500,8500,8500,85.0
+Beans,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),2025-08-25,7500,8500,8500,85.0
+Beans,Tirupathur,Natrampalli(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Beans,Tiruppur,Palladam(Uzhavar Sandhai ),2025-08-25,6000,9000,7500,75.0
+Beans,Tiruvannamalai,Arani(Uzhavar Sandhai ),2025-08-25,4500,8800,7600,76.0
+Beans,Tiruvarur,Mannargudi I(Uzhavar Sandhai ),2025-08-25,8400,8400,8400,84.0
+Beans,Vellore,Katpadi (Uzhavar Sandhai ),2025-08-25,4500,7000,5600,56.0
+Beans,Villupuram,Tindivanam,2025-08-25,7000,9000,8000,80.0
+Beans,Virudhunagar,Aruppukottai(Uzhavar Sandhai ),2025-08-25,3700,10000,8500,85.0
+Beetroot,Ariyalur,Ariyalur(Uzhavar Sandhai),2025-08-25,3000,4400,4000,40.0
+Beetroot,Chengalpattu,Nanganallur(Uzhavar Sandhai ),2025-08-25,2500,4000,4000,40.0
+Beetroot,Coimbatore,Pollachi(Uzhavar Sandhai ),2025-08-25,2000,6300,4500,45.0
+Beetroot,Cuddalore,Cuddalore(Uzhavar Sandhai ),2025-08-25,3600,4000,3800,38.0
+Beetroot,Dharmapuri,AJattihalli(Uzhavar Sandhai ),2025-08-25,2500,4600,4000,40.0
+Beetroot,Dindigul,Chinnalapatti(Uzhavar Sandhai ),2025-08-25,2000,5000,5000,50.0
+Beetroot,Erode,Gobichettipalayam(Uzhavar Sandhai ),2025-08-25,2600,6500,5600,56.0
+Beetroot,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Beetroot,Kanchipuram,Sunguvarchatram(Uzhavar Sandhai ),2025-08-25,2000,4000,3000,30.0
+Beetroot,Kanyakumari,Vadaseri,2025-08-25,3500,3800,3800,38.0
+Beetroot,Karur,Karur(Uzhavar Sandhai ),2025-08-25,2500,6000,6000,60.0
+Beetroot,Krishnagiri,Hosur(Uzhavar Sandhai ),2025-08-25,2000,3000,2500,25.0
+Beetroot,Madurai,Anna nagar(Uzhavar Sandhai ),2025-08-25,3000,4000,3600,36.0
+Beetroot,Nagapattinam,Sirkali(Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Beetroot,Namakkal,Kumarapalayam(Uzhavar Sandhai ),2025-08-25,3400,6500,5500,55.0
+Beetroot,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,3500,4500,4000,40.0
+Beetroot,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,2800,2800,2800,28.0
+Beetroot,Pudukkottai,Pudukottai(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Beetroot,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,4500,5000,5000,50.0
+Beetroot,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,3000,3000,3000,30.0
+Beetroot,Salem,Attayampatti(Uzhavar Sandhai ),2025-08-25,3000,6200,6000,60.0
+Beetroot,Sivaganga,Singampunari(Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Beetroot,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Beetroot,Thanjavur,Kumbakonam (Uzhavar Sandhai ),2025-08-25,3500,4000,3600,36.0
+Beetroot,Theni,Andipatti(Uzhavar Sandhai ),2025-08-25,1800,2200,2000,20.0
+Beetroot,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,2500,3500,3250,32.5
+Beetroot,Tiruchirappalli,Lalgudi(Uzhavar Sandhai ),2025-08-25,2500,3600,3000,30.0
+Beetroot,Tirunelveli,Melapalayam(Uzhavar Sandhai ),2025-08-25,2000,2500,2500,25.0
+Beetroot,Tirupathur,Natrampalli(Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Beetroot,Tiruppur,Tiruppur (South) (Uzhavar Sandhai ),2025-08-25,2000,6000,4500,45.0
+Beetroot,Tiruvannamalai,Arani(Uzhavar Sandhai ),2025-08-25,2000,4000,3000,30.0
+Beetroot,Tiruvarur,Mannargudi II(Uzhavar Sandhai ),2025-08-25,3400,4000,3400,34.0
+Beetroot,Vellore,Katpadi (Uzhavar Sandhai ),2025-08-25,2000,3500,2000,20.0
+Beetroot,Villupuram,Gingee(Uzhavar Sandhai ),2025-08-25,3500,3800,3650,36.5
+Beetroot,Virudhunagar,Rajapalayam(Uzhavar Sandhai ),2025-08-25,1800,3500,3500,35.0
+Bitter Gourd,Ariyalur,Jeyankondam (Uzhavar Sandhai ),2025-08-25,3500,5000,4500,45.0
+Bitter Gourd,Chengalpattu,Chengalpet(Uzhavar Sandhai ),2025-08-25,3000,6000,5000,50.0
+Bitter Gourd,Coimbatore,Mettupalayam(Uzhavar Sandhai ),2025-08-25,3400,4800,4250,42.5
+Bitter Gourd,Cuddalore,Cuddalore(Uzhavar Sandhai ),2025-08-25,5000,7000,7000,70.0
+Bitter Gourd,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,2700,3800,3500,35.0
+Bitter Gourd,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Bitter Gourd,Erode,Gobichettipalayam(Uzhavar Sandhai ),2025-08-25,4500,5800,5300,53.0
+Bitter Gourd,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,4000,7000,7000,70.0
+Bitter Gourd,Kanchipuram,Sunguvarchatram(Uzhavar Sandhai ),2025-08-25,3500,5000,4500,45.0
+Bitter Gourd,Kanyakumari,Vadaseri,2025-08-25,3500,4000,4000,40.0
+Bitter Gourd,Karur,Velayuthampalayam(Uzhavar Sandhai ),2025-08-25,3200,4000,4000,40.0
+Bitter Gourd,Krishnagiri,Denkanikottai(Uzhavar Sandhai ),2025-08-25,3000,4500,4000,40.0
+Bitter Gourd,Madurai,Thirumangalam(Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Bitter Gourd,Nagapattinam,Mayiladuthurai(Uzhavar Sandhai ),2025-08-25,4500,5400,5200,52.0
+Bitter Gourd,Namakkal,Mohanur(Uzhavar Sandhai ),2025-08-25,5000,5600,5600,56.0
+Bitter Gourd,Nilgiris,Gudalur(Uzhavar Sandhai ),2025-08-25,3800,5000,4600,46.0
+Bitter Gourd,Pudukkottai,Viralimalai(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Bitter Gourd,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,6000,6500,6500,65.0
+Bitter Gourd,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Bitter Gourd,Salem,Attayampatti(Uzhavar Sandhai ),2025-08-25,3500,4600,4000,40.0
+Bitter Gourd,Thanjavur,Thanjavur(Uzhavar Sandhai ),2025-08-25,3600,7000,6200,62.0
+Bitter Gourd,Theni,Andipatti(Uzhavar Sandhai ),2025-08-25,2600,3000,2900,29.0
+Bitter Gourd,Thoothukudi,Tuticorin(Uzhavar Sandhai ),2025-08-25,9000,10000,10000,100.0
+Bitter Gourd,Tiruchirappalli,Thuraiyur,2025-08-25,3500,4600,4600,46.0
+Bitter Gourd,Tirunelveli,NGO Colony(Uzhavar Sandhai ),2025-08-25,4000,4500,4500,45.0
+Bitter Gourd,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Bitter Gourd,Tiruppur,Kangayam(Uzhavar Sandhai ),2025-08-25,3500,5000,4500,45.0
+Bitter Gourd,Tiruvallur,Paruthipattu(Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Bitter Gourd,Tiruvannamalai,Chengam(Uzhavar Sandhai ),2025-08-25,3300,5000,4800,48.0
+Bitter Gourd,Tiruvarur,Tiruvarur(Uzhavar Sandhai ),2025-08-25,4000,6000,4500,45.0
+Bitter Gourd,Vellore,Gudiyatham(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Bitter Gourd,Virudhunagar,Sivakasi(Uzhavar Sandhai ),2025-08-25,2700,6000,6000,60.0
+Bottle Gourd,Ariyalur,Jeyankondam (Uzhavar Sandhai ),2025-08-25,1200,2400,1950,19.5
+Bottle Gourd,Chengalpattu,Medavakkam(Uzhavar Sandhai ),2025-08-25,1500,4000,3000,30.0
+Bottle Gourd,Coimbatore,RSPuram(Uzhavar Sandhai ),2025-08-25,1600,4000,3500,35.0
+Bottle Gourd,Cuddalore,Panruti(Uzhavar Sandhai ),2025-08-25,2000,2500,2500,25.0
+Bottle Gourd,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,1600,2200,2000,20.0
+Bottle Gourd,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,1500,2500,2000,20.0
+Bottle Gourd,Erode,Gobichettipalayam(Uzhavar Sandhai ),2025-08-25,1000,2000,1500,15.0
+Bottle Gourd,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,2000,2000,2000,20.0
+Bottle Gourd,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,3000,3500,3500,35.0
+Bottle Gourd,Karur,Velayuthampalayam(Uzhavar Sandhai ),2025-08-25,1000,2000,2000,20.0
+Bottle Gourd,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),2025-08-25,2000,2600,2500,25.0
+Bottle Gourd,Madurai,Melur(Uzhavar Sandhai ),2025-08-25,2400,3600,3500,35.0
+Bottle Gourd,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),2025-08-25,2000,3000,3000,30.0
+Bottle Gourd,Namakkal,Namakkal(Uzhavar Sandhai ),2025-08-25,1000,1500,1450,14.5
+Bottle Gourd,Nilgiris,Coonoor(Uzhavar Sandhai ),2025-08-25,2200,3400,2500,25.0
+Bottle Gourd,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,1000,1500,1500,15.0
+Bottle Gourd,Pudukkottai,Pudukottai(Uzhavar Sandhai ),2025-08-25,1500,2500,2500,25.0
+Bottle Gourd,Ramanathapuram,Ramanathapuram(Uzhavar Sandhai ),2025-08-25,2000,2800,2500,25.0
+Bottle Gourd,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,2000,3000,2750,27.5
+Bottle Gourd,Salem,Hasthampatti(Uzhavar Sandhai ),2025-08-25,1000,2800,2000,20.0
+Bottle Gourd,Sivaganga,Tirupatthur(Uzhavar Sandhai ),2025-08-25,3000,4000,3800,38.0
+Bottle Gourd,Tenkasi,Sankarankoil(Uzhavar Sandhai ),2025-08-25,1500,1500,1500,15.0
+Bottle Gourd,Thanjavur,Papanasam(Uzhavar Sandhai ),2025-08-25,2000,2500,2250,22.5
+Bottle Gourd,Theni,Andipatti(Uzhavar Sandhai ),2025-08-25,1000,2400,1600,16.0
+Bottle Gourd,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,1000,5000,3250,32.5
+Bottle Gourd,Tiruchirappalli,Lalgudi(Uzhavar Sandhai ),2025-08-25,1500,2500,2000,20.0
+Bottle Gourd,Tirunelveli,Kandiyaperi(Uzhavar Sandhai ),2025-08-25,1000,1400,1400,14.0
+Bottle Gourd,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,2000,3000,2500,25.0
+Bottle Gourd,Tiruppur,Kangayam(Uzhavar Sandhai ),2025-08-25,1000,2000,1500,15.0
+Bottle Gourd,Tiruvallur,Perambakkam(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Bottle Gourd,Tiruvannamalai,Keelpennathur(Uzhavar Sandhai ),2025-08-25,1000,3500,2000,20.0
+Bottle Gourd,Tiruvarur,Needamangalam(Uzhavar Sandhai ),2025-08-25,1800,3000,2400,24.0
+Bottle Gourd,Vellore,Katpadi (Uzhavar Sandhai ),2025-08-25,2000,2500,2000,20.0
+Bottle Gourd,Villupuram,Tindivanam,2025-08-25,2000,3000,2000,20.0
+Bottle Gourd,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),2025-08-25,1500,2000,2000,20.0
+Brinjal,Ariyalur,Ariyalur(Uzhavar Sandhai),2025-08-25,3500,4800,4600,46.0
+Brinjal,Chengalpattu,Chengalpet(Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Brinjal,Coimbatore,Mettupalayam(Uzhavar Sandhai ),2025-08-25,4000,4500,4500,45.0
+Brinjal,Cuddalore,Viruthachalam(Uzhavar Sandhai ),2025-08-25,4000,7000,6000,60.0
+Brinjal,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,1800,3500,2000,20.0
+Brinjal,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,7000,8000,8000,80.0
+Brinjal,Erode,Perundurai(Uzhavar Sandhai ),2025-08-25,3000,5000,4500,45.0
+Brinjal,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,4000,4500,4500,45.0
+Brinjal,Kanchipuram,Sunguvarchatram(Uzhavar Sandhai ),2025-08-25,3000,5000,4000,40.0
+Brinjal,Kanyakumari,Myladi(Uzhavar Sandhai ),2025-08-25,7500,8000,8000,80.0
+Brinjal,Karur,Velayuthampalayam(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Brinjal,Krishnagiri,Denkanikottai(Uzhavar Sandhai ),2025-08-25,2200,3500,3500,35.0
+Brinjal,Madurai,Anaiyur(Uzhavar Sandhai ),2025-08-25,4500,6000,5500,55.0
+Brinjal,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),2025-08-25,2500,4000,4000,40.0
+Brinjal,Namakkal,Kumarapalayam(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Brinjal,Pudukkottai,Viralimalai(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Brinjal,Ramanathapuram,Ramanathapuram(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Brinjal,Salem,Ammapet(Uzhavar Sandhai ),2025-08-25,2800,4000,3600,36.0
+Brinjal,Thanjavur,Thanjavur(Uzhavar Sandhai ),2025-08-25,3600,6400,6400,64.0
+Brinjal,Theni,Andipatti(Uzhavar Sandhai ),2025-08-25,4000,4500,4500,45.0
+Brinjal,Tiruchirappalli,Musiri(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Brinjal,Tirunelveli,Kandiyaperi(Uzhavar Sandhai ),2025-08-25,3800,6200,6200,62.0
+Brinjal,Tirupathur,Natrampalli(Uzhavar Sandhai ),2025-08-25,2000,3000,3000,30.0
+Brinjal,Tiruppur,Kangayam(Uzhavar Sandhai ),2025-08-25,3500,5600,4800,48.0
+Brinjal,Tiruvallur,Perambakkam(Uzhavar Sandhai ),2025-08-25,4000,5000,4500,45.0
+Brinjal,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,2500,10000,5500,55.0
+Brinjal,Tiruvarur,Muthupettai(Uzhavar Sandhai ),2025-08-25,4000,4500,4400,44.0
+Brinjal,Vellore,Vellore,2025-08-25,3000,3600,3500,35.0
+Brinjal,Villupuram,Ulundurpettai,2025-08-25,4000,5000,5000,50.0
+Brinjal,Virudhunagar,Aruppukottai(Uzhavar Sandhai ),2025-08-25,3500,7000,6000,60.0
+Broad Beans,Ariyalur,Ariyalur(Uzhavar Sandhai),2025-08-25,7000,8400,8200,82.0
+Broad Beans,Chengalpattu,Thirukalukundram(Uzhavar Sandhai ),2025-08-25,2500,8000,4500,45.0
+Broad Beans,Coimbatore,Kurichi(Uzhavar Sandhai ),2025-08-25,4500,6500,6000,60.0
+Broad Beans,Cuddalore,Cuddalore(Uzhavar Sandhai ),2025-08-25,7000,14000,13500,135.0
+Broad Beans,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,4200,5000,4800,48.0
+Broad Beans,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,5000,7000,7000,70.0
+Broad Beans,Erode,Perundurai(Uzhavar Sandhai ),2025-08-25,4600,6000,5500,55.0
+Broad Beans,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,6000,8000,7000,70.0
+Broad Beans,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,3500,6000,4000,40.0
+Broad Beans,Kanyakumari,Vadaseri,2025-08-25,5000,5500,5500,55.0
+Broad Beans,Karur,Karur(Uzhavar Sandhai ),2025-08-25,7500,8000,8000,80.0
+Broad Beans,Krishnagiri,Kaveripattinam(Uzhavar Sandhai ),2025-08-25,4000,8000,6000,60.0
+Broad Beans,Madurai,Chokkikulam(Uzhavar Sandhai ),2025-08-25,5000,10000,7500,75.0
+Broad Beans,Nagapattinam,Mayiladuthurai(Uzhavar Sandhai ),2025-08-25,5500,7000,6500,65.0
+Broad Beans,Namakkal,Namakkal(Uzhavar Sandhai ),2025-08-25,6700,8000,7500,75.0
+Broad Beans,Nilgiris,Gudalur(Uzhavar Sandhai ),2025-08-25,5500,6000,6000,60.0
+Broad Beans,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,8000,10000,10000,100.0
+Broad Beans,Pudukkottai,Aranthangi(Uzhavar Sandhai ),2025-08-25,6000,8000,7000,70.0
+Broad Beans,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,6000,8000,6000,60.0
+Broad Beans,Salem,Attayampatti(Uzhavar Sandhai ),2025-08-25,4600,7000,6000,60.0
+Broad Beans,Sivaganga,Tirupatthur(Uzhavar Sandhai ),2025-08-25,5400,7500,7000,70.0
+Broad Beans,Thanjavur,Papanasam(Uzhavar Sandhai ),2025-08-25,6800,10000,7700,77.0
+Broad Beans,Theni,Devaram(Uzhavar Sandhai ),2025-08-25,4200,6000,4900,49.0
+Broad Beans,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,5500,6000,6000,60.0
+Broad Beans,Tiruchirappalli,Thuraiyur,2025-08-25,6000,7000,6700,67.0
+Broad Beans,Tirunelveli,NGO Colony(Uzhavar Sandhai ),2025-08-25,5000,5500,5500,55.0
+Broad Beans,Tirupathur,Natrampalli(Uzhavar Sandhai ),2025-08-25,4000,6000,6000,60.0
+Broad Beans,Tiruppur,Dharapuram(Uzhavar Sandhai ),2025-08-25,4000,6000,5500,55.0
+Broad Beans,Tiruvallur,Paruthipattu(Uzhavar Sandhai ),2025-08-25,8000,8000,8000,80.0
+Broad Beans,Tiruvannamalai,Chengam(Uzhavar Sandhai ),2025-08-25,6000,8000,7200,72.0
+Broad Beans,Tiruvarur,Tiruvarur(Uzhavar Sandhai ),2025-08-25,5000,7000,7000,70.0
+Broad Beans,Vellore,Vellore,2025-08-25,5000,7600,5550,55.5
+Broad Beans,Villupuram,Tindivanam,2025-08-25,6000,7000,6500,65.0
+Broad Beans,Virudhunagar,Rajapalayam(Uzhavar Sandhai ),2025-08-25,5000,10000,8500,85.0
+Cabbage,Ariyalur,Ariyalur(Uzhavar Sandhai),2025-08-25,2000,3400,2950,29.5
+Cabbage,Chengalpattu,Pallavaram(Uzhavar Sandhai ),2025-08-25,1500,2000,2000,20.0
+Cabbage,Coimbatore,Mettupalayam(Uzhavar Sandhai ),2025-08-25,1500,2800,2500,25.0
+Cabbage,Cuddalore,Cuddalore(Uzhavar Sandhai ),2025-08-25,2000,2500,2250,22.5
+Cabbage,Dharmapuri,AJattihalli(Uzhavar Sandhai ),2025-08-25,1800,3000,2000,20.0
+Cabbage,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,2200,3000,3000,30.0
+Cabbage,Erode,Gobichettipalayam(Uzhavar Sandhai ),2025-08-25,1200,2800,2000,20.0
+Cabbage,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,2500,2500,2500,25.0
+Cabbage,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,1000,2500,1500,15.0
+Cabbage,Kanyakumari,Vadaseri,2025-08-25,2500,3000,3000,30.0
+Cabbage,Karur,Velayuthampalayam(Uzhavar Sandhai ),2025-08-25,2400,3500,3500,35.0
+Cabbage,Krishnagiri,Hosur(Uzhavar Sandhai ),2025-08-25,1500,2000,2000,20.0
+Cabbage,Madurai,Anna nagar(Uzhavar Sandhai ),2025-08-25,1800,2600,2200,22.0
+Cabbage,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),2025-08-25,2500,3500,3000,30.0
+Cabbage,Namakkal,Mohanur(Uzhavar Sandhai ),2025-08-25,1500,3000,2550,25.5
+Cabbage,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,1800,2000,2000,20.0
+Cabbage,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,2200,2200,2200,22.0
+Cabbage,Pudukkottai,Pudukottai(Uzhavar Sandhai ),2025-08-25,2000,2500,2500,25.0
+Cabbage,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,3000,3500,3500,35.0
+Cabbage,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,1500,2000,1900,19.0
+Cabbage,Salem,Mettur(Uzhavar Sandhai ),2025-08-25,2000,3600,3500,35.0
+Cabbage,Sivaganga,Karaikudi(Uzhavar Sandhai ),2025-08-25,2000,2600,2600,26.0
+Cabbage,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,2500,2500,2500,25.0
+Cabbage,Thanjavur,Kumbakonam (Uzhavar Sandhai ),2025-08-25,2000,3000,2700,27.0
+Cabbage,Theni,Devaram(Uzhavar Sandhai ),2025-08-25,1800,2200,2000,20.0
+Cabbage,Thoothukudi,Tuticorin(Uzhavar Sandhai ),2025-08-25,2000,3000,2750,27.5
+Cabbage,Tiruchirappalli,Manachanallur(Uzhavar Sandhai ),2025-08-25,2000,3000,2600,26.0
+Cabbage,Tirunelveli,NGO Colony(Uzhavar Sandhai ),2025-08-25,1500,2000,2000,20.0
+Cabbage,Tirupathur,Natrampalli(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Cabbage,Tiruppur,Palladam(Uzhavar Sandhai ),2025-08-25,1500,3200,2550,25.5
+Cabbage,Tiruvallur,Paruthipattu(Uzhavar Sandhai ),2025-08-25,3000,3000,3000,30.0
+Cabbage,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,1500,3000,2500,25.0
+Cabbage,Tiruvarur,Mannargudi II(Uzhavar Sandhai ),2025-08-25,2600,3000,2600,26.0
+Cabbage,Vellore,Kahithapattarai(Uzhavar Sandhai ),2025-08-25,1600,2500,1800,18.0
+Cabbage,Villupuram,Gingee(Uzhavar Sandhai ),2025-08-25,2600,3000,2800,28.0
+Cabbage,Virudhunagar,Thalavaipuram(Uzhavar Sandhai ),2025-08-25,1800,3500,3000,30.0
+Carrot,Ariyalur,Ariyalur(Uzhavar Sandhai),2025-08-25,7400,9000,8500,85.0
+Carrot,Chengalpattu,Chengalpet(Uzhavar Sandhai ),2025-08-25,4500,7000,6500,65.0
+Carrot,Coimbatore,Mettupalayam(Uzhavar Sandhai ),2025-08-25,6000,7500,6700,67.0
+Carrot,Cuddalore,Panruti(Uzhavar Sandhai ),2025-08-25,6000,7000,6000,60.0
+Carrot,Dharmapuri,AJattihalli(Uzhavar Sandhai ),2025-08-25,6300,8000,6800,68.0
+Carrot,Dindigul,Palani(Uzhavar Sandhai ),2025-08-25,6000,7000,7000,70.0
+Carrot,Erode,Gobichettipalayam(Uzhavar Sandhai ),2025-08-25,6200,8000,7200,72.0
+Carrot,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,8500,8500,8500,85.0
+Carrot,Kanchipuram,Sunguvarchatram(Uzhavar Sandhai ),2025-08-25,3000,6000,5000,50.0
+Carrot,Kanyakumari,Vadaseri,2025-08-25,7500,8000,8000,80.0
+Carrot,Karur,Karur(Uzhavar Sandhai ),2025-08-25,6000,7500,7500,75.0
+Carrot,Krishnagiri,Avallapalli(Uzhavar Sandhai ),2025-08-25,4000,8000,5000,50.0
+Carrot,Madurai,Anna nagar(Uzhavar Sandhai ),2025-08-25,4800,7500,7000,70.0
+Carrot,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),2025-08-25,7000,8000,8000,80.0
+Carrot,Namakkal,Tiruchengode,2025-08-25,6700,8000,8000,80.0
+Carrot,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Carrot,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,8000,8000,8000,80.0
+Carrot,Pudukkottai,Pudukottai(Uzhavar Sandhai ),2025-08-25,6000,7000,7000,70.0
+Carrot,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,6000,7000,7000,70.0
+Carrot,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,6000,6000,6000,60.0
+Carrot,Salem,Thammampatti (Uzhavar Sandhai ),2025-08-25,7000,8800,8000,80.0
+Carrot,Sivaganga,Tirupatthur(Uzhavar Sandhai ),2025-08-25,5000,7500,7400,74.0
+Carrot,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,6000,6000,6000,60.0
+Carrot,Thanjavur,Papanasam(Uzhavar Sandhai ),2025-08-25,6000,7600,7500,75.0
+Carrot,Theni,Bodinayakanur(Uzhavar Sandhai ),2025-08-25,4400,6600,6500,65.0
+Carrot,Thoothukudi,Tuticorin(Uzhavar Sandhai ),2025-08-25,6500,9000,8000,80.0
+Carrot,Tiruchirappalli,Musiri(Uzhavar Sandhai ),2025-08-25,7000,7500,7500,75.0
+Carrot,Tirunelveli,NGO Colony(Uzhavar Sandhai ),2025-08-25,3400,6200,6200,62.0
+Carrot,Tirupathur,Natrampalli(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Carrot,Tiruppur,Dharapuram(Uzhavar Sandhai ),2025-08-25,5500,7500,6800,68.0
+Carrot,Tiruvallur,Paruthipattu(Uzhavar Sandhai ),2025-08-25,6000,6000,6000,60.0
+Carrot,Tiruvannamalai,Cheyyar(Uzhavar Sandhai ),2025-08-25,5000,7200,6500,65.0
+Carrot,Tiruvarur,Mannargudi II(Uzhavar Sandhai ),2025-08-25,8400,8400,8400,84.0
+Carrot,Vellore,Thirupathur,2025-08-25,3500,6000,3500,35.0
+Carrot,Villupuram,Tindivanam,2025-08-25,6000,7000,6500,65.0
+Carrot,Virudhunagar,Sathur(Uzhavar Sandhai ),2025-08-25,4000,8000,6000,60.0
+Cauliflower,Chengalpattu,Guduvancheri(Uzhavar Sandhai ),2025-08-25,2500,3500,3250,32.5
+Cauliflower,Coimbatore,Pollachi(Uzhavar Sandhai ),2025-08-25,2500,4500,3800,38.0
+Cauliflower,Cuddalore,Cuddalore(Uzhavar Sandhai ),2025-08-25,3000,3000,3000,30.0
+Cauliflower,Dharmapuri,Palacode(Uzhavar Sandhai ),2025-08-25,1800,3000,3000,30.0
+Cauliflower,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,1000,3500,3500,35.0
+Cauliflower,Erode,Gobichettipalayam(Uzhavar Sandhai ),2025-08-25,1800,3500,3250,32.5
+Cauliflower,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Cauliflower,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,2000,3500,2500,25.0
+Cauliflower,Kanyakumari,Vadaseri,2025-08-25,3500,4000,4000,40.0
+Cauliflower,Karur,Karur(Uzhavar Sandhai ),2025-08-25,3500,5000,4500,45.0
+Cauliflower,Krishnagiri,Denkanikottai(Uzhavar Sandhai ),2025-08-25,2000,2500,2500,25.0
+Cauliflower,Madurai,Anaiyur(Uzhavar Sandhai ),2025-08-25,1500,5000,2500,25.0
+Cauliflower,Nagapattinam,Mayiladuthurai(Uzhavar Sandhai ),2025-08-25,4000,5000,4500,45.0
+Cauliflower,Namakkal,Namakkal(Uzhavar Sandhai ),2025-08-25,1500,3500,3000,30.0
+Cauliflower,Nilgiris,Coonoor(Uzhavar Sandhai ),2025-08-25,3500,4500,4500,45.0
+Cauliflower,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Cauliflower,Pudukkottai,Pudukottai(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Cauliflower,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,4500,5000,5000,50.0
+Cauliflower,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Cauliflower,Salem,Athur(Uzhavar Sandhai ),2025-08-25,2000,4000,2500,25.0
+Cauliflower,Sivaganga,Karaikudi(Uzhavar Sandhai ),2025-08-25,2200,3000,3000,30.0
+Cauliflower,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Cauliflower,Thanjavur,Kumbakonam (Uzhavar Sandhai ),2025-08-25,3600,4400,3600,36.0
+Cauliflower,Theni,Andipatti(Uzhavar Sandhai ),2025-08-25,2000,3400,3000,30.0
+Cauliflower,Thoothukudi,Tuticorin(Uzhavar Sandhai ),2025-08-25,3000,4000,3750,37.5
+Cauliflower,Tiruchirappalli,Manachanallur(Uzhavar Sandhai ),2025-08-25,2500,5000,3500,35.0
+Cauliflower,Tirunelveli,NGO Colony(Uzhavar Sandhai ),2025-08-25,3300,4000,4000,40.0
+Cauliflower,Tirupathur,Natrampalli(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Cauliflower,Tiruppur,Dharapuram(Uzhavar Sandhai ),2025-08-25,2500,3500,3500,35.0
+Cauliflower,Tiruvannamalai,Polur(Uzhavar Sandhai ),2025-08-25,2000,4000,3000,30.0
+Cauliflower,Tiruvarur,Mannargudi I(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Cauliflower,Vellore,Thirupathur,2025-08-25,2000,3000,2500,25.0
+Cauliflower,Virudhunagar,Rajapalayam(Uzhavar Sandhai ),2025-08-25,2500,5000,4000,40.0
+Cluster Beans,Chengalpattu,Pallavaram(Uzhavar Sandhai ),2025-08-25,4000,6000,5500,55.0
+Cluster Beans,Coimbatore,Singanallur(Uzhavar Sandhai ),2025-08-25,3500,5500,5200,52.0
+Cluster Beans,Cuddalore,Cuddalore(Uzhavar Sandhai ),2025-08-25,4000,4500,4000,40.0
+Cluster Beans,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,3200,4000,4000,40.0
+Cluster Beans,Dindigul,Palani(Uzhavar Sandhai ),2025-08-25,3000,4600,4600,46.0
+Cluster Beans,Erode,Sampath Nagar(Uzhavar Sandhai ),2025-08-25,3000,4500,3600,36.0
+Cluster Beans,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Cluster Beans,Kanchipuram,Sunguvarchatram(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Cluster Beans,Karur,Pallapatti (Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Cluster Beans,Krishnagiri,Kaveripattinam(Uzhavar Sandhai ),2025-08-25,3500,6000,5000,50.0
+Cluster Beans,Madurai,Anaiyur(Uzhavar Sandhai ),2025-08-25,4000,4600,4500,45.0
+Cluster Beans,Nagapattinam,Mayiladuthurai(Uzhavar Sandhai ),2025-08-25,2500,5000,4500,45.0
+Cluster Beans,Namakkal,Namakkal(Uzhavar Sandhai ),2025-08-25,2600,4000,3900,39.0
+Cluster Beans,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,4000,5000,4500,45.0
+Cluster Beans,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,4800,4800,4800,48.0
+Cluster Beans,Pudukkottai,Alangudi(Uzhavar Sandhai ),2025-08-25,3500,4500,4000,40.0
+Cluster Beans,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,3500,4500,4250,42.5
+Cluster Beans,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,4500,4800,4650,46.5
+Cluster Beans,Salem,Athur(Uzhavar Sandhai ),2025-08-25,2800,3800,3500,35.0
+Cluster Beans,Sivaganga,Tirupatthur(Uzhavar Sandhai ),2025-08-25,4000,5000,4600,46.0
+Cluster Beans,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Cluster Beans,Thanjavur,Thanjavur(Uzhavar Sandhai ),2025-08-25,4000,4800,4000,40.0
+Cluster Beans,Theni,Devaram(Uzhavar Sandhai ),2025-08-25,2800,4200,3500,35.0
+Cluster Beans,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,3000,5000,4250,42.5
+Cluster Beans,Tiruchirappalli,Lalgudi(Uzhavar Sandhai ),2025-08-25,3500,4600,4000,40.0
+Cluster Beans,Tirunelveli,Melapalayam(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Cluster Beans,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,2500,5000,4000,40.0
+Cluster Beans,Tiruppur,Palladam(Uzhavar Sandhai ),2025-08-25,2500,4000,3500,35.0
+Cluster Beans,Tiruvallur,Perambakkam(Uzhavar Sandhai ),2025-08-25,5000,6000,5500,55.0
+Cluster Beans,Tiruvannamalai,Cheyyar(Uzhavar Sandhai ),2025-08-25,3300,5000,4800,48.0
+Cluster Beans,Tiruvarur,Mannargudi I(Uzhavar Sandhai ),2025-08-25,3500,4800,4400,44.0
+Cluster Beans,Vellore,Gudiyatham(Uzhavar Sandhai ),2025-08-25,3500,4500,4000,40.0
+Cluster Beans,Villupuram,Gingee(Uzhavar Sandhai ),2025-08-25,4500,6000,5000,50.0
+Cluster Beans,Virudhunagar,Srivilliputhur(Uzhavar Sandhai ),2025-08-25,2500,5000,3250,32.5
+Coconut,Ariyalur,Ariyalur(Uzhavar Sandhai),2025-08-25,4400,6000,5500,55.0
+Coconut,Chengalpattu,Guduvancheri(Uzhavar Sandhai ),2025-08-25,5000,8000,6750,67.5
+Coconut,Coimbatore,Mettupalayam(Uzhavar Sandhai ),2025-08-25,6000,7000,6700,67.0
+Coconut,Cuddalore,Chidambaram(Uzhavar Sandhai ),2025-08-25,4000,6500,5500,55.0
+Coconut,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,6800,8000,7600,76.0
+Coconut,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,5800,6600,6250,62.5
+Coconut,Erode,Perundurai(Uzhavar Sandhai ),2025-08-25,4400,6500,6000,60.0
+Coconut,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,2500,4000,3500,35.0
+Coconut,Kanchipuram,Kancheepuram(Uzhavar Sandhai ),2025-08-25,4500,6000,6000,60.0
+Coconut,Kanyakumari,Myladi(Uzhavar Sandhai ),2025-08-25,6500,6800,6800,68.0
+Coconut,Karur,Karur(Uzhavar Sandhai ),2025-08-25,5500,7000,7000,70.0
+Coconut,Krishnagiri,Avallapalli(Uzhavar Sandhai ),2025-08-25,3000,7000,7000,70.0
+Coconut,Madurai,Melur(Uzhavar Sandhai ),2025-08-25,7000,8000,7500,75.0
+Coconut,Nagapattinam,Mayiladuthurai(Uzhavar Sandhai ),2025-08-25,3000,7200,4000,40.0
+Coconut,Namakkal,Rasipuram(Uzhavar Sandhai ),2025-08-25,5600,6600,6550,65.5
+Coconut,Nilgiris,Coonoor(Uzhavar Sandhai ),2025-08-25,6600,7200,7000,70.0
+Coconut,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Coconut,Pudukkottai,Pudukottai(Uzhavar Sandhai ),2025-08-25,4000,6000,6000,60.0
+Coconut,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,6800,7200,7100,71.0
+Coconut,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Coconut,Salem,Hasthampatti(Uzhavar Sandhai ),2025-08-25,6000,7000,7000,70.0
+Coconut,Sivaganga,Singampunari(Uzhavar Sandhai ),2025-08-25,7000,8000,7600,76.0
+Coconut,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,6000,6500,6500,65.0
+Coconut,Thanjavur,Kumbakonam (Uzhavar Sandhai ),2025-08-25,5500,7500,7250,72.5
+Coconut,Theni,Andipatti(Uzhavar Sandhai ),2025-08-25,5500,6700,6500,65.0
+Coconut,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,6500,7500,7250,72.5
+Coconut,Tiruchirappalli,Lalgudi(Uzhavar Sandhai ),2025-08-25,6000,8000,7600,76.0
+Coconut,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),2025-08-25,6000,6900,6900,69.0
+Coconut,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,2000,5000,3750,37.5
+Coconut,Tiruppur,Dharapuram(Uzhavar Sandhai ),2025-08-25,5000,7000,6500,65.0
+Coconut,Tiruvallur,Ambattur(Uzhavar Sandhai ),2025-08-25,6000,7000,6000,60.0
+Coconut,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,4000,7000,5000,50.0
+Coconut,Tiruvarur,Mannargudi I(Uzhavar Sandhai ),2025-08-25,6600,7000,7000,70.0
+Coconut,Vellore,Gudiyatham(Uzhavar Sandhai ),2025-08-25,2000,5000,3500,35.0
+Coconut,Villupuram,Ulundurpettai,2025-08-25,3000,6000,5000,50.0
+Coconut,Virudhunagar,Sathur(Uzhavar Sandhai ),2025-08-25,5500,7000,7000,70.0
+Cucumber,Chengalpattu,Jameenrayapettai(Uzhavar Sandhai ),2025-08-25,2000,6500,4000,40.0
+Cucumber,Coimbatore,Sundarapuram(Uzhavar Sandhai ),2025-08-25,3000,6000,4000,40.0
+Cucumber,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,3500,4600,4000,40.0
+Cucumber,Erode,Thalavadi(Uzhavar Sandhai ),2025-08-25,1200,2400,1950,19.5
+Cucumber,Kanchipuram,Padappai(Uzhavar Sandhai ),2025-08-25,2000,3000,2750,27.5
+Cucumber,Kanyakumari,Vadaseri,2025-08-25,2500,3000,3000,30.0
+Cucumber,Karur,Kulithalai(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Cucumber,Krishnagiri,Avallapalli(Uzhavar Sandhai ),2025-08-25,1500,2500,2450,24.5
+Cucumber,Madurai,Anna nagar(Uzhavar Sandhai ),2025-08-25,4000,12000,5000,50.0
+Cucumber,Nagapattinam,Sirkali(Uzhavar Sandhai ),2025-08-25,2500,5000,4000,40.0
+Cucumber,Namakkal,Namakkal(Uzhavar Sandhai ),2025-08-25,5000,8000,8000,80.0
+Cucumber,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,4000,5500,5000,50.0
+Cucumber,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,6000,6000,6000,60.0
+Cucumber,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,3500,3600,3550,35.5
+Cucumber,Salem,Ammapet(Uzhavar Sandhai ),2025-08-25,3500,8000,5000,50.0
+Cucumber,Thanjavur,Kumbakonam (Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Cucumber,Theni,Kambam(Uzhavar Sandhai ),2025-08-25,2200,2200,2200,22.0
+Cucumber,Thoothukudi,Tuticorin(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Cucumber,Tiruchirappalli,Lalgudi(Uzhavar Sandhai ),2025-08-25,3600,3600,3600,36.0
+Cucumber,Tirunelveli,Melapalayam(Uzhavar Sandhai ),2025-08-25,1000,6500,2500,25.0
+Cucumber,Tiruppur,Dharapuram(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Cucumber,Tiruvallur,Paruthipattu(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Cucumber,Tiruvannamalai,Cheyyar(Uzhavar Sandhai ),2025-08-25,2500,4000,3500,35.0
+Cucumber,Tiruvarur,Tiruthuraipoondi(Uzhavar Sandhai ),2025-08-25,6000,6000,6000,60.0
+Cucumber,Vellore,Kahithapattarai(Uzhavar Sandhai ),2025-08-25,3000,4000,3000,30.0
+Cucumber,Villupuram,Gingee(Uzhavar Sandhai ),2025-08-25,2500,4000,3250,32.5
+Custard Apple,Chengalpattu,Jameenrayapettai(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Custard Apple,Coimbatore,RSPuram(Uzhavar Sandhai ),2025-08-25,4000,4500,4500,45.0
+Custard Apple,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Custard Apple,Krishnagiri,Hosur(Uzhavar Sandhai ),2025-08-25,4500,5000,5000,50.0
+Custard Apple,Madurai,Chokkikulam(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Custard Apple,Namakkal,Rasipuram(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Custard Apple,Salem,Thathakapatti(Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Custard Apple,Theni,Theni(Uzhavar Sandhai ),2025-08-25,6000,6000,6000,60.0
+Custard Apple,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),2025-08-25,7000,8000,8000,80.0
+Custard Apple,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,3000,3000,3000,30.0
+Custard Apple,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,3300,7000,5000,50.0
+Custard Apple,Vellore,Gudiyatham(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Drumstick,Ariyalur,Jeyankondam (Uzhavar Sandhai ),2025-08-25,1500,3000,2500,25.0
+Drumstick,Chengalpattu,Thirukalukundram(Uzhavar Sandhai ),2025-08-25,3000,6000,4000,40.0
+Drumstick,Coimbatore,Sulur(Uzhavar Sandhai ),2025-08-25,2500,3500,3400,34.0
+Drumstick,Cuddalore,Viruthachalam(Uzhavar Sandhai ),2025-08-25,2000,4000,4000,40.0
+Drumstick,Dharmapuri,AJattihalli(Uzhavar Sandhai ),2025-08-25,2000,3000,2600,26.0
+Drumstick,Dindigul,Vedasanthur(Uzhavar Sandhai ),2025-08-25,2400,4000,3300,33.0
+Drumstick,Erode,Gobichettipalayam(Uzhavar Sandhai ),2025-08-25,1500,2800,2450,24.5
+Drumstick,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,3000,3000,3000,30.0
+Drumstick,Kanchipuram,Sunguvarchatram(Uzhavar Sandhai ),2025-08-25,2000,3500,3250,32.5
+Drumstick,Kanyakumari,Vadaseri,2025-08-25,3500,4000,4000,40.0
+Drumstick,Karur,Karur(Uzhavar Sandhai ),2025-08-25,2500,3500,3250,32.5
+Drumstick,Krishnagiri,Avallapalli(Uzhavar Sandhai ),2025-08-25,1500,5000,4000,40.0
+Drumstick,Madurai,Chokkikulam(Uzhavar Sandhai ),2025-08-25,3000,5500,5500,55.0
+Drumstick,Nagapattinam,Sirkali(Uzhavar Sandhai ),2025-08-25,2000,4000,4000,40.0
+Drumstick,Namakkal,Kumarapalayam(Uzhavar Sandhai ),2025-08-25,1700,3500,2900,29.0
+Drumstick,Nilgiris,Coonoor(Uzhavar Sandhai ),2025-08-25,3000,4000,3500,35.0
+Drumstick,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,2800,2800,2800,28.0
+Drumstick,Pudukkottai,Alangudi(Uzhavar Sandhai ),2025-08-25,2000,4000,3000,30.0
+Drumstick,Ramanathapuram,Ramanathapuram(Uzhavar Sandhai ),2025-08-25,4500,5000,5000,50.0
+Drumstick,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,3500,4500,4250,42.5
+Drumstick,Salem,Edapadi (Uzhavar Sandhai ),2025-08-25,1500,4000,3000,30.0
+Drumstick,Sivaganga,Karaikudi(Uzhavar Sandhai ),2025-08-25,4000,6500,5600,56.0
+Drumstick,Tenkasi,Sankarankoil(Uzhavar Sandhai ),2025-08-25,3000,3500,3250,32.5
+Drumstick,Thanjavur,Kumbakonam (Uzhavar Sandhai ),2025-08-25,3600,4400,4000,40.0
+Drumstick,Theni,Periyakulam(Uzhavar Sandhai ),2025-08-25,1500,3000,2600,26.0
+Drumstick,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,1500,3500,2750,27.5
+Drumstick,Tiruchirappalli,Lalgudi(Uzhavar Sandhai ),2025-08-25,3000,5400,4600,46.0
+Drumstick,Tirunelveli,Ambasamudram(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Drumstick,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,2000,3000,2750,27.5
+Drumstick,Tiruppur,Kangayam(Uzhavar Sandhai ),2025-08-25,1500,3000,3000,30.0
+Drumstick,Tiruvallur,Naravarikuppam(Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Drumstick,Tiruvannamalai,Arani(Uzhavar Sandhai ),2025-08-25,3000,5000,4000,40.0
+Drumstick,Tiruvarur,Mannargudi II(Uzhavar Sandhai ),2025-08-25,2000,3000,3000,30.0
+Drumstick,Vellore,Katpadi (Uzhavar Sandhai ),2025-08-25,2500,3000,2500,25.0
+Drumstick,Villupuram,Ulundurpettai,2025-08-25,3000,4000,3500,35.0
+Drumstick,Virudhunagar,Srivilliputhur(Uzhavar Sandhai ),2025-08-25,2500,4000,3500,35.0
+Fig,Coimbatore,RSPuram(Uzhavar Sandhai ),2025-08-25,14000,15000,15000,150.0
+Fig,Namakkal,Rasipuram(Uzhavar Sandhai ),2025-08-25,13000,15000,15000,150.0
+Fig,Salem,Athur(Uzhavar Sandhai ),2025-08-25,10000,12000,12000,120.0
+Fig,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,6000,7000,7000,70.0
+Garlic,Chengalpattu,Guduvancheri(Uzhavar Sandhai ),2025-08-25,10000,12000,12000,120.0
+Garlic,Coimbatore,Mettupalayam(Uzhavar Sandhai ),2025-08-25,12000,14000,13500,135.0
+Garlic,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,11500,13200,12000,120.0
+Garlic,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,15000,16000,16000,160.0
+Garlic,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,16000,16000,16000,160.0
+Garlic,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,12000,13000,13000,130.0
+Garlic,Kanyakumari,Myladi(Uzhavar Sandhai ),2025-08-25,13000,14000,14000,140.0
+Garlic,Krishnagiri,Avallapalli(Uzhavar Sandhai ),2025-08-25,10000,14000,12000,120.0
+Garlic,Madurai,Anaiyur(Uzhavar Sandhai ),2025-08-25,15000,20000,20000,200.0
+Garlic,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),2025-08-25,8000,10000,10000,100.0
+Garlic,Nilgiris,Gudalur(Uzhavar Sandhai ),2025-08-25,12000,15000,14000,140.0
+Garlic,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,9000,14000,14000,140.0
+Garlic,Salem,Mettur(Uzhavar Sandhai ),2025-08-25,10000,12000,12000,120.0
+Garlic,Thanjavur,Pattukottai(Uzhavar Sandhai ),2025-08-25,11000,12000,12000,120.0
+Garlic,Theni,Andipatti(Uzhavar Sandhai ),2025-08-25,16000,18000,18000,180.0
+Garlic,Tiruchirappalli,Manachanallur(Uzhavar Sandhai ),2025-08-25,15000,15000,15000,150.0
+Garlic,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,12000,16000,16000,160.0
+Garlic,Tiruvallur,Ambattur(Uzhavar Sandhai ),2025-08-25,10000,15000,12500,125.0
+Garlic,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,10000,16000,12000,120.0
+Garlic,Vellore,Thirupathur,2025-08-25,11000,14000,11500,115.0
+Garlic,Virudhunagar,Srivilliputhur(Uzhavar Sandhai ),2025-08-25,8000,10000,10000,100.0
+Ginger,Ariyalur,Jeyankondam (Uzhavar Sandhai ),2025-08-25,8000,9000,9000,90.0
+Ginger,Chengalpattu,Guduvancheri(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Ginger,Coimbatore,Vadavalli(Uzhavar Sandhai ),2025-08-25,3500,8400,7750,77.5
+Ginger,Cuddalore,Chidambaram(Uzhavar Sandhai ),2025-08-25,8000,9000,8000,80.0
+Ginger,Dharmapuri,AJattihalli(Uzhavar Sandhai ),2025-08-25,8800,10000,9200,92.0
+Ginger,Dindigul,Chinnalapatti(Uzhavar Sandhai ),2025-08-25,6000,10000,9000,90.0
+Ginger,Erode,Sathiyamagalam(Uzhavar Sandhai ),2025-08-25,4000,7800,7500,75.0
+Ginger,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,10000,10000,10000,100.0
+Ginger,Kanchipuram,Kancheepuram(Uzhavar Sandhai ),2025-08-25,5200,8000,6000,60.0
+Ginger,Kanyakumari,Vadaseri,2025-08-25,8000,9000,9000,90.0
+Ginger,Karur,Karur(Uzhavar Sandhai ),2025-08-25,7500,9000,9000,90.0
+Ginger,Krishnagiri,Kaveripattinam(Uzhavar Sandhai ),2025-08-25,8000,10000,9000,90.0
+Ginger,Madurai,Anaiyur(Uzhavar Sandhai ),2025-08-25,6000,10000,10000,100.0
+Ginger,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),2025-08-25,6000,8000,7000,70.0
+Ginger,Namakkal,Tiruchengode,2025-08-25,7700,10000,9000,90.0
+Ginger,Nilgiris,Coonoor(Uzhavar Sandhai ),2025-08-25,7000,9000,8000,80.0
+Ginger,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,9000,9000,9000,90.0
+Ginger,Pudukkottai,Gandarvakottai(Uzhavar Sandhai ),2025-08-25,7000,10000,9000,90.0
+Ginger,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,9000,10000,10000,100.0
+Ginger,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,9000,9000,9000,90.0
+Ginger,Salem,Ammapet(Uzhavar Sandhai ),2025-08-25,6000,9500,9000,90.0
+Ginger,Sivaganga,Devakottai (Uzhavar Sandhai ),2025-08-25,5000,10500,6200,62.0
+Ginger,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,8000,8000,8000,80.0
+Ginger,Thanjavur,Papanasam(Uzhavar Sandhai ),2025-08-25,6000,9400,9000,90.0
+Ginger,Theni,Periyakulam(Uzhavar Sandhai ),2025-08-25,4000,7600,7450,74.5
+Ginger,Thoothukudi,Tuticorin(Uzhavar Sandhai ),2025-08-25,9000,10000,9750,97.5
+Ginger,Tiruchirappalli,Manachanallur(Uzhavar Sandhai ),2025-08-25,8000,9400,9000,90.0
+Ginger,Tirunelveli,NGO Colony(Uzhavar Sandhai ),2025-08-25,7000,8400,8300,83.0
+Ginger,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,6000,10000,8500,85.0
+Ginger,Tiruppur,Dharapuram(Uzhavar Sandhai ),2025-08-25,6000,9000,8000,80.0
+Ginger,Tiruvannamalai,Arani(Uzhavar Sandhai ),2025-08-25,5000,10000,7600,76.0
+Ginger,Tiruvarur,Mannargudi II(Uzhavar Sandhai ),2025-08-25,6000,9000,9000,90.0
+Ginger,Vellore,Vellore,2025-08-25,4600,10000,8600,86.0
+Ginger,Villupuram,Gingee(Uzhavar Sandhai ),2025-08-25,8000,10000,8000,80.0
+Ginger,Virudhunagar,Srivilliputhur(Uzhavar Sandhai ),2025-08-25,7500,10000,9000,90.0
+Grapes,Chengalpattu,Guduvancheri(Uzhavar Sandhai ),2025-08-25,7000,12000,10000,100.0
+Grapes,Coimbatore,Vadavalli(Uzhavar Sandhai ),2025-08-25,8000,10000,10000,100.0
+Grapes,Erode,Sampath Nagar(Uzhavar Sandhai ),2025-08-25,10000,11000,11000,110.0
+Grapes,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,8000,10000,10000,100.0
+Grapes,Krishnagiri,Hosur(Uzhavar Sandhai ),2025-08-25,14000,16000,16000,160.0
+Grapes,Madurai,Anaiyur(Uzhavar Sandhai ),2025-08-25,10000,12000,12000,120.0
+Grapes,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,9000,10000,10000,100.0
+Grapes,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,10000,12000,12000,120.0
+Grapes,Salem,Hasthampatti(Uzhavar Sandhai ),2025-08-25,8000,10000,9750,97.5
+Grapes,Thanjavur,Thanjavur(Uzhavar Sandhai ),2025-08-25,12000,12000,12000,120.0
+Grapes,Theni,Theni(Uzhavar Sandhai ),2025-08-25,12000,12000,12000,120.0
+Grapes,Thoothukudi,Tuticorin(Uzhavar Sandhai ),2025-08-25,9000,10000,10000,100.0
+Grapes,Tiruchirappalli,Manapparai(Uzhavar Sandhai ),2025-08-25,10000,10000,10000,100.0
+Grapes,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),2025-08-25,10000,12000,12000,120.0
+Grapes,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,9000,11000,11000,110.0
+Grapes,Tiruvarur,Mannargudi I(Uzhavar Sandhai ),2025-08-25,10000,12000,12000,120.0
+Grapes,Vellore,Kahithapattarai(Uzhavar Sandhai ),2025-08-25,7000,11000,9000,90.0
+Green Chilli,Ariyalur,Ariyalur(Uzhavar Sandhai),2025-08-25,1500,5400,3700,37.0
+Green Chilli,Chengalpattu,Guduvancheri(Uzhavar Sandhai ),2025-08-25,2500,5000,5000,50.0
+Green Chilli,Coimbatore,Pollachi(Uzhavar Sandhai ),2025-08-25,5200,6800,6000,60.0
+Green Chilli,Cuddalore,Cuddalore(Uzhavar Sandhai ),2025-08-25,4000,6000,6000,60.0
+Green Chilli,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,3000,5400,4000,40.0
+Green Chilli,Dindigul,Vedasanthur(Uzhavar Sandhai ),2025-08-25,4000,7000,6500,65.0
+Green Chilli,Erode,Sampath Nagar(Uzhavar Sandhai ),2025-08-25,3500,6500,5100,51.0
+Green Chilli,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,6000,6000,6000,60.0
+Green Chilli,Kanchipuram,Sunguvarchatram(Uzhavar Sandhai ),2025-08-25,3000,5000,4500,45.0
+Green Chilli,Kanyakumari,Vadaseri,2025-08-25,7500,8000,8000,80.0
+Green Chilli,Karur,Karur(Uzhavar Sandhai ),2025-08-25,5000,7000,6200,62.0
+Green Chilli,Krishnagiri,Denkanikottai(Uzhavar Sandhai ),2025-08-25,4500,6000,6000,60.0
+Green Chilli,Madurai,Chokkikulam(Uzhavar Sandhai ),2025-08-25,3600,5500,5500,55.0
+Green Chilli,Nagapattinam,Mayiladuthurai(Uzhavar Sandhai ),2025-08-25,6000,7000,7000,70.0
+Green Chilli,Namakkal,Kumarapalayam(Uzhavar Sandhai ),2025-08-25,5400,8000,6500,65.0
+Green Chilli,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,6000,6500,6500,65.0
+Green Chilli,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,5200,5200,5200,52.0
+Green Chilli,Pudukkottai,Gandarvakottai(Uzhavar Sandhai ),2025-08-25,4000,5500,5000,50.0
+Green Chilli,Ramanathapuram,Ramanathapuram(Uzhavar Sandhai ),2025-08-25,7000,7500,7500,75.0
+Green Chilli,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,5000,7000,6500,65.0
+Green Chilli,Salem,Ammapet(Uzhavar Sandhai ),2025-08-25,4000,4800,4500,45.0
+Green Chilli,Sivaganga,Tirupatthur(Uzhavar Sandhai ),2025-08-25,3800,6000,4500,45.0
+Green Chilli,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,4000,6500,5750,57.5
+Green Chilli,Thanjavur,Papanasam(Uzhavar Sandhai ),2025-08-25,4600,6000,5700,57.0
+Green Chilli,Theni,Chinnamanur(Uzhavar Sandhai ),2025-08-25,5000,6600,6500,65.0
+Green Chilli,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,6500,7000,7000,70.0
+Green Chilli,Tiruchirappalli,Lalgudi(Uzhavar Sandhai ),2025-08-25,4000,5200,5000,50.0
+Green Chilli,Tirunelveli,Kandiyaperi(Uzhavar Sandhai ),2025-08-25,3000,5000,3600,36.0
+Green Chilli,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,5000,7000,6000,60.0
+Green Chilli,Tiruppur,Kangayam(Uzhavar Sandhai ),2025-08-25,4000,7000,6000,60.0
+Green Chilli,Tiruvallur,Tiruvallur(Uzhavar Sandhai ),2025-08-25,4500,6000,5000,50.0
+Green Chilli,Tiruvannamalai,Arani(Uzhavar Sandhai ),2025-08-25,4800,8000,6000,60.0
+Green Chilli,Tiruvarur,Muthupettai(Uzhavar Sandhai ),2025-08-25,4600,5000,5000,50.0
+Green Chilli,Vellore,Katpadi (Uzhavar Sandhai ),2025-08-25,4000,7000,5000,50.0
+Green Chilli,Villupuram,Gingee(Uzhavar Sandhai ),2025-08-25,4500,7000,6000,60.0
+Green Chilli,Virudhunagar,Rajapalayam(Uzhavar Sandhai ),2025-08-25,5000,8000,7000,70.0
+Guava,Ariyalur,Jeyankondam (Uzhavar Sandhai ),2025-08-25,5200,6000,6000,60.0
+Guava,Chengalpattu,Thirukalukundram(Uzhavar Sandhai ),2025-08-25,3000,6000,5000,50.0
+Guava,Coimbatore,RSPuram(Uzhavar Sandhai ),2025-08-25,3500,6000,5750,57.5
+Guava,Cuddalore,Panruti(Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Guava,Dharmapuri,Palacode(Uzhavar Sandhai ),2025-08-25,3300,4000,4000,40.0
+Guava,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,2500,4000,3600,36.0
+Guava,Erode,Gobichettipalayam(Uzhavar Sandhai ),2025-08-25,3500,6000,5000,50.0
+Guava,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,6000,6000,6000,60.0
+Guava,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Guava,Kanyakumari,Vadaseri,2025-08-25,5000,6000,6000,60.0
+Guava,Karur,Pallapatti (Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Guava,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),2025-08-25,2500,5000,4000,40.0
+Guava,Madurai,Anna nagar(Uzhavar Sandhai ),2025-08-25,4500,6500,5000,50.0
+Guava,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),2025-08-25,4000,6000,5500,55.0
+Guava,Namakkal,Namakkal(Uzhavar Sandhai ),2025-08-25,4000,6000,6000,60.0
+Guava,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,5500,6000,6000,60.0
+Guava,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,6000,7000,7000,70.0
+Guava,Pudukkottai,Viralimalai(Uzhavar Sandhai ),2025-08-25,6000,7000,7000,70.0
+Guava,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Guava,Salem,Ammapet(Uzhavar Sandhai ),2025-08-25,3000,5000,4000,40.0
+Guava,Sivaganga,Devakottai (Uzhavar Sandhai ),2025-08-25,4600,5500,5300,53.0
+Guava,Tenkasi,Sankarankoil(Uzhavar Sandhai ),2025-08-25,4000,5000,4500,45.0
+Guava,Thanjavur,Kumbakonam (Uzhavar Sandhai ),2025-08-25,6000,8000,7000,70.0
+Guava,Theni,Theni(Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Guava,Thoothukudi,Tuticorin(Uzhavar Sandhai ),2025-08-25,4500,5000,5000,50.0
+Guava,Tiruchirappalli,Thuraiyur,2025-08-25,4000,7000,5000,50.0
+Guava,Tirunelveli,Melapalayam(Uzhavar Sandhai ),2025-08-25,6000,8000,8000,80.0
+Guava,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,3000,10000,6500,65.0
+Guava,Tiruppur,Tiruppur (South) (Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Guava,Tiruvannamalai,Arani(Uzhavar Sandhai ),2025-08-25,3300,6000,5000,50.0
+Guava,Tiruvarur,Mannargudi I(Uzhavar Sandhai ),2025-08-25,5000,9000,7500,75.0
+Guava,Vellore,Gudiyatham(Uzhavar Sandhai ),2025-08-25,3000,5000,3000,30.0
+Guava,Villupuram,Gingee(Uzhavar Sandhai ),2025-08-25,4000,6000,5000,50.0
+Guava,Virudhunagar,Aruppukottai(Uzhavar Sandhai ),2025-08-25,3200,5000,4950,49.5
+Jackfruit,Coimbatore,Mettupalayam(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Jackfruit,Cuddalore,Cuddalore(Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Jackfruit,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,8000,8000,8000,80.0
+Jackfruit,Kanyakumari,Vadaseri,2025-08-25,3500,4500,4500,45.0
+Jackfruit,Krishnagiri,Hosur(Uzhavar Sandhai ),2025-08-25,2000,2500,2500,25.0
+Jackfruit,Pudukkottai,Gandarvakottai(Uzhavar Sandhai ),2025-08-25,3000,4000,3750,37.5
+Jackfruit,Salem,Athur(Uzhavar Sandhai ),2025-08-25,1800,3500,2750,27.5
+Jackfruit,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,2500,2500,2500,25.0
+Jackfruit,Thanjavur,Kumbakonam (Uzhavar Sandhai ),2025-08-25,3500,4000,3750,37.5
+Jackfruit,Tiruvannamalai,Chengam(Uzhavar Sandhai ),2025-08-25,1600,2000,2000,20.0
+Jackfruit,Vellore,Thirupathur,2025-08-25,3000,3000,3000,30.0
+Jasmine,Erode,Sampath Nagar(Uzhavar Sandhai ),2025-08-25,40000,55000,50000,500.0
+Jasmine,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,75000,75000,75000,750.0
+Jasmine,Kanyakumari,Vadaseri,2025-08-25,40000,60000,52500,525.0
+Jasmine,Krishnagiri,Hosur(Uzhavar Sandhai ),2025-08-25,50000,60000,60000,600.0
+Jasmine,Madurai,Anna nagar(Uzhavar Sandhai ),2025-08-25,55000,55000,55000,550.0
+Jasmine,Namakkal,Rasipuram(Uzhavar Sandhai ),2025-08-25,70000,73000,73000,730.0
+Jasmine,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,55000,80000,65000,650.0
+Jasmine,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,44000,72000,72000,720.0
+Jasmine,Salem,Thammampatti (Uzhavar Sandhai ),2025-08-25,25000,80000,55000,550.0
+Jasmine,Tiruvallur,Perambakkam(Uzhavar Sandhai ),2025-08-25,100000,100000,100000,1000.0
+Jasmine,Tiruvannamalai,Tamarainagar(Uzhavar Sandhai ),2025-08-25,60000,84000,74500,745.0
+Jasmine,Vellore,Gudiyatham(Uzhavar Sandhai ),2025-08-25,30000,70000,55000,550.0
+Jasmine,Villupuram,Tindivanam,2025-08-25,40000,60000,50000,500.0
+Lady's Finger,Ariyalur,Ariyalur(Uzhavar Sandhai),2025-08-25,2600,4200,3700,37.0
+Lady's Finger,Chengalpattu,Pallavaram(Uzhavar Sandhai ),2025-08-25,3000,5000,4000,40.0
+Lady's Finger,Coimbatore,Kurichi(Uzhavar Sandhai ),2025-08-25,3600,5500,5000,50.0
+Lady's Finger,Cuddalore,Chidambaram(Uzhavar Sandhai ),2025-08-25,3000,3000,3000,30.0
+Lady's Finger,Dharmapuri,Harur(Uzhavar Sandhai ),2025-08-25,1600,3000,2000,20.0
+Lady's Finger,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,2600,5000,4000,40.0
+Lady's Finger,Erode,Perundurai(Uzhavar Sandhai ),2025-08-25,3000,4000,3750,37.5
+Lady's Finger,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,3000,3000,3000,30.0
+Lady's Finger,Kanchipuram,Sunguvarchatram(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Lady's Finger,Kanyakumari,Myladi(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Lady's Finger,Karur,Pallapatti (Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Lady's Finger,Krishnagiri,Denkanikottai(Uzhavar Sandhai ),2025-08-25,2200,4000,4000,40.0
+Lady's Finger,Madurai,Palanganatham(Uzhavar Sandhai ),2025-08-25,3000,4600,3600,36.0
+Lady's Finger,Nagapattinam,Sirkali(Uzhavar Sandhai ),2025-08-25,3500,4500,4500,45.0
+Lady's Finger,Namakkal,Rasipuram(Uzhavar Sandhai ),2025-08-25,2500,4000,3550,35.5
+Lady's Finger,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,4000,4800,4500,45.0
+Lady's Finger,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,3200,3200,3200,32.0
+Lady's Finger,Pudukkottai,Karambakkudi(Uzhavar Sandhai ),2025-08-25,3000,4000,3500,35.0
+Lady's Finger,Ramanathapuram,Kamuthi(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Lady's Finger,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,3500,4000,3750,37.5
+Lady's Finger,Salem,Hasthampatti(Uzhavar Sandhai ),2025-08-25,2500,3500,3400,34.0
+Lady's Finger,Sivaganga,Devakottai (Uzhavar Sandhai ),2025-08-25,3200,4000,4000,40.0
+Lady's Finger,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,3000,3500,3250,32.5
+Lady's Finger,Thanjavur,Papanasam(Uzhavar Sandhai ),2025-08-25,4600,4800,4800,48.0
+Lady's Finger,Theni,Chinnamanur(Uzhavar Sandhai ),2025-08-25,2800,3600,3500,35.0
+Lady's Finger,Thoothukudi,Tuticorin(Uzhavar Sandhai ),2025-08-25,2000,3500,3000,30.0
+Lady's Finger,Tiruchirappalli,Manachanallur(Uzhavar Sandhai ),2025-08-25,3500,4600,4600,46.0
+Lady's Finger,Tirunelveli,Ambasamudram(Uzhavar Sandhai ),2025-08-25,2000,2500,2500,25.0
+Lady's Finger,Tirupathur,Natrampalli(Uzhavar Sandhai ),2025-08-25,2000,3000,2500,25.0
+Lady's Finger,Tiruppur,Kangayam(Uzhavar Sandhai ),2025-08-25,3500,5000,5000,50.0
+Lady's Finger,Tiruvallur,Paruthipattu(Uzhavar Sandhai ),2025-08-25,4000,5000,4000,40.0
+Lady's Finger,Tiruvannamalai,Chengam(Uzhavar Sandhai ),2025-08-25,2000,4000,3000,30.0
+Lady's Finger,Tiruvarur,Mannargudi II(Uzhavar Sandhai ),2025-08-25,3600,4000,4000,40.0
+Lady's Finger,Vellore,Kahithapattarai(Uzhavar Sandhai ),2025-08-25,2400,3000,2600,26.0
+Lady's Finger,Villupuram,Ulundurpettai,2025-08-25,3000,4000,3000,30.0
+Lady's Finger,Virudhunagar,Aruppukottai(Uzhavar Sandhai ),2025-08-25,2000,4200,4000,40.0
+Lemon,Ariyalur,Ariyalur(Uzhavar Sandhai),2025-08-25,4500,6000,5500,55.0
+Lemon,Chengalpattu,Jameenrayapettai(Uzhavar Sandhai ),2025-08-25,5000,8000,8000,80.0
+Lemon,Coimbatore,Pollachi(Uzhavar Sandhai ),2025-08-25,4000,16000,7000,70.0
+Lemon,Cuddalore,Cuddalore(Uzhavar Sandhai ),2025-08-25,3000,6000,6000,60.0
+Lemon,Dharmapuri,AJattihalli(Uzhavar Sandhai ),2025-08-25,5800,11000,10000,100.0
+Lemon,Dindigul,Palani(Uzhavar Sandhai ),2025-08-25,4000,16000,6000,60.0
+Lemon,Erode,Sampath Nagar(Uzhavar Sandhai ),2025-08-25,4000,9000,5300,53.0
+Lemon,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Lemon,Kanchipuram,Padappai(Uzhavar Sandhai ),2025-08-25,3500,7000,5500,55.0
+Lemon,Kanyakumari,Vadaseri,2025-08-25,5500,7000,6500,65.0
+Lemon,Karur,Velayuthampalayam(Uzhavar Sandhai ),2025-08-25,3500,8000,7000,70.0
+Lemon,Krishnagiri,Avallapalli(Uzhavar Sandhai ),2025-08-25,4000,6000,6000,60.0
+Lemon,Madurai,Anaiyur(Uzhavar Sandhai ),2025-08-25,2500,14000,5000,50.0
+Lemon,Nagapattinam,Mayiladuthurai(Uzhavar Sandhai ),2025-08-25,3500,6000,4000,40.0
+Lemon,Namakkal,Rasipuram(Uzhavar Sandhai ),2025-08-25,3000,5000,5000,50.0
+Lemon,Nilgiris,Gudalur(Uzhavar Sandhai ),2025-08-25,7000,13000,8000,80.0
+Lemon,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,6000,6000,6000,60.0
+Lemon,Pudukkottai,Karambakkudi(Uzhavar Sandhai ),2025-08-25,2500,5000,5000,50.0
+Lemon,Ramanathapuram,Ramanathapuram(Uzhavar Sandhai ),2025-08-25,6000,12000,7000,70.0
+Lemon,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,8000,10000,9500,95.0
+Lemon,Salem,Ammapet(Uzhavar Sandhai ),2025-08-25,2500,6000,5000,50.0
+Lemon,Sivaganga,Karaikudi(Uzhavar Sandhai ),2025-08-25,4200,14000,5500,55.0
+Lemon,Tenkasi,Sankarankoil(Uzhavar Sandhai ),2025-08-25,4000,6000,4500,45.0
+Lemon,Thanjavur,Kumbakonam (Uzhavar Sandhai ),2025-08-25,4000,5000,4500,45.0
+Lemon,Theni,Periyakulam(Uzhavar Sandhai ),2025-08-25,3000,15000,4800,48.0
+Lemon,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,4500,22000,9150,91.5
+Lemon,Tiruchirappalli,Lalgudi(Uzhavar Sandhai ),2025-08-25,3500,7000,6000,60.0
+Lemon,Tirunelveli,Melapalayam(Uzhavar Sandhai ),2025-08-25,4000,16000,5000,50.0
+Lemon,Tirupathur,Natrampalli(Uzhavar Sandhai ),2025-08-25,4000,10000,7000,70.0
+Lemon,Tiruppur,Dharapuram(Uzhavar Sandhai ),2025-08-25,5000,8000,7000,70.0
+Lemon,Tiruvallur,Naravarikuppam(Uzhavar Sandhai ),2025-08-25,6000,8000,7000,70.0
+Lemon,Tiruvannamalai,Arani(Uzhavar Sandhai ),2025-08-25,3500,10000,8000,80.0
+Lemon,Tiruvarur,Mannargudi I(Uzhavar Sandhai ),2025-08-25,3000,6000,4000,40.0
+Lemon,Vellore,Kahithapattarai(Uzhavar Sandhai ),2025-08-25,4000,8000,5500,55.0
+Lemon,Villupuram,Gingee(Uzhavar Sandhai ),2025-08-25,4000,8000,6000,60.0
+Lemon,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),2025-08-25,4000,20000,5500,55.0
+Mango,Ariyalur,Ariyalur(Uzhavar Sandhai),2025-08-25,8000,9000,8800,88.0
+Mango,Chengalpattu,Madhuranthagam(Uzhavar Sandhai ),2025-08-25,3000,9000,6500,65.0
+Mango,Coimbatore,Singanallur(Uzhavar Sandhai ),2025-08-25,6000,10000,7000,70.0
+Mango,Cuddalore,Chidambaram(Uzhavar Sandhai ),2025-08-25,5000,13000,6000,60.0
+Mango,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,4000,8000,7500,75.0
+Mango,Erode,Sampath Nagar(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Mango,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,5000,9000,5000,50.0
+Mango,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,3500,7000,5500,55.0
+Mango,Kanyakumari,Myladi(Uzhavar Sandhai ),2025-08-25,6500,8000,7500,75.0
+Mango,Karur,Karur(Uzhavar Sandhai ),2025-08-25,5500,8000,7500,75.0
+Mango,Krishnagiri,Hosur(Uzhavar Sandhai ),2025-08-25,5000,7000,6500,65.0
+Mango,Madurai,Chokkikulam(Uzhavar Sandhai ),2025-08-25,6000,11000,10000,100.0
+Mango,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),2025-08-25,3000,7000,7000,70.0
+Mango,Namakkal,Tiruchengode,2025-08-25,3500,6000,5000,50.0
+Mango,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,7000,8000,8000,80.0
+Mango,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,10000,10000,10000,100.0
+Mango,Pudukkottai,Pudukottai(Uzhavar Sandhai ),2025-08-25,12000,15000,15000,150.0
+Mango,Ramanathapuram,Ramanathapuram(Uzhavar Sandhai ),2025-08-25,5000,5500,5500,55.0
+Mango,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,6000,6000,6000,60.0
+Mango,Salem,Athur(Uzhavar Sandhai ),2025-08-25,4000,7000,6000,60.0
+Mango,Sivaganga,Sivagangai (Uzhavar Sandhai ),2025-08-25,6400,10000,8000,80.0
+Mango,Thanjavur,Papanasam(Uzhavar Sandhai ),2025-08-25,5400,15000,7000,70.0
+Mango,Theni,Chinnamanur(Uzhavar Sandhai ),2025-08-25,12000,12000,12000,120.0
+Mango,Thoothukudi,Tuticorin(Uzhavar Sandhai ),2025-08-25,4500,5000,5000,50.0
+Mango,Tiruchirappalli,Manachanallur(Uzhavar Sandhai ),2025-08-25,8000,13000,9000,90.0
+Mango,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),2025-08-25,5000,9500,6000,60.0
+Mango,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,6000,10000,8500,85.0
+Mango,Tiruvannamalai,Chengam(Uzhavar Sandhai ),2025-08-25,2000,16000,6000,60.0
+Mango,Tiruvarur,Muthupettai(Uzhavar Sandhai ),2025-08-25,3000,12000,7000,70.0
+Mango,Vellore,Thirupathur,2025-08-25,7000,9000,7600,76.0
+Mango,Villupuram,Tindivanam,2025-08-25,5000,8000,7000,70.0
+Mango,Virudhunagar,Srivilliputhur(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Marigold,Chengalpattu,Guduvancheri(Uzhavar Sandhai ),2025-08-25,15000,20000,19000,190.0
+Marigold,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,16500,17000,17000,170.0
+Marigold,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,30000,30000,30000,300.0
+Marigold,Madurai,Anna nagar(Uzhavar Sandhai ),2025-08-25,20000,20000,20000,200.0
+Marigold,Namakkal,Rasipuram(Uzhavar Sandhai ),2025-08-25,22000,26000,26000,260.0
+Marigold,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,10000,14000,12500,125.0
+Marigold,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,48000,48000,48000,480.0
+Marigold,Salem,Ammapet(Uzhavar Sandhai ),2025-08-25,10300,32000,18000,180.0
+Marigold,Thanjavur,Thanjavur(Uzhavar Sandhai ),2025-08-25,20000,30000,30000,300.0
+Marigold,Tiruvallur,Perambakkam(Uzhavar Sandhai ),2025-08-25,26000,26000,26000,260.0
+Marigold,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,30000,40000,37500,375.0
+Marigold,Vellore,Gudiyatham(Uzhavar Sandhai ),2025-08-25,15000,30000,17000,170.0
+Marigold,Villupuram,Tindivanam,2025-08-25,30000,30000,30000,300.0
+Muskmelon,Chengalpattu,Jameenrayapettai(Uzhavar Sandhai ),2025-08-25,3000,3500,3500,35.0
+Muskmelon,Coimbatore,RSPuram(Uzhavar Sandhai ),2025-08-25,3000,3800,3700,37.0
+Muskmelon,Krishnagiri,Hosur(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Muskmelon,Madurai,Anna nagar(Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Muskmelon,Namakkal,Namakkal(Uzhavar Sandhai ),2025-08-25,3000,4000,3750,37.5
+Muskmelon,Theni,Theni(Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Muskmelon,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Onion,Ariyalur,Ariyalur(Uzhavar Sandhai),2025-08-25,3000,3600,3550,35.5
+Onion,Chengalpattu,Nanganallur(Uzhavar Sandhai ),2025-08-25,2000,3500,3000,30.0
+Onion,Coimbatore,Kurichi(Uzhavar Sandhai ),2025-08-25,2000,3200,2800,28.0
+Onion,Cuddalore,Panruti(Uzhavar Sandhai ),2025-08-25,2500,3500,3100,31.0
+Onion,Dharmapuri,Pennagaram(Uzhavar Sandhai ),2025-08-25,2800,3400,3200,32.0
+Onion,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,2400,3400,3300,33.0
+Onion,Erode,Gobichettipalayam(Uzhavar Sandhai ),2025-08-25,2500,3400,3200,32.0
+Onion,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Onion,Kanchipuram,Padappai(Uzhavar Sandhai ),2025-08-25,2000,4000,3000,30.0
+Onion,Kanyakumari,Myladi(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Onion,Karur,Kulithalai(Uzhavar Sandhai ),2025-08-25,2400,3000,3000,30.0
+Onion,Krishnagiri,Kaveripattinam(Uzhavar Sandhai ),2025-08-25,2400,3500,3000,30.0
+Onion,Madurai,Usilampatty,2025-08-25,2800,3600,3200,32.0
+Onion,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),2025-08-25,2000,3000,3000,30.0
+Onion,Namakkal,Kumarapalayam(Uzhavar Sandhai ),2025-08-25,2000,3600,3500,35.0
+Onion,Nilgiris,Coonoor(Uzhavar Sandhai ),2025-08-25,2800,3200,3200,32.0
+Onion,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,3500,3500,3500,35.0
+Onion,Pudukkottai,Gandarvakottai(Uzhavar Sandhai ),2025-08-25,2500,3500,3000,30.0
+Onion,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,2800,3500,3250,32.5
+Onion,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,2800,3000,3000,30.0
+Onion,Salem,Attayampatti(Uzhavar Sandhai ),2025-08-25,2500,3600,3400,34.0
+Onion,Sivaganga,Tirupatthur(Uzhavar Sandhai ),2025-08-25,3000,3600,3500,35.0
+Onion,Tenkasi,Sankarankoil(Uzhavar Sandhai ),2025-08-25,2500,3500,3250,32.5
+Onion,Thanjavur,Papanasam(Uzhavar Sandhai ),2025-08-25,3000,3800,3600,36.0
+Onion,Theni,Theni(Uzhavar Sandhai ),2025-08-25,2500,3200,3000,30.0
+Onion,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Onion,Tiruchirappalli,Musiri(Uzhavar Sandhai ),2025-08-25,3000,3600,3600,36.0
+Onion,Tirunelveli,Melapalayam(Uzhavar Sandhai ),2025-08-25,2300,4200,2800,28.0
+Onion,Tirupathur,Natrampalli(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Onion,Tiruppur,Tiruppur (South) (Uzhavar Sandhai ),2025-08-25,2000,3000,2800,28.0
+Onion,Tiruvallur,Perambakkam(Uzhavar Sandhai ),2025-08-25,3000,3500,3500,35.0
+Onion,Tiruvannamalai,Chengam(Uzhavar Sandhai ),2025-08-25,2200,3500,3000,30.0
+Onion,Tiruvarur,Needamangalam(Uzhavar Sandhai ),2025-08-25,2600,3800,3500,35.0
+Onion,Vellore,Thirupathur,2025-08-25,2200,3000,2800,28.0
+Onion,Villupuram,Tindivanam,2025-08-25,2500,3000,3000,30.0
+Onion,Virudhunagar,Sivakasi(Uzhavar Sandhai ),2025-08-25,2500,3500,3050,30.5
+Orange,Chengalpattu,Jameenrayapettai(Uzhavar Sandhai ),2025-08-25,11000,12000,12000,120.0
+Orange,Coimbatore,RSPuram(Uzhavar Sandhai ),2025-08-25,7000,11000,11000,110.0
+Orange,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,7000,8000,8000,80.0
+Orange,Krishnagiri,Hosur(Uzhavar Sandhai ),2025-08-25,10000,12000,12000,120.0
+Orange,Madurai,Anaiyur(Uzhavar Sandhai ),2025-08-25,14000,17000,16000,160.0
+Orange,Namakkal,Tiruchengode,2025-08-25,5000,6000,6000,60.0
+Orange,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,9000,10000,10000,100.0
+Orange,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Orange,Salem,Ammapet(Uzhavar Sandhai ),2025-08-25,4700,24000,14500,145.0
+Orange,Theni,Theni(Uzhavar Sandhai ),2025-08-25,12000,26000,26000,260.0
+Orange,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,10000,12000,12000,120.0
+Orange,Tiruvarur,Mannargudi I(Uzhavar Sandhai ),2025-08-25,10000,23000,23000,230.0
+Orange,Vellore,Vellore,2025-08-25,12000,12000,12000,120.0
+Papaya,Chengalpattu,Jameenrayapettai(Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Papaya,Coimbatore,RSPuram(Uzhavar Sandhai ),2025-08-25,2500,3500,3400,34.0
+Papaya,Cuddalore,Cuddalore(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Papaya,Dharmapuri,AJattihalli(Uzhavar Sandhai ),2025-08-25,1800,3000,2800,28.0
+Papaya,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,2000,3500,3000,30.0
+Papaya,Erode,Gobichettipalayam(Uzhavar Sandhai ),2025-08-25,1600,3500,2200,22.0
+Papaya,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,2000,2000,2000,20.0
+Papaya,Kanchipuram,Padappai(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Papaya,Kanyakumari,Vadaseri,2025-08-25,3500,4000,4000,40.0
+Papaya,Karur,Karur(Uzhavar Sandhai ),2025-08-25,2500,3500,3000,30.0
+Papaya,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),2025-08-25,2200,3000,3000,30.0
+Papaya,Madurai,Anna nagar(Uzhavar Sandhai ),2025-08-25,3000,4000,3600,36.0
+Papaya,Nagapattinam,Sirkali(Uzhavar Sandhai ),2025-08-25,2500,3500,3250,32.5
+Papaya,Namakkal,Kumarapalayam(Uzhavar Sandhai ),2025-08-25,2200,3000,3000,30.0
+Papaya,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Papaya,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Papaya,Pudukkottai,Aranthangi(Uzhavar Sandhai ),2025-08-25,2500,3500,3000,30.0
+Papaya,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Papaya,Salem,Attayampatti(Uzhavar Sandhai ),2025-08-25,2500,4000,3250,32.5
+Papaya,Sivaganga,Singampunari(Uzhavar Sandhai ),2025-08-25,3200,4000,3800,38.0
+Papaya,Tenkasi,Sankarankoil(Uzhavar Sandhai ),2025-08-25,3000,3000,3000,30.0
+Papaya,Thanjavur,Kumbakonam (Uzhavar Sandhai ),2025-08-25,3000,5000,4000,40.0
+Papaya,Theni,Kambam(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Papaya,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Papaya,Tiruchirappalli,Manapparai(Uzhavar Sandhai ),2025-08-25,2500,3500,3000,30.0
+Papaya,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Papaya,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,2000,3000,3000,30.0
+Papaya,Tiruppur,Dharapuram(Uzhavar Sandhai ),2025-08-25,1500,3000,3000,30.0
+Papaya,Tiruvannamalai,Vandavasi(Uzhavar Sandhai ),2025-08-25,2500,4000,4000,40.0
+Papaya,Tiruvarur,Tiruthuraipoondi(Uzhavar Sandhai ),2025-08-25,3500,3500,3500,35.0
+Papaya,Vellore,Kahithapattarai(Uzhavar Sandhai ),2025-08-25,2500,3500,3000,30.0
+Papaya,Villupuram,Tindivanam,2025-08-25,2000,4000,4000,40.0
+Papaya,Virudhunagar,Sivakasi(Uzhavar Sandhai ),2025-08-25,2500,3500,3000,30.0
+Pear,Coimbatore,RSPuram(Uzhavar Sandhai ),2025-08-25,15000,16000,16000,160.0
+Pear,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,7600,8000,8000,80.0
+Pear,Erode,Sampath Nagar(Uzhavar Sandhai ),2025-08-25,9000,10000,10000,100.0
+Pear,Salem,Hasthampatti(Uzhavar Sandhai ),2025-08-25,10000,12000,12000,120.0
+Pineapple,Coimbatore,RSPuram(Uzhavar Sandhai ),2025-08-25,3600,5000,4500,45.0
+Pineapple,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Pineapple,Kanyakumari,Myladi(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Pineapple,Krishnagiri,Hosur(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Pineapple,Madurai,Anna nagar(Uzhavar Sandhai ),2025-08-25,6000,7500,7250,72.5
+Pineapple,Namakkal,Rasipuram(Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Pineapple,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,6500,7000,7000,70.0
+Pineapple,Thanjavur,Thanjavur(Uzhavar Sandhai ),2025-08-25,10000,10000,10000,100.0
+Pineapple,Theni,Theni(Uzhavar Sandhai ),2025-08-25,8000,8000,8000,80.0
+Pineapple,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Pineapple,Tiruvarur,Mannargudi I(Uzhavar Sandhai ),2025-08-25,6000,7000,6500,65.0
+Pineapple,Vellore,Vellore,2025-08-25,5000,5000,5000,50.0
+Pomegranate,Chengalpattu,Guduvancheri(Uzhavar Sandhai ),2025-08-25,10000,17000,15000,150.0
+Pomegranate,Coimbatore,Mettupalayam(Uzhavar Sandhai ),2025-08-25,10000,20000,20000,200.0
+Pomegranate,Erode,Sampath Nagar(Uzhavar Sandhai ),2025-08-25,20000,21000,21000,210.0
+Pomegranate,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,14000,15000,15000,150.0
+Pomegranate,Krishnagiri,Hosur(Uzhavar Sandhai ),2025-08-25,15000,20000,20000,200.0
+Pomegranate,Madurai,Chokkikulam(Uzhavar Sandhai ),2025-08-25,18000,24000,24000,240.0
+Pomegranate,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,17000,18000,18000,180.0
+Pomegranate,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,18000,22000,22000,220.0
+Pomegranate,Pudukkottai,Pudukottai(Uzhavar Sandhai ),2025-08-25,12000,15000,15000,150.0
+Pomegranate,Salem,Ammapet(Uzhavar Sandhai ),2025-08-25,12000,18000,14000,140.0
+Pomegranate,Thanjavur,Thanjavur(Uzhavar Sandhai ),2025-08-25,18000,18000,18000,180.0
+Pomegranate,Theni,Theni(Uzhavar Sandhai ),2025-08-25,14000,26000,26000,260.0
+Pomegranate,Thoothukudi,Tuticorin(Uzhavar Sandhai ),2025-08-25,17000,18000,18000,180.0
+Pomegranate,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),2025-08-25,18000,20000,20000,200.0
+Pomegranate,Tiruvallur,Paruthipattu(Uzhavar Sandhai ),2025-08-25,20000,20000,20000,200.0
+Pomegranate,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,13000,15000,15000,150.0
+Pomegranate,Tiruvarur,Mannargudi I(Uzhavar Sandhai ),2025-08-25,14000,20000,20000,200.0
+Pomegranate,Vellore,Kahithapattarai(Uzhavar Sandhai ),2025-08-25,14000,20000,16000,160.0
+Potato,Ariyalur,Ariyalur(Uzhavar Sandhai),2025-08-25,3500,4200,4200,42.0
+Potato,Chengalpattu,Chengalpet(Uzhavar Sandhai ),2025-08-25,2800,3600,3400,34.0
+Potato,Coimbatore,Udumalpet,2025-08-25,3500,5000,4800,48.0
+Potato,Cuddalore,Cuddalore(Uzhavar Sandhai ),2025-08-25,4000,5000,4100,41.0
+Potato,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,2800,3500,3250,32.5
+Potato,Dindigul,Chinnalapatti(Uzhavar Sandhai ),2025-08-25,3400,4000,4000,40.0
+Potato,Erode,Thalavadi(Uzhavar Sandhai ),2025-08-25,3000,4500,4000,40.0
+Potato,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Potato,Kanchipuram,Kancheepuram(Uzhavar Sandhai ),2025-08-25,2500,3500,3500,35.0
+Potato,Kanyakumari,Myladi(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Potato,Karur,Velayuthampalayam(Uzhavar Sandhai ),2025-08-25,5200,6000,6000,60.0
+Potato,Krishnagiri,Avallapalli(Uzhavar Sandhai ),2025-08-25,2400,5000,3000,30.0
+Potato,Madurai,Anaiyur(Uzhavar Sandhai ),2025-08-25,3000,5500,5500,55.0
+Potato,Nagapattinam,Mayiladuthurai(Uzhavar Sandhai ),2025-08-25,3600,4000,4000,40.0
+Potato,Pudukkottai,Gandarvakottai(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Potato,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,3000,3000,3000,30.0
+Potato,Salem,Ammapet(Uzhavar Sandhai ),2025-08-25,3200,6400,4000,40.0
+Potato,Sivaganga,Sivagangai (Uzhavar Sandhai ),2025-08-25,5600,5600,5600,56.0
+Potato,Thanjavur,Papanasam(Uzhavar Sandhai ),2025-08-25,3500,3600,3600,36.0
+Potato,Theni,Bodinayakanur(Uzhavar Sandhai ),2025-08-25,2800,3000,3000,30.0
+Potato,Thoothukudi,Tuticorin(Uzhavar Sandhai ),2025-08-25,3000,3500,3500,35.0
+Potato,Tiruchirappalli,Musiri(Uzhavar Sandhai ),2025-08-25,3000,3500,3500,35.0
+Potato,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,3000,4500,3750,37.5
+Potato,Tiruppur,Dharapuram(Uzhavar Sandhai ),2025-08-25,3000,3500,3500,35.0
+Potato,Tiruvallur,Ambattur(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Potato,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Potato,Tiruvarur,Muthupettai(Uzhavar Sandhai ),2025-08-25,3500,3500,3500,35.0
+Potato,Vellore,Thirupathur,2025-08-25,2500,3600,3500,35.0
+Potato,Villupuram,Tindivanam,2025-08-25,3000,4500,4500,45.0
+Potato,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),2025-08-25,2700,6000,3500,35.0
+Pumpkin,Ariyalur,Ariyalur(Uzhavar Sandhai),2025-08-25,1600,2400,2200,22.0
+Pumpkin,Chengalpattu,Guduvancheri(Uzhavar Sandhai ),2025-08-25,1500,10000,2000,20.0
+Pumpkin,Coimbatore,Singanallur(Uzhavar Sandhai ),2025-08-25,2000,3000,2800,28.0
+Pumpkin,Cuddalore,Panruti(Uzhavar Sandhai ),2025-08-25,2000,2500,2500,25.0
+Pumpkin,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,1200,1600,1500,15.0
+Pumpkin,Dindigul,Chinnalapatti(Uzhavar Sandhai ),2025-08-25,1500,3000,2000,20.0
+Pumpkin,Erode,Sampath Nagar(Uzhavar Sandhai ),2025-08-25,1800,2500,2200,22.0
+Pumpkin,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,2500,2500,2500,25.0
+Pumpkin,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,3000,3500,3500,35.0
+Pumpkin,Kanyakumari,Vadaseri,2025-08-25,2500,2800,2800,28.0
+Pumpkin,Karur,Karur(Uzhavar Sandhai ),2025-08-25,1500,3000,2750,27.5
+Pumpkin,Krishnagiri,Kaveripattinam(Uzhavar Sandhai ),2025-08-25,2000,2500,2400,24.0
+Pumpkin,Madurai,Thirumangalam(Uzhavar Sandhai ),2025-08-25,1800,2500,2400,24.0
+Pumpkin,Nagapattinam,Mayiladuthurai(Uzhavar Sandhai ),2025-08-25,1500,2500,2000,20.0
+Pumpkin,Namakkal,Rasipuram(Uzhavar Sandhai ),2025-08-25,1700,3000,2500,25.0
+Pumpkin,Nilgiris,Coonoor(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Pumpkin,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,1500,2000,2000,20.0
+Pumpkin,Pudukkottai,Viralimalai(Uzhavar Sandhai ),2025-08-25,800,2000,1000,10.0
+Pumpkin,Ramanathapuram,Ramanathapuram(Uzhavar Sandhai ),2025-08-25,2000,2400,2300,23.0
+Pumpkin,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,2500,2500,2500,25.0
+Pumpkin,Salem,Attayampatti(Uzhavar Sandhai ),2025-08-25,1500,3000,2500,25.0
+Pumpkin,Sivaganga,Singampunari(Uzhavar Sandhai ),2025-08-25,2000,2800,2600,26.0
+Pumpkin,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,2000,2000,2000,20.0
+Pumpkin,Thanjavur,Pattukottai(Uzhavar Sandhai ),2025-08-25,2000,2800,2000,20.0
+Pumpkin,Theni,Andipatti(Uzhavar Sandhai ),2025-08-25,2000,2600,2500,25.0
+Pumpkin,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,1500,3500,2750,27.5
+Pumpkin,Tiruchirappalli,Manapparai(Uzhavar Sandhai ),2025-08-25,1500,2500,2400,24.0
+Pumpkin,Tirunelveli,Ambasamudram(Uzhavar Sandhai ),2025-08-25,2000,2400,2400,24.0
+Pumpkin,Tirupathur,Natrampalli(Uzhavar Sandhai ),2025-08-25,3000,5000,4000,40.0
+Pumpkin,Tiruppur,Kangayam(Uzhavar Sandhai ),2025-08-25,1200,2000,1800,18.0
+Pumpkin,Tiruvannamalai,Cheyyar(Uzhavar Sandhai ),2025-08-25,1600,3000,3000,30.0
+Pumpkin,Tiruvarur,Muthupettai(Uzhavar Sandhai ),2025-08-25,1800,3000,2200,22.0
+Pumpkin,Vellore,Gudiyatham(Uzhavar Sandhai ),2025-08-25,2000,2500,2500,25.0
+Pumpkin,Villupuram,Gingee(Uzhavar Sandhai ),2025-08-25,2000,3000,2500,25.0
+Pumpkin,Virudhunagar,Thalavaipuram(Uzhavar Sandhai ),2025-08-25,1500,3000,2500,25.0
+Radish,Ariyalur,Ariyalur(Uzhavar Sandhai),2025-08-25,2000,3000,2700,27.0
+Radish,Chengalpattu,Jameenrayapettai(Uzhavar Sandhai ),2025-08-25,1800,5000,3500,35.0
+Radish,Coimbatore,Sulur(Uzhavar Sandhai ),2025-08-25,2000,3500,3000,30.0
+Radish,Cuddalore,Chidambaram(Uzhavar Sandhai ),2025-08-25,2500,3000,2500,25.0
+Radish,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,800,2600,1000,10.0
+Radish,Dindigul,Chinnalapatti(Uzhavar Sandhai ),2025-08-25,2000,2800,2700,27.0
+Radish,Erode,Sampath Nagar(Uzhavar Sandhai ),2025-08-25,2000,3000,2400,24.0
+Radish,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,3000,3000,3000,30.0
+Radish,Kanchipuram,Sunguvarchatram(Uzhavar Sandhai ),2025-08-25,2000,3000,2750,27.5
+Radish,Kanyakumari,Vadaseri,2025-08-25,3500,4000,4000,40.0
+Radish,Karur,Kulithalai(Uzhavar Sandhai ),2025-08-25,2000,3000,3000,30.0
+Radish,Krishnagiri,Kaveripattinam(Uzhavar Sandhai ),2025-08-25,1000,3000,2000,20.0
+Radish,Madurai,Anaiyur(Uzhavar Sandhai ),2025-08-25,2000,3000,2400,24.0
+Radish,Nagapattinam,Mayiladuthurai(Uzhavar Sandhai ),2025-08-25,3000,3000,3000,30.0
+Radish,Namakkal,Tiruchengode,2025-08-25,2000,4000,3000,30.0
+Radish,Nilgiris,Gudalur(Uzhavar Sandhai ),2025-08-25,2500,3500,3000,30.0
+Radish,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,2000,2800,2800,28.0
+Radish,Pudukkottai,Pudukottai(Uzhavar Sandhai ),2025-08-25,2500,3500,3250,32.5
+Radish,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Radish,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,2500,3000,2750,27.5
+Radish,Salem,Attayampatti(Uzhavar Sandhai ),2025-08-25,1500,2400,2000,20.0
+Radish,Sivaganga,Devakottai (Uzhavar Sandhai ),2025-08-25,2200,2800,2600,26.0
+Radish,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,3500,4000,3750,37.5
+Radish,Thanjavur,Papanasam(Uzhavar Sandhai ),2025-08-25,2400,3500,2650,26.5
+Radish,Theni,Kambam(Uzhavar Sandhai ),2025-08-25,2000,2300,2200,22.0
+Radish,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,2500,3500,3250,32.5
+Radish,Tiruchirappalli,Lalgudi(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Radish,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Radish,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,1500,2000,2000,20.0
+Radish,Tiruppur,Tiruppur (South) (Uzhavar Sandhai ),2025-08-25,2000,4000,3000,30.0
+Radish,Tiruvallur,Paruthipattu(Uzhavar Sandhai ),2025-08-25,3000,3500,3500,35.0
+Radish,Tiruvannamalai,Arani(Uzhavar Sandhai ),2025-08-25,1000,3000,2000,20.0
+Radish,Tiruvarur,Needamangalam(Uzhavar Sandhai ),2025-08-25,2400,3000,2800,28.0
+Radish,Vellore,Gudiyatham(Uzhavar Sandhai ),2025-08-25,2000,2500,2000,20.0
+Radish,Villupuram,Ulundurpettai,2025-08-25,3000,3000,3000,30.0
+Radish,Virudhunagar,Sivakasi(Uzhavar Sandhai ),2025-08-25,1800,3500,3500,35.0
+Raw Banana,Ariyalur,Ariyalur(Uzhavar Sandhai),2025-08-25,3000,4000,3700,37.0
+Raw Banana,Chengalpattu,Chengalpet(Uzhavar Sandhai ),2025-08-25,1500,4000,3500,35.0
+Raw Banana,Coimbatore,Sulur(Uzhavar Sandhai ),2025-08-25,3000,5000,4000,40.0
+Raw Banana,Cuddalore,Panruti(Uzhavar Sandhai ),2025-08-25,2500,4000,3500,35.0
+Raw Banana,Dharmapuri,AJattihalli(Uzhavar Sandhai ),2025-08-25,2300,3500,3000,30.0
+Raw Banana,Dindigul,Chinnalapatti(Uzhavar Sandhai ),2025-08-25,1500,3000,2700,27.0
+Raw Banana,Erode,Thalavadi(Uzhavar Sandhai ),2025-08-25,2000,3500,3450,34.5
+Raw Banana,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,3000,3000,3000,30.0
+Raw Banana,Kanchipuram,Padappai(Uzhavar Sandhai ),2025-08-25,1500,3500,3000,30.0
+Raw Banana,Kanyakumari,Myladi(Uzhavar Sandhai ),2025-08-25,4500,5000,5000,50.0
+Raw Banana,Karur,Kulithalai(Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Raw Banana,Krishnagiri,Avallapalli(Uzhavar Sandhai ),2025-08-25,2000,5000,4000,40.0
+Raw Banana,Madurai,Usilampatty,2025-08-25,1500,3000,2300,23.0
+Raw Banana,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),2025-08-25,2500,3500,3000,30.0
+Raw Banana,Namakkal,Rasipuram(Uzhavar Sandhai ),2025-08-25,2500,3600,3500,35.0
+Raw Banana,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,3500,4500,4500,45.0
+Raw Banana,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Raw Banana,Pudukkottai,Alangudi(Uzhavar Sandhai ),2025-08-25,2400,3500,3000,30.0
+Raw Banana,Ramanathapuram,Ramanathapuram(Uzhavar Sandhai ),2025-08-25,2500,3200,3100,31.0
+Raw Banana,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,4000,6000,5500,55.0
+Raw Banana,Salem,Ammapet(Uzhavar Sandhai ),2025-08-25,1000,3000,2400,24.0
+Raw Banana,Sivaganga,Devakottai (Uzhavar Sandhai ),2025-08-25,2500,4000,3000,30.0
+Raw Banana,Tenkasi,Sankarankoil(Uzhavar Sandhai ),2025-08-25,2000,3000,2750,27.5
+Raw Banana,Thanjavur,Kumbakonam (Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Raw Banana,Theni,Chinnamanur(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Raw Banana,Thoothukudi,Tuticorin(Uzhavar Sandhai ),2025-08-25,2000,4000,3250,32.5
+Raw Banana,Tiruchirappalli,Lalgudi(Uzhavar Sandhai ),2025-08-25,2000,3000,3000,30.0
+Raw Banana,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),2025-08-25,2000,2500,2500,25.0
+Raw Banana,Tirupathur,Natrampalli(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Raw Banana,Tiruppur,Dharapuram(Uzhavar Sandhai ),2025-08-25,2500,3600,3200,32.0
+Raw Banana,Tiruvallur,Ambattur(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Raw Banana,Tiruvannamalai,Arani(Uzhavar Sandhai ),2025-08-25,1000,4000,2000,20.0
+Raw Banana,Tiruvarur,Mannargudi I(Uzhavar Sandhai ),2025-08-25,2500,3600,3400,34.0
+Raw Banana,Vellore,Kahithapattarai(Uzhavar Sandhai ),2025-08-25,2400,3500,3000,30.0
+Raw Banana,Villupuram,Ulundurpettai,2025-08-25,3000,5000,4000,40.0
+Raw Banana,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),2025-08-25,2400,3600,3500,35.0
+Ridge Gourd,Chengalpattu,Chengalpet(Uzhavar Sandhai ),2025-08-25,2500,5000,4000,40.0
+Ridge Gourd,Coimbatore,Mettupalayam(Uzhavar Sandhai ),2025-08-25,3600,5400,4500,45.0
+Ridge Gourd,Cuddalore,Viruthachalam(Uzhavar Sandhai ),2025-08-25,5000,7000,7000,70.0
+Ridge Gourd,Dharmapuri,AJattihalli(Uzhavar Sandhai ),2025-08-25,2000,3600,2400,24.0
+Ridge Gourd,Dindigul,Chinnalapatti(Uzhavar Sandhai ),2025-08-25,3000,5000,5000,50.0
+Ridge Gourd,Erode,Sathiyamagalam(Uzhavar Sandhai ),2025-08-25,2800,5000,3800,38.0
+Ridge Gourd,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Ridge Gourd,Kanchipuram,Kancheepuram(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Ridge Gourd,Karur,Pallapatti (Uzhavar Sandhai ),2025-08-25,3500,5000,5000,50.0
+Ridge Gourd,Krishnagiri,Denkanikottai(Uzhavar Sandhai ),2025-08-25,2000,5000,4000,40.0
+Ridge Gourd,Madurai,Palanganatham(Uzhavar Sandhai ),2025-08-25,4000,5600,5000,50.0
+Ridge Gourd,Nagapattinam,Mayiladuthurai(Uzhavar Sandhai ),2025-08-25,3500,6000,5000,50.0
+Ridge Gourd,Namakkal,Mohanur(Uzhavar Sandhai ),2025-08-25,2800,5000,4250,42.5
+Ridge Gourd,Nilgiris,Gudalur(Uzhavar Sandhai ),2025-08-25,4000,4600,4500,45.0
+Ridge Gourd,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Ridge Gourd,Pudukkottai,Pudukottai(Uzhavar Sandhai ),2025-08-25,3500,5500,5000,50.0
+Ridge Gourd,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,5500,6000,6000,60.0
+Ridge Gourd,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,4000,5000,4500,45.0
+Ridge Gourd,Salem,Hasthampatti(Uzhavar Sandhai ),2025-08-25,2500,3600,3500,35.0
+Ridge Gourd,Sivaganga,Devakottai (Uzhavar Sandhai ),2025-08-25,4000,5500,5000,50.0
+Ridge Gourd,Tenkasi,Sankarankoil(Uzhavar Sandhai ),2025-08-25,3000,5000,4000,40.0
+Ridge Gourd,Thanjavur,Pattukottai(Uzhavar Sandhai ),2025-08-25,4400,5000,4800,48.0
+Ridge Gourd,Theni,Chinnamanur(Uzhavar Sandhai ),2025-08-25,3000,3600,3500,35.0
+Ridge Gourd,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,3500,6000,5000,50.0
+Ridge Gourd,Tiruchirappalli,Musiri(Uzhavar Sandhai ),2025-08-25,4000,5600,5000,50.0
+Ridge Gourd,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Ridge Gourd,Tirupathur,Natrampalli(Uzhavar Sandhai ),2025-08-25,2500,4000,3500,35.0
+Ridge Gourd,Tiruppur,Tiruppur (North) (Uzhavar Sandhai ),2025-08-25,3000,5000,4000,40.0
+Ridge Gourd,Tiruvallur,Naravarikuppam(Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Ridge Gourd,Tiruvannamalai,Polur(Uzhavar Sandhai ),2025-08-25,3000,5000,3600,36.0
+Ridge Gourd,Tiruvarur,Tiruthuraipoondi(Uzhavar Sandhai ),2025-08-25,4000,4400,4000,40.0
+Ridge Gourd,Vellore,Thirupathur,2025-08-25,3500,4000,4000,40.0
+Ridge Gourd,Villupuram,Tindivanam,2025-08-25,4000,5000,5000,50.0
+Ridge Gourd,Virudhunagar,Aruppukottai(Uzhavar Sandhai ),2025-08-25,4000,6000,5000,50.0
+Rose,Chengalpattu,Jameenrayapettai(Uzhavar Sandhai ),2025-08-25,10000,15000,13500,135.0
+Rose,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,30000,30000,30000,300.0
+Rose,Krishnagiri,Hosur(Uzhavar Sandhai ),2025-08-25,10000,16000,14000,140.0
+Rose,Madurai,Anna nagar(Uzhavar Sandhai ),2025-08-25,9000,9000,9000,90.0
+Rose,Namakkal,Rasipuram(Uzhavar Sandhai ),2025-08-25,18000,20000,20000,200.0
+Rose,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,24000,26000,26000,260.0
+Rose,Salem,Ammapet(Uzhavar Sandhai ),2025-08-25,8500,26000,12000,120.0
+Rose,Thanjavur,Thanjavur(Uzhavar Sandhai ),2025-08-25,16000,28000,28000,280.0
+Rose,Tiruvallur,Perambakkam(Uzhavar Sandhai ),2025-08-25,20000,20000,20000,200.0
+Rose,Tiruvannamalai,Tamarainagar(Uzhavar Sandhai ),2025-08-25,12000,20000,16000,160.0
+Rose,Vellore,Kahithapattarai(Uzhavar Sandhai ),2025-08-25,13000,16000,14000,140.0
+Rose,Villupuram,Tindivanam,2025-08-25,25000,25000,25000,250.0
+Sapota,Coimbatore,Pollachi(Uzhavar Sandhai ),2025-08-25,4000,6000,5000,50.0
+Sapota,Cuddalore,Panruti(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Sapota,Dharmapuri,Palacode(Uzhavar Sandhai ),2025-08-25,3600,4000,4000,40.0
+Sapota,Erode,Gobichettipalayam(Uzhavar Sandhai ),2025-08-25,3000,5000,4000,40.0
+Sapota,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Sapota,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Sapota,Karur,Kulithalai(Uzhavar Sandhai ),2025-08-25,3500,5000,4000,40.0
+Sapota,Madurai,Melur(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Sapota,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),2025-08-25,4500,4500,4500,45.0
+Sapota,Namakkal,Tiruchengode,2025-08-25,3000,4000,4000,40.0
+Sapota,Salem,Ammapet(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Sapota,Sivaganga,Sivagangai (Uzhavar Sandhai ),2025-08-25,5000,6500,6000,60.0
+Sapota,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Sapota,Thanjavur,Thanjavur(Uzhavar Sandhai ),2025-08-25,6000,6000,6000,60.0
+Sapota,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Sapota,Tiruchirappalli,Manapparai(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Sapota,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),2025-08-25,4500,6000,5500,55.0
+Sapota,Tiruppur,Dharapuram(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Sapota,Tiruvarur,Mannargudi I(Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Sapota,Vellore,Vellore,2025-08-25,4000,4000,4000,40.0
+Sapota,Virudhunagar,Srivilliputhur(Uzhavar Sandhai ),2025-08-25,2500,5000,4000,40.0
+Small Onion,Ariyalur,Jeyankondam (Uzhavar Sandhai ),2025-08-25,4000,5000,4500,45.0
+Small Onion,Chengalpattu,Jameenrayapettai(Uzhavar Sandhai ),2025-08-25,2500,6000,5000,50.0
+Small Onion,Coimbatore,Kurichi(Uzhavar Sandhai ),2025-08-25,3200,4500,3800,38.0
+Small Onion,Cuddalore,Panruti(Uzhavar Sandhai ),2025-08-25,4000,6000,6000,60.0
+Small Onion,Dharmapuri,Palacode(Uzhavar Sandhai ),2025-08-25,2500,4000,3000,30.0
+Small Onion,Dindigul,Vedasanthur(Uzhavar Sandhai ),2025-08-25,2000,4000,4000,40.0
+Small Onion,Erode,Sampath Nagar(Uzhavar Sandhai ),2025-08-25,2500,4400,4000,40.0
+Small Onion,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Small Onion,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,4000,6000,5000,50.0
+Small Onion,Kanyakumari,Vadaseri,2025-08-25,4500,5000,5000,50.0
+Small Onion,Karur,Kulithalai(Uzhavar Sandhai ),2025-08-25,3200,4000,4000,40.0
+Small Onion,Krishnagiri,Hosur(Uzhavar Sandhai ),2025-08-25,3500,5500,5500,55.0
+Small Onion,Madurai,Usilampatty,2025-08-25,3000,5000,4500,45.0
+Small Onion,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),2025-08-25,4500,6000,6000,60.0
+Small Onion,Namakkal,Tiruchengode,2025-08-25,3000,5000,3500,35.0
+Small Onion,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,3600,4500,4000,40.0
+Small Onion,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,2500,4000,4000,40.0
+Small Onion,Pudukkottai,Alangudi(Uzhavar Sandhai ),2025-08-25,3300,4500,4000,40.0
+Small Onion,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,4500,5000,5000,50.0
+Small Onion,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,5000,6000,5500,55.0
+Small Onion,Salem,Athur(Uzhavar Sandhai ),2025-08-25,1500,6000,3500,35.0
+Small Onion,Sivaganga,Sivagangai (Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Small Onion,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Small Onion,Thanjavur,Pattukottai(Uzhavar Sandhai ),2025-08-25,3600,6000,5500,55.0
+Small Onion,Theni,Andipatti(Uzhavar Sandhai ),2025-08-25,3000,3700,3500,35.0
+Small Onion,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,3500,5000,4500,45.0
+Small Onion,Tiruchirappalli,Manachanallur(Uzhavar Sandhai ),2025-08-25,3000,5000,5000,50.0
+Small Onion,Tirunelveli,Ambasamudram(Uzhavar Sandhai ),2025-08-25,3500,4200,4200,42.0
+Small Onion,Tirupathur,Natrampalli(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Small Onion,Tiruppur,Palladam(Uzhavar Sandhai ),2025-08-25,3000,4800,4500,45.0
+Small Onion,Tiruvallur,Naravarikuppam(Uzhavar Sandhai ),2025-08-25,6000,6000,6000,60.0
+Small Onion,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,4000,6000,5000,50.0
+Small Onion,Tiruvarur,Needamangalam(Uzhavar Sandhai ),2025-08-25,5000,6000,5000,50.0
+Small Onion,Vellore,Katpadi (Uzhavar Sandhai ),2025-08-25,4500,6000,5000,50.0
+Small Onion,Villupuram,Ulundurpettai,2025-08-25,4000,4000,4000,40.0
+Small Onion,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),2025-08-25,3000,4500,4000,40.0
+Snake Gourd,Ariyalur,Ariyalur(Uzhavar Sandhai),2025-08-25,2000,3000,2700,27.0
+Snake Gourd,Chengalpattu,Madhuranthagam(Uzhavar Sandhai ),2025-08-25,2500,4000,3500,35.0
+Snake Gourd,Coimbatore,Mettupalayam(Uzhavar Sandhai ),2025-08-25,3000,4500,4000,40.0
+Snake Gourd,Cuddalore,Viruthachalam(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Snake Gourd,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,2000,3600,2400,24.0
+Snake Gourd,Dindigul,Vedasanthur(Uzhavar Sandhai ),2025-08-25,2000,4000,3250,32.5
+Snake Gourd,Erode,Gobichettipalayam(Uzhavar Sandhai ),2025-08-25,2400,3800,3000,30.0
+Snake Gourd,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,3000,3000,3000,30.0
+Snake Gourd,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Snake Gourd,Kanyakumari,Vadaseri,2025-08-25,4000,4500,4500,45.0
+Snake Gourd,Karur,Velayuthampalayam(Uzhavar Sandhai ),2025-08-25,2800,4000,3500,35.0
+Snake Gourd,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),2025-08-25,2000,4000,4000,40.0
+Snake Gourd,Madurai,Anna nagar(Uzhavar Sandhai ),2025-08-25,2500,3600,3200,32.0
+Snake Gourd,Nagapattinam,Mayiladuthurai(Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Snake Gourd,Namakkal,Paramathivelur(Uzhavar Sandhai ),2025-08-25,3000,4800,4100,41.0
+Snake Gourd,Nilgiris,Coonoor(Uzhavar Sandhai ),2025-08-25,3000,4000,3800,38.0
+Snake Gourd,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,2800,2800,2800,28.0
+Snake Gourd,Pudukkottai,Alangudi(Uzhavar Sandhai ),2025-08-25,2000,3000,2500,25.0
+Snake Gourd,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,5000,6000,5750,57.5
+Snake Gourd,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,3000,3000,3000,30.0
+Snake Gourd,Salem,Athur(Uzhavar Sandhai ),2025-08-25,2500,3500,3200,32.0
+Snake Gourd,Sivaganga,Singampunari(Uzhavar Sandhai ),2025-08-25,3000,3600,3500,35.0
+Snake Gourd,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,3500,4000,3750,37.5
+Snake Gourd,Thanjavur,Kumbakonam (Uzhavar Sandhai ),2025-08-25,3000,3600,3600,36.0
+Snake Gourd,Theni,Andipatti(Uzhavar Sandhai ),2025-08-25,3000,3600,3500,35.0
+Snake Gourd,Thoothukudi,Kovilpatti(Uzhavar Sandhai ),2025-08-25,2000,3000,2750,27.5
+Snake Gourd,Tiruchirappalli,Manapparai(Uzhavar Sandhai ),2025-08-25,3000,3600,3600,36.0
+Snake Gourd,Tirunelveli,NGO Colony(Uzhavar Sandhai ),2025-08-25,2000,2800,2800,28.0
+Snake Gourd,Tirupathur,Natrampalli(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Snake Gourd,Tiruppur,Kangayam(Uzhavar Sandhai ),2025-08-25,2500,4000,3000,30.0
+Snake Gourd,Tiruvallur,Perambakkam(Uzhavar Sandhai ),2025-08-25,3000,4000,3500,35.0
+Snake Gourd,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,300,4000,3600,36.0
+Snake Gourd,Tiruvarur,Mannargudi I(Uzhavar Sandhai ),2025-08-25,3000,4000,3800,38.0
+Snake Gourd,Vellore,Katpadi (Uzhavar Sandhai ),2025-08-25,2400,3000,3000,30.0
+Snake Gourd,Villupuram,Tindivanam,2025-08-25,3000,4000,3000,30.0
+Snake Gourd,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),2025-08-25,2500,4000,3600,36.0
+Sweet Lime,Chengalpattu,Jameenrayapettai(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Sweet Lime,Coimbatore,Singanallur(Uzhavar Sandhai ),2025-08-25,4000,6000,6000,60.0
+Sweet Lime,Erode,Sampath Nagar(Uzhavar Sandhai ),2025-08-25,4500,5000,5000,50.0
+Sweet Lime,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Sweet Lime,Madurai,Chokkikulam(Uzhavar Sandhai ),2025-08-25,5000,7000,6000,60.0
+Sweet Lime,Namakkal,Rasipuram(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Sweet Lime,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,6500,7000,7000,70.0
+Sweet Lime,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,8000,8000,8000,80.0
+Sweet Lime,Salem,Hasthampatti(Uzhavar Sandhai ),2025-08-25,2500,8000,3500,35.0
+Sweet Lime,Thanjavur,Thanjavur(Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Sweet Lime,Theni,Theni(Uzhavar Sandhai ),2025-08-25,8000,8000,8000,80.0
+Sweet Lime,Tirunelveli,Palayamkottai(Uzhavar Sandhai ),2025-08-25,7000,8000,8000,80.0
+Sweet Lime,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Sweet Lime,Tiruvarur,Mannargudi I(Uzhavar Sandhai ),2025-08-25,7000,7000,7000,70.0
+Sweet Lime,Vellore,Katpadi (Uzhavar Sandhai ),2025-08-25,7000,8000,7000,70.0
+Sweet Potato,Chengalpattu,Jameenrayapettai(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Sweet Potato,Coimbatore,Udumalpet,2025-08-25,3500,4400,4000,40.0
+Sweet Potato,Cuddalore,Cuddalore(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Sweet Potato,Dharmapuri,Pennagaram(Uzhavar Sandhai ),2025-08-25,2700,3500,3000,30.0
+Sweet Potato,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Sweet Potato,Erode,Gobichettipalayam(Uzhavar Sandhai ),2025-08-25,5000,5500,5500,55.0
+Sweet Potato,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Sweet Potato,Kanchipuram,Padappai(Uzhavar Sandhai ),2025-08-25,2500,4000,4000,40.0
+Sweet Potato,Karur,Pallapatti (Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Sweet Potato,Krishnagiri,Hosur(Uzhavar Sandhai ),2025-08-25,2600,7000,7000,70.0
+Sweet Potato,Madurai,Anna nagar(Uzhavar Sandhai ),2025-08-25,4000,5000,4800,48.0
+Sweet Potato,Nagapattinam,Sirkali(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Sweet Potato,Namakkal,Tiruchengode,2025-08-25,3500,4000,4000,40.0
+Sweet Potato,Nilgiris,Udhagamandalam(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Sweet Potato,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,5600,5600,5600,56.0
+Sweet Potato,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Sweet Potato,Salem,Hasthampatti(Uzhavar Sandhai ),2025-08-25,3000,4000,4000,40.0
+Sweet Potato,Sivaganga,Tirupatthur(Uzhavar Sandhai ),2025-08-25,4500,5000,5000,50.0
+Sweet Potato,Thanjavur,Kumbakonam (Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Sweet Potato,Theni,Bodinayakanur(Uzhavar Sandhai ),2025-08-25,3500,4600,3800,38.0
+Sweet Potato,Thoothukudi,Tuticorin(Uzhavar Sandhai ),2025-08-25,4500,5000,5000,50.0
+Sweet Potato,Tiruchirappalli,Lalgudi(Uzhavar Sandhai ),2025-08-25,3500,4600,4000,40.0
+Sweet Potato,Tirunelveli,Melapalayam(Uzhavar Sandhai ),2025-08-25,3300,4000,4000,40.0
+Sweet Potato,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,3000,3000,3000,30.0
+Sweet Potato,Tiruvannamalai,Arani(Uzhavar Sandhai ),2025-08-25,2500,4500,4000,40.0
+Sweet Potato,Tiruvarur,Tiruthuraipoondi(Uzhavar Sandhai ),2025-08-25,6000,6000,6000,60.0
+Sweet Potato,Vellore,Gudiyatham(Uzhavar Sandhai ),2025-08-25,3000,4000,3000,30.0
+Sweet Potato,Villupuram,Gingee(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Tapioca,Chengalpattu,Jameenrayapettai(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Tapioca,Coimbatore,Mettupalayam(Uzhavar Sandhai ),2025-08-25,2200,3500,3200,32.0
+Tapioca,Cuddalore,Cuddalore(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Tapioca,Dharmapuri,Palacode(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Tapioca,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,2500,3500,3250,32.5
+Tapioca,Erode,Perundurai(Uzhavar Sandhai ),2025-08-25,1800,3000,2500,25.0
+Tapioca,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Tapioca,Kanyakumari,Vadaseri,2025-08-25,3500,4000,4000,40.0
+Tapioca,Karur,Pallapatti (Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Tapioca,Krishnagiri,Krishnagiri(Uzhavar Sandhai ),2025-08-25,2600,4000,4000,40.0
+Tapioca,Madurai,Chokkikulam(Uzhavar Sandhai ),2025-08-25,3000,3500,3500,35.0
+Tapioca,Nagapattinam,Sirkali(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Tapioca,Namakkal,Namakkal(Uzhavar Sandhai ),2025-08-25,2400,3000,3000,30.0
+Tapioca,Nilgiris,Gudalur(Uzhavar Sandhai ),2025-08-25,3000,3800,3500,35.0
+Tapioca,Pudukkottai,Pudukottai(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Tapioca,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,3500,3500,3500,35.0
+Tapioca,Salem,Elampillai(Uzhavar Sandhai ),2025-08-25,2000,3000,3000,30.0
+Tapioca,Tenkasi,Tenkasi(Uzhavar Sandhai ),2025-08-25,3500,3500,3500,35.0
+Tapioca,Theni,Theni(Uzhavar Sandhai ),2025-08-25,2400,2700,2500,25.0
+Tapioca,Thoothukudi,Tuticorin(Uzhavar Sandhai ),2025-08-25,3500,4000,4000,40.0
+Tapioca,Tiruchirappalli,Musiri(Uzhavar Sandhai ),2025-08-25,2500,3200,3000,30.0
+Tapioca,Tirunelveli,Melapalayam(Uzhavar Sandhai ),2025-08-25,3000,3500,3500,35.0
+Tapioca,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,2000,2000,2000,20.0
+Tapioca,Tiruppur,Tiruppur (North) (Uzhavar Sandhai ),2025-08-25,2000,2500,2500,25.0
+Tapioca,Tiruvannamalai,Arani(Uzhavar Sandhai ),2025-08-25,2000,3000,3000,30.0
+Tapioca,Tiruvarur,Tiruthuraipoondi(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Tapioca,Vellore,Gudiyatham(Uzhavar Sandhai ),2025-08-25,2400,3000,3000,30.0
+Tapioca,Villupuram,Gingee(Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Tomato,Ariyalur,Jeyankondam (Uzhavar Sandhai ),2025-08-25,5000,6200,6100,61.0
+Tomato,Chengalpattu,Medavakkam(Uzhavar Sandhai ),2025-08-25,4000,6000,6000,60.0
+Tomato,Coimbatore,Pollachi(Uzhavar Sandhai ),2025-08-25,4000,4800,4650,46.5
+Tomato,Cuddalore,Panruti(Uzhavar Sandhai ),2025-08-25,4000,5000,4500,45.0
+Tomato,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,3200,3700,3600,36.0
+Tomato,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,4000,4800,4800,48.0
+Tomato,Erode,Perundurai(Uzhavar Sandhai ),2025-08-25,4500,5200,5100,51.0
+Tomato,Kallakurichi,Kallakurichi(Uzhavar Sandhai ),2025-08-25,5000,5000,5000,50.0
+Tomato,Kanchipuram,Sunguvarchatram(Uzhavar Sandhai ),2025-08-25,5500,6000,6000,60.0
+Tomato,Kanyakumari,Vadaseri,2025-08-25,5500,6000,6000,60.0
+Tomato,Karur,Karur(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Tomato,Krishnagiri,Avallapalli(Uzhavar Sandhai ),2025-08-25,3000,4400,4000,40.0
+Tomato,Madurai,Thirumangalam(Uzhavar Sandhai ),2025-08-25,4500,5400,5000,50.0
+Tomato,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Tomato,Namakkal,Mohanur(Uzhavar Sandhai ),2025-08-25,3800,5000,5000,50.0
+Tomato,Nilgiris,Gudalur(Uzhavar Sandhai ),2025-08-25,4500,5000,5000,50.0
+Tomato,Pudukkottai,Gandarvakottai(Uzhavar Sandhai ),2025-08-25,4200,5000,5000,50.0
+Tomato,Ramanathapuram,Kamuthi(Uzhavar Sandhai ),2025-08-25,4500,6000,5500,55.0
+Tomato,Ranipet,Arcot(Uzhavar Sandhai ),2025-08-25,4000,4000,4000,40.0
+Tomato,Salem,Attayampatti(Uzhavar Sandhai ),2025-08-25,3500,4800,4600,46.0
+Tomato,Sivaganga,Devakottai (Uzhavar Sandhai ),2025-08-25,4800,5200,5200,52.0
+Tomato,Thanjavur,Papanasam(Uzhavar Sandhai ),2025-08-25,4000,5400,5200,52.0
+Tomato,Theni,Bodinayakanur(Uzhavar Sandhai ),2025-08-25,4500,4700,4700,47.0
+Tomato,Tiruchirappalli,Manachanallur(Uzhavar Sandhai ),2025-08-25,4500,5000,5000,50.0
+Tomato,Tirunelveli,Kandiyaperi(Uzhavar Sandhai ),2025-08-25,4400,4600,4600,46.0
+Tomato,Tirupathur,Natrampalli(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Tomato,Tiruppur,Kangayam(Uzhavar Sandhai ),2025-08-25,4000,4500,4500,45.0
+Tomato,Tiruvallur,Perambakkam(Uzhavar Sandhai ),2025-08-25,5000,5500,5250,52.5
+Tomato,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,4000,6000,4900,49.0
+Tomato,Tiruvarur,Mannargudi II(Uzhavar Sandhai ),2025-08-25,4000,4500,4300,43.0
+Tomato,Vellore,Thirupathur,2025-08-25,3000,4400,4200,42.0
+Tomato,Villupuram,Tindivanam,2025-08-25,4000,5000,4500,45.0
+Tomato,Virudhunagar,Kariyapatti(Uzhavar Sandhai ),2025-08-25,4000,5000,5000,50.0
+Tuberose,Chengalpattu,Jameenrayapettai(Uzhavar Sandhai ),2025-08-25,8000,15000,12000,120.0
+Tuberose,Krishnagiri,Hosur(Uzhavar Sandhai ),2025-08-25,4500,5000,5000,50.0
+Tuberose,Madurai,Anna nagar(Uzhavar Sandhai ),2025-08-25,18000,18000,18000,180.0
+Tuberose,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,15000,15000,15000,150.0
+Tuberose,Salem,Athur(Uzhavar Sandhai ),2025-08-25,18000,20000,20000,200.0
+Tuberose,Tiruvallur,Perambakkam(Uzhavar Sandhai ),2025-08-25,20000,20000,20000,200.0
+Tuberose,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,25000,30000,30000,300.0
+Watermelon,Chengalpattu,Jameenrayapettai(Uzhavar Sandhai ),2025-08-25,2000,2500,2500,25.0
+Watermelon,Coimbatore,Vadavalli(Uzhavar Sandhai ),2025-08-25,1000,2000,2000,20.0
+Watermelon,Krishnagiri,Hosur(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Watermelon,Madurai,Anna nagar(Uzhavar Sandhai ),2025-08-25,3000,3000,3000,30.0
+Watermelon,Namakkal,Kumarapalayam(Uzhavar Sandhai ),2025-08-25,1000,2000,1750,17.5
+Watermelon,Salem,Athur(Uzhavar Sandhai ),2025-08-25,1500,2000,2000,20.0
+Watermelon,Theni,Theni(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Watermelon,Tiruvannamalai,Tamarainagar(Uzhavar Sandhai ),2025-08-25,2500,3000,3000,30.0
+Yam,Chengalpattu,Pallavaram(Uzhavar Sandhai ),2025-08-25,6000,9000,6500,65.0
+Yam,Coimbatore,RSPuram(Uzhavar Sandhai ),2025-08-25,4000,11000,5200,52.0
+Yam,Cuddalore,Cuddalore(Uzhavar Sandhai ),2025-08-25,7000,8000,7500,75.0
+Yam,Dharmapuri,Dharmapuri(Uzhavar Sandhai ),2025-08-25,6500,13600,7000,70.0
+Yam,Dindigul,Dindigul(Uzhavar Sandhai ),2025-08-25,5000,10000,7000,70.0
+Yam,Erode,Gobichettipalayam(Uzhavar Sandhai ),2025-08-25,4000,6000,5000,50.0
+Yam,Kallakurichi,Sankarapuram(Uzhavar Sandhai ),2025-08-25,5000,6000,5500,55.0
+Yam,Kanchipuram,Kundrathur(Uzhavar Sandhai ),2025-08-25,3500,7000,6000,60.0
+Yam,Kanyakumari,Vadaseri,2025-08-25,6500,7000,7000,70.0
+Yam,Karur,Kulithalai(Uzhavar Sandhai ),2025-08-25,5500,10000,7500,75.0
+Yam,Krishnagiri,Avallapalli(Uzhavar Sandhai ),2025-08-25,5000,6000,6000,60.0
+Yam,Madurai,Anaiyur(Uzhavar Sandhai ),2025-08-25,5000,9000,6000,60.0
+Yam,Nagapattinam,Nagapattinam(Uzhavar Sandhai ),2025-08-25,5000,9000,8000,80.0
+Yam,Namakkal,Namakkal(Uzhavar Sandhai ),2025-08-25,4500,9000,6250,62.5
+Yam,Nilgiris,Coonoor(Uzhavar Sandhai ),2025-08-25,5000,6000,5500,55.0
+Yam,Perambalur,Perambalur(Uzhavar Sandhai ),2025-08-25,6000,8000,7400,74.0
+Yam,Pudukkottai,Pudukottai(Uzhavar Sandhai ),2025-08-25,4400,9000,7000,70.0
+Yam,Ramanathapuram,Paramakudi(Uzhavar Sandhai ),2025-08-25,6800,9000,8000,80.0
+Yam,Ranipet,Ranipettai(Uzhavar Sandhai ),2025-08-25,6000,7000,7000,70.0
+Yam,Salem,Sooramangalam(Uzhavar Sandhai ),2025-08-25,4000,9000,7000,70.0
+Yam,Sivaganga,Singampunari(Uzhavar Sandhai ),2025-08-25,5200,8000,7600,76.0
+Yam,Tenkasi,Sankarankoil(Uzhavar Sandhai ),2025-08-25,6000,10000,6000,60.0
+Yam,Thanjavur,Thanjavur(Uzhavar Sandhai ),2025-08-25,6000,10000,7300,73.0
+Yam,Theni,Periyakulam(Uzhavar Sandhai ),2025-08-25,5500,9000,6000,60.0
+Yam,Thoothukudi,Tuticorin(Uzhavar Sandhai ),2025-08-25,5000,9000,7750,77.5
+Yam,Tiruchirappalli,Lalgudi(Uzhavar Sandhai ),2025-08-25,4000,9000,6000,60.0
+Yam,Tirunelveli,Melapalayam(Uzhavar Sandhai ),2025-08-25,4000,13500,9250,92.5
+Yam,Tirupathur,Vaniyampadi(Uzhavar Sandhai ),2025-08-25,6000,6000,6000,60.0
+Yam,Tiruppur,Tiruppur (North) (Uzhavar Sandhai ),2025-08-25,4000,6000,6000,60.0
+Yam,Tiruvannamalai,Tiruvannamalai(Uzhavar Sandhai ),2025-08-25,4800,8000,6000,60.0
+Yam,Tiruvarur,Mannargudi II(Uzhavar Sandhai ),2025-08-25,6600,6600,6600,66.0
+Yam,Vellore,Gudiyatham(Uzhavar Sandhai ),2025-08-25,4500,8000,5500,55.0
+Yam,Villupuram,Ulundurpettai,2025-08-25,5000,8000,6750,67.5
+Yam,Virudhunagar,Sathur(Uzhavar Sandhai ),2025-08-25,4700,10000,7000,70.0

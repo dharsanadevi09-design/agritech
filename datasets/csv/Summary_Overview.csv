@@ -1,0 +1,5 @@
+﻿Sheet,Rows,Period,Coverage,Source
+Tenkasi_Chilli_2025,282,2025-01-01 to 2025-11-04,"Green Chilli, Tenkasi",Agmarknet (afrin-511/-agrisense-ai-backend)
+Uzhavar_Sandhai_2025,1396,2025-08-25 (Snapshot),53 crops x 36 TN districts,Official Agmarknet TN Uzhavar Sandhai
+CEDA_Historical_2020_23,46239,2020-01-01 to 2023-12-31,20 crops x 23 TN districts,"CEDA Agrimarket / Agmarknet (cleaned from 164,980 rows)"
+ML_Models_Metrics,83,Chronological 80/20 Holdout,83 trained scikit-learn models,Linear Regression + Ridge Regression
