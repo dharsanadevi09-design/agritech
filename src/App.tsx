@@ -47,6 +47,19 @@ import { LocationPermissionModal } from './components/LocationPermissionModal';
 import { AnimatedBackground } from './components/AnimatedBackground';
 import { parseVoiceCommand, ParsedCommand } from './engine/voiceParser';
 import { speakText, stopSpeaking } from './services/speech';
+import {
+  DbSyncResult,
+  DbSyncState,
+  isSupabaseConfigured,
+  syncAllLocalDataToDb,
+  syncFarmerToDb,
+  syncForecastUpsert,
+  syncLedgerUpsert,
+  syncOrderDelete,
+  syncOrderUpsert,
+  syncStockDelete,
+  syncStockUpsert,
+} from './lib/supabaseClient';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -65,6 +78,14 @@ export default function App() {
   const [farmer, setFarmer] = useState<FarmerProfile | null>(() =>
     backendApi.getFarmerProfile()
   );
+  const [dbState, setDbState] = useState<DbSyncState>(
+    isSupabaseConfigured ? 'syncing' : 'not_configured'
+  );
+  const [dbError, setDbError] = useState('');
+  const applyDbResult = (res: DbSyncResult) => {
+    setDbState(res.state);
+    setDbError(res.ok ? '' : res.error || '');
+  };
   const [history, setHistory] = useState<SaleHistoryItem[]>(() =>
     backendApi.getHistory()
   );
@@ -258,11 +279,46 @@ export default function App() {
     setTimeout(() => setToast(''), 2800);
   };
 
+  // Automatically sync existing farmer profile + data to Supabase on startup when configured
+  useEffect(() => {
+    if (!farmer) return;
+    if (!isSupabaseConfigured) {
+      setDbState('not_configured');
+      return;
+    }
+    let active = true;
+    setDbState('syncing');
+    syncAllLocalDataToDb({ farmer, stock, orders, ledger, history }).then((res) => {
+      if (active) applyDbResult(res);
+    });
+    return () => {
+      active = false;
+    };
+    // Run once when farmer logs in / reloads; individual mutations sync incrementally below
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [farmer?.id]);
+
+  const handleManualDbSync = async () => {
+    if (!farmer) return;
+    setDbState('syncing');
+    setDbError('');
+    const res = await syncAllLocalDataToDb({ farmer, stock, orders, ledger, history });
+    applyDbResult(res);
+    showToast(
+      res.ok
+        ? lang === 'ta'
+          ? '☁️ Supabase-ல் சேமிக்கப்பட்டது!'
+          : '☁️ Synced to Supabase database!'
+        : res.error || 'Sync failed'
+    );
+  };
+
   const handleOnboardingComplete = (profile: FarmerProfile) => {
     backendApi.saveFarmerProfile(profile);
     setFarmer(profile);
     setInput((prev) => ({ ...prev, cropId: profile.mainCrop }));
     setTab('home');
+    void syncFarmerToDb(profile).then(applyDbResult);
     showToast(
       lang === 'ta'
         ? `வணக்கம் ${profile.name}! கணக்கு தொடங்கப்பட்டது.`
@@ -502,6 +558,7 @@ export default function App() {
     const updated = backendApi.addHistoryItem(item);
     setHistory(updated);
     setJustSaved(true);
+    void syncForecastUpsert(item, district.id).then(applyDbResult);
     showToast(
       lang === 'ta'
         ? 'அறுவடை திட்டம் வரலாற்றில் சேமிக்கப்பட்டது!'
@@ -516,6 +573,7 @@ export default function App() {
     const updatedFarmer = { ...farmer, districtId, village: nextDist.name };
     backendApi.saveFarmerProfile(updatedFarmer);
     setFarmer(updatedFarmer);
+    void syncFarmerToDb(updatedFarmer).then(applyDbResult);
     const action =
       lang === 'ta'
         ? `${nextDist.nameTa} மாற்றப்பட்டது`
@@ -532,6 +590,8 @@ export default function App() {
   const handleFeedback = (id: string, actualPriceKg: number) => {
     const updated = backendApi.updateHistoryFeedback(id, actualPriceKg);
     setHistory(updated);
+    const target = updated.find((h) => h.id === id);
+    if (target) void syncForecastUpsert(target, district.id).then(applyDbResult);
     showToast(
       lang === 'ta'
         ? 'நன்றி! AI துல்லியத்தை உயர்த்த உங்கள் கருத்து சேமிக்கப்பட்டது.'
@@ -764,6 +824,7 @@ export default function App() {
           }}
           onAddStock={(item) => {
             setStock((prev) => [item, ...prev]);
+            void syncStockUpsert(item).then(applyDbResult);
             showToast(
               lang === 'ta'
                 ? `${CROPS[item.cropId].name.ta} சேர்க்கப்பட்டது!`
@@ -790,6 +851,7 @@ export default function App() {
               status: 'ordered',
             });
             setOrders((prev) => [ord, ...prev]);
+            void syncOrderUpsert(ord).then(applyDbResult);
             setTab('home');
             showToast(lang === 'ta' ? 'ஆர்டர் முகப்பில் வந்தது!' : 'Ordered! Check Home.');
           }}
@@ -861,6 +923,7 @@ export default function App() {
               onOpenCalendar={() => setCalendarOpen(true)}
               onAddStock={(item) => {
                 setStock((prev) => [item, ...prev]);
+                void syncStockUpsert(item).then(applyDbResult);
                 showToast(
                   lang === 'ta'
                     ? `${CROPS[item.cropId].name.ta} சேர்க்கப்பட்டது!`
@@ -868,16 +931,18 @@ export default function App() {
                 );
               }}
               onMoveToStore={(id) => {
-                setStock((prev) =>
-                  prev.map((s) =>
-                    s.id === id ? { ...s, status: 'stored', storedAt: todayIso() } : s
-                  )
+                const updatedStock = stock.map((s) =>
+                  s.id === id ? { ...s, status: 'stored' as const, storedAt: todayIso() } : s
                 );
+                setStock(updatedStock);
+                const changed = updatedStock.find((s) => s.id === id);
+                if (changed) void syncStockUpsert(changed).then(applyDbResult);
                 showToast(lang === 'ta' ? 'சேமிப்பிற்கு மாற்றப்பட்டது ❄️' : 'Moved to Storage ❄️');
               }}
               onListForSale={(item) => {
+                const listedItem: HarvestStockItem = { ...item, status: 'listed' };
                 setStock((prev) =>
-                  prev.map((s) => (s.id === item.id ? { ...s, status: 'listed' } : s))
+                  prev.map((s) => (s.id === item.id ? listedItem : s))
                 );
                 const mktRate =
                   activeLivePriceKg && item.cropId === input.cropId
@@ -898,13 +963,20 @@ export default function App() {
                   status: 'ordered',
                 });
                 setOrders((prev) => [newOrder, ...prev]);
+                void syncStockUpsert(listedItem).then((sr) => {
+                  applyDbResult(sr);
+                  if (sr.ok) void syncOrderUpsert(newOrder).then(applyDbResult);
+                });
                 showToast(
                   lang === 'ta'
                     ? 'விற்பனைக்கு வெளியிடப்பட்டது — ஆர்டர் வந்தது!'
                     : 'Listed for buyers — new order received!'
                 );
               }}
-              onDeleteStock={(id) => setStock((prev) => prev.filter((s) => s.id !== id))}
+              onDeleteStock={(id) => {
+                setStock((prev) => prev.filter((s) => s.id !== id));
+                void syncStockDelete(id).then(applyDbResult);
+              }}
               onConfirmOrder={(orderId, gstPct) => {
                 const target = orders.find((o) => o.id === orderId);
                 if (!target) return;
@@ -913,45 +985,56 @@ export default function App() {
                   0,
                   target.grossAmount - gstAmount - target.transportCost - target.spoilageLossAmount
                 );
+                const confirmedOrder: BuyerOrder = {
+                  ...target,
+                  status: 'confirmed',
+                  gstPct,
+                  gstAmount,
+                  netProfit,
+                  confirmedAt: todayIso(),
+                };
                 setOrders((prev) =>
-                  prev.map((o) =>
-                    o.id === orderId
-                      ? { ...o, status: 'confirmed', gstPct, gstAmount, netProfit, confirmedAt: todayIso() }
-                      : o
-                  )
+                  prev.map((o) => (o.id === orderId ? confirmedOrder : o))
                 );
                 if (target.stockId) {
+                  const soldItem = stock.find((s) => s.id === target.stockId);
                   setStock((prev) =>
                     prev.map((s) => (s.id === target.stockId ? { ...s, status: 'sold' } : s))
                   );
+                  if (soldItem) {
+                    void syncStockUpsert({ ...soldItem, status: 'sold' }).then(applyDbResult);
+                  }
                 }
-                setLedger((prev) => [
-                  {
-                    id: `sale-${orderId}`,
-                    date: todayIso(),
-                    cropId: target.cropId,
-                    buyerName: target.buyerName,
-                    qtyKg: target.qtyKg,
-                    crates: target.crates,
-                    buyerRateKg: target.buyerRateKg,
-                    marketRateKg: target.marketRateKg,
-                    gstAmount,
-                    transportCost: target.transportCost,
-                    netProfit,
-                    extraGain: target.extraGainVsMarket,
-                    status: 'order_placed',
-                  },
-                  ...prev,
-                ]);
+                const ledgerEntry: SalesLedgerEntry = {
+                  id: `sale-${orderId}`,
+                  date: todayIso(),
+                  cropId: target.cropId,
+                  buyerName: target.buyerName,
+                  qtyKg: target.qtyKg,
+                  crates: target.crates,
+                  buyerRateKg: target.buyerRateKg,
+                  marketRateKg: target.marketRateKg,
+                  gstAmount,
+                  transportCost: target.transportCost,
+                  netProfit,
+                  extraGain: target.extraGainVsMarket,
+                  status: 'order_placed',
+                };
+                setLedger((prev) => [ledgerEntry, ...prev]);
+                void syncOrderUpsert(confirmedOrder).then((or) => {
+                  applyDbResult(or);
+                  if (or.ok) void syncLedgerUpsert(ledgerEntry, orderId).then(applyDbResult);
+                });
                 showToast(
                   lang === 'ta'
                     ? `✓ Order Placed! நிகர லாபம் ₹${netProfit.toLocaleString('en-IN')}`
                     : `✓ Order Placed! Net Profit ₹${netProfit.toLocaleString('en-IN')}`
                 );
               }}
-              onRejectOrder={(orderId) =>
-                setOrders((prev) => prev.filter((o) => o.id !== orderId))
-              }
+              onRejectOrder={(orderId) => {
+                setOrders((prev) => prev.filter((o) => o.id !== orderId));
+                void syncOrderDelete(orderId).then(applyDbResult);
+              }}
             />
           )}
           {tab === 'market' && (
@@ -1072,6 +1155,7 @@ export default function App() {
                   status: 'ordered',
                 });
                 setOrders((prev) => [ord, ...prev]);
+                void syncOrderUpsert(ord).then(applyDbResult);
                 setTab('home');
                 showToast(
                   lang === 'ta'
@@ -1087,6 +1171,9 @@ export default function App() {
               history={history}
               ledger={ledger}
               lang={lang}
+              dbState={dbState}
+              dbError={dbError}
+              onSyncNow={handleManualDbSync}
               onChangeDistrict={handleChangeDistrict}
               onFeedbackSubmit={handleFeedback}
               onResetFarmer={handleResetFarmer}

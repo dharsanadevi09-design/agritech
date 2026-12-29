@@ -6,6 +6,9 @@ import {
   LogOut,
   History,
   Check,
+  Cloud,
+  CloudOff,
+  RefreshCw,
 } from 'lucide-react';
 import { ProfitShieldScene } from './AgriIllustrations';
 import { SalesCalendarPanel } from './SalesCalendarPanel';
@@ -15,12 +18,16 @@ import { calculateTotalSavedRecursive } from '../engine/aiEngine';
 import { UI_TEXT } from '../i18n';
 import { detectDistrictFuzzy } from '../engine/voiceParser';
 import { startVoiceCapture } from '../services/speech';
+import { DbSyncState } from '../lib/supabaseClient';
 
 interface ProfileTabProps {
   farmer: FarmerProfile;
   history: SaleHistoryItem[];
   ledger: SalesLedgerEntry[];
   lang: Language;
+  dbState: DbSyncState;
+  dbError?: string;
+  onSyncNow: () => void;
   onChangeDistrict: (districtId: string) => void;
   onFeedbackSubmit: (id: string, actualPriceKg: number) => void;
   onResetFarmer: () => void;
@@ -31,6 +38,9 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
   history,
   ledger,
   lang,
+  dbState,
+  dbError,
+  onSyncNow,
   onChangeDistrict,
   onFeedbackSubmit,
   onResetFarmer,
@@ -126,6 +136,62 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
             <div className="text-[11px] font-bold text-amber-200 px-1">{distMsg}</div>
           )}
         </div>
+      </div>
+
+      {/* Supabase Cloud Sync Status */}
+      <div
+        className={`rounded-2xl p-3 border flex items-start justify-between gap-2 ${
+          dbState === 'synced'
+            ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+            : dbState === 'syncing'
+            ? 'bg-sky-50 border-sky-200 text-sky-950'
+            : 'bg-amber-50 border-amber-300 text-amber-950'
+        }`}
+      >
+        <div className="flex items-start gap-2 min-w-0">
+          {dbState === 'synced' ? (
+            <Cloud className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+          ) : (
+            <CloudOff className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+          )}
+          <div className="min-w-0">
+            <div className="text-xs font-extrabold">
+              {dbState === 'synced'
+                ? lang === 'ta'
+                  ? 'Supabase DB இணைந்தது'
+                  : 'Supabase DB Synced'
+                : dbState === 'syncing'
+                ? lang === 'ta'
+                  ? 'சேமிக்கிறது...'
+                  : 'Syncing to Supabase...'
+                : dbState === 'auth_disabled'
+                ? lang === 'ta'
+                  ? 'Anonymous Sign-In ஆஃப் செய்யப்பட்டுள்ளது'
+                  : 'Enable Anonymous Sign-In in Supabase'
+                : dbState === 'not_configured'
+                ? lang === 'ta'
+                  ? 'Supabase Env Key சேர்க்கவில்லை (Local Only)'
+                  : 'Local Only — Add Supabase Env Keys'
+                : lang === 'ta'
+                ? 'Supabase இணைப்பு பிழை'
+                : 'Supabase Sync Error'}
+            </div>
+            {dbError && (
+              <div className="text-[10.5px] font-semibold opacity-85 break-words mt-0.5">
+                {dbError}
+              </div>
+            )}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={onSyncNow}
+          disabled={dbState === 'syncing'}
+          className="shrink-0 inline-flex items-center gap-1 bg-white/90 border border-slate-300 hover:bg-white text-slate-900 text-[10.5px] font-extrabold px-2.5 py-1.5 rounded-xl disabled:opacity-50"
+        >
+          <RefreshCw className={`w-3.5 h-3.5 ${dbState === 'syncing' ? 'animate-spin' : ''}`} />
+          <span>{lang === 'ta' ? 'சிங்க்' : 'Sync'}</span>
+        </button>
       </div>
 
       {/* Impact Summary */}
