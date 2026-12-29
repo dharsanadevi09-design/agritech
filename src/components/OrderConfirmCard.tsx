@@ -96,8 +96,8 @@ export const OrderConfirmCard: React.FC<OrderConfirmCardProps> = ({
         </span>
       </div>
 
-      {/* Icon-First Transparent Amount Breakdown */}
-      <div className="bg-white/70 rounded-2xl p-2.5 border border-white/80 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] font-bold">
+      {/* Vertical Stacked Amount Breakdown (line by line) */}
+      <div className="bg-white/75 rounded-2xl p-3 border border-white/85 flex flex-col gap-1.5 text-xs font-bold">
         <div className="flex justify-between">
           <span className="text-slate-500">{lang === 'ta' ? 'வாங்குபவர்' : 'Buyer Rate'}</span>
           <span className="text-slate-900">₹{order.buyerRateKg}/kg</span>
@@ -107,24 +107,24 @@ export const OrderConfirmCard: React.FC<OrderConfirmCardProps> = ({
           <span className="text-slate-700">₹{order.marketRateKg}/kg</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-slate-500 inline-flex items-center gap-0.5">
-            <Receipt className="w-3 h-3" /> GST ({gstPct}%)
+          <span className="text-slate-500">{lang === 'ta' ? 'மொத்தம்' : 'Gross'}</span>
+          <span className="text-slate-900">₹{order.grossAmount.toLocaleString('en-IN')}</span>
+        </div>
+        <div className="flex justify-between">
+          <span className="text-slate-500 inline-flex items-center gap-1">
+            <Receipt className="w-3.5 h-3.5" /> {gstPct}%
           </span>
           <span className="text-slate-800">-₹{gstAmount.toLocaleString('en-IN')}</span>
         </div>
         <div className="flex justify-between">
-          <span className="text-slate-500 inline-flex items-center gap-0.5">
-            <Truck className="w-3 h-3" /> {lang === 'ta' ? 'போக்குவரத்து' : 'Transport'}
+          <span className="text-slate-500 inline-flex items-center gap-1">
+            <Truck className="w-3.5 h-3.5" />
           </span>
           <span className="text-slate-800">-₹{order.transportCost.toLocaleString('en-IN')}</span>
         </div>
-        <div className="flex justify-between col-span-2 border-t border-slate-200/80 pt-1.5">
-          <span className="text-slate-600">{lang === 'ta' ? 'மொத்த தொகை' : 'Gross'}</span>
-          <span className="text-slate-900">₹{order.grossAmount.toLocaleString('en-IN')}</span>
-        </div>
-        <div className="flex justify-between col-span-2">
-          <span className="text-emerald-900 font-black text-xs">
-            {lang === 'ta' ? '💰 நிகர லாபம்' : '💰 Net Profit'}
+        <div className="flex justify-between border-t border-slate-200/80 pt-1.5">
+          <span className="text-emerald-900 font-black">
+            💰 {lang === 'ta' ? 'நிகர லாபம்' : 'Net Profit'}
           </span>
           <span className="text-emerald-800 font-black text-base">
             ₹{netProfit.toLocaleString('en-IN')}

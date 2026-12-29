@@ -26,6 +26,7 @@ import {
 } from './types';
 import { buildOrderFromOffer, createDemoIncomingOrders, createInitialLedgerEntries, todayIso } from './engine/orderCalc';
 import { SalesCalendarPanel } from './components/SalesCalendarPanel';
+import { TopVoiceWizard } from './components/TopVoiceWizard';
 import { getDistrictById, findNearestDistrict, CROPS } from './data/agriData';
 import { backendApi, LiveMandiPrice } from './api/backendApi';
 import { UI_TEXT } from './i18n';
@@ -76,6 +77,7 @@ export default function App() {
   const [userCoords, setUserCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [justSaved, setJustSaved] = useState(false);
   const [calendarOpen, setCalendarOpen] = useState(false);
+  const [wizardOpen, setWizardOpen] = useState(false);
   const [stock, setStock] = useState<HarvestStockItem[]>(() => {
     try {
       const raw = localStorage.getItem('agrisense_stock_v1');
@@ -630,12 +632,25 @@ export default function App() {
             {installPrompt && (
               <button
                 onClick={handleInstall}
-                className="bg-amber-400 text-slate-950 text-[10px] font-extrabold px-2 py-1 rounded-full flex items-center gap-1"
+                aria-label={t.installApp}
+                title={t.installApp}
+                className="w-8 h-8 bg-amber-400 text-slate-950 rounded-full flex items-center justify-center"
               >
-                <Download className="w-3 h-3" />
-                {t.installApp}
+                <Download className="w-4 h-4" />
               </button>
             )}
+            <button
+              onClick={() => setWizardOpen((v) => !v)}
+              aria-label="Step-by-step AI voice"
+              title="AI Voice"
+              className={`w-8 h-8 rounded-full flex items-center justify-center border-2 transition ${
+                wizardOpen
+                  ? 'bg-red-500 text-white border-white animate-pulse'
+                  : 'bg-emerald-500 text-white border-emerald-200 hover:bg-emerald-400'
+              }`}
+            >
+              <Mic className="w-4 h-4" />
+            </button>
             <button
               onClick={() => {
                 const nextMode: ViewMode = viewMode === 'farmer' ? 'expert' : 'farmer';
@@ -683,8 +698,50 @@ export default function App() {
           </div>
         </header>
 
+        {/* Global Top Step-by-Step AI Voice Q&A Wizard */}
+        <TopVoiceWizard
+          open={wizardOpen}
+          tab={tab}
+          lang={lang}
+          district={district}
+          input={input}
+          onClose={() => setWizardOpen(false)}
+          onAddStock={(item) => {
+            setStock((prev) => [item, ...prev]);
+            showToast(
+              lang === 'ta'
+                ? `${CROPS[item.cropId].name.ta} சேர்க்கப்பட்டது!`
+                : `Added ${CROPS[item.cropId].name.en}!`
+            );
+          }}
+          onUpdateInput={(patch) => setInput((prev) => ({ ...prev, ...patch }))}
+          onChangeDistrict={handleChangeDistrict}
+          onConfirmTopBuyer={() => {
+            const top = forecast.buyerMatches.find((m) => m.trust.verdict !== 'suspicious');
+            if (!top) return;
+            const crop = CROPS[input.cropId];
+            const mktRate = activeLivePriceKg ?? Math.round(crop.basePriceKg * district.priceMultiplier);
+            const ord = buildOrderFromOffer({
+              cropId: input.cropId,
+              buyerName: top.node.name,
+              buyerPhone: top.node.phone,
+              buyerVerified: top.node.verified,
+              qtyKg: input.crates * crop.crateKg,
+              buyerRateKg: top.node.pricePerKg ?? mktRate,
+              marketRateKg: mktRate,
+              distanceKm: top.node.distanceKm,
+              gstPct: 0,
+              status: 'ordered',
+            });
+            setOrders((prev) => [ord, ...prev]);
+            setTab('home');
+            showToast(lang === 'ta' ? 'ஆர்டர் முகப்பில் வந்தது!' : 'Ordered! Check Home.');
+          }}
+          onToast={showToast}
+        />
+
         {/* ONLY Middle Content Scrolls */}
-        <main key={tab} className="flex-1 min-h-0 px-3.5 pt-3.5 pb-20 overflow-y-auto overscroll-contain screen-enter">
+        <main key={tab} className="flex-1 min-h-0 px-3.5 pt-3.5 pb-6 overflow-y-auto overscroll-contain screen-enter">
           {/* Persistent Smart Context-Aware AI 1st Question Bar on EVERY page & click */}
           <AiGuideBar
             prompt={aiPrompt}
@@ -950,16 +1007,6 @@ export default function App() {
             {toast}
           </div>
         )}
-
-        {/* Persistent Floating Voice Assistant Button (pinned above constant footer) */}
-        <button
-          onClick={() => setVoiceOpen(true)}
-          aria-label="Open Voice Assistant"
-          className="absolute bottom-[74px] right-3.5 z-30 flex items-center gap-1.5 bg-gradient-to-r from-[#123526] to-[#059669] hover:brightness-110 active:scale-95 text-white text-xs font-extrabold px-4 py-3 rounded-full shadow-2xl border-2 border-white transition"
-        >
-          <Mic className="w-4 h-4 text-amber-300" />
-          <span>{t.voiceFab}</span>
-        </button>
 
         {/* CONSTANT Frosted Glass Footer Navigation Bar */}
         <footer className="shrink-0 z-30 glass-footer px-2 pt-2 safe-pb shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">

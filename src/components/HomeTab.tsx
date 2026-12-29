@@ -116,10 +116,11 @@ export const HomeTab: React.FC<HomeTabProps> = ({
           </div>
           <button
             onClick={handleGreetSpeak}
-            className="flex items-center gap-1 bg-white/18 hover:bg-white/28 border border-white/25 rounded-full px-3 py-1.5 text-xs font-bold transition active:scale-95"
+            aria-label={t.listenAdvice}
+            title={t.listenAdvice}
+            className="w-9 h-9 flex items-center justify-center bg-white/18 hover:bg-white/28 border border-white/25 rounded-full transition active:scale-95 shrink-0"
           >
             <Volume2 className="w-4 h-4 text-amber-300" />
-            {t.listenAdvice}
           </button>
         </div>
 
@@ -227,50 +228,46 @@ export const HomeTab: React.FC<HomeTabProps> = ({
         onDeleteStock={onDeleteStock}
       />
 
-      {/* ===== CLEAN 4-ICON SHORTCUT STRIP (Glass) ===== */}
+      {/* ===== CLEAN 4-ICON SHORTCUT STRIP (Pure Icons + Count) ===== */}
       <div className="grid grid-cols-4 gap-2">
         <button
           onClick={() => onNavigate('market')}
-          className="glass-card rounded-2xl py-2.5 px-1 flex flex-col items-center gap-1 active:scale-95 transition"
+          aria-label="Market"
+          title="Market"
+          className="glass-card rounded-2xl py-3 px-1 flex flex-col items-center gap-1 active:scale-95 transition"
         >
-          <Store className="w-5 h-5 text-emerald-700" />
-          <span className="text-[10px] font-extrabold text-slate-900">
-            {lang === 'ta' ? `சந்தை` : `Market`}
-          </span>
-          <span className="text-[9px] font-bold text-slate-500">{CROP_LIST.length}</span>
+          <Store className="w-6 h-6 text-emerald-700" />
+          <span className="text-[10px] font-black text-slate-700">{CROP_LIST.length}</span>
         </button>
 
         <button
           onClick={() => onNavigate('plan')}
-          className="glass-card rounded-2xl py-2.5 px-1 flex flex-col items-center gap-1 active:scale-95 transition"
+          aria-label="Risk Charts"
+          title="Risk Charts"
+          className="glass-card rounded-2xl py-3 px-1 flex flex-col items-center gap-1 active:scale-95 transition"
         >
-          <TrendingUp className="w-5 h-5 text-teal-700" />
-          <span className="text-[10px] font-extrabold text-slate-900">
-            {lang === 'ta' ? 'அபாயம்' : 'Risk'}
-          </span>
-          <span className="text-[9px] font-bold text-slate-500">P10–P90</span>
+          <TrendingUp className="w-6 h-6 text-teal-700" />
+          <span className="text-[10px] font-black text-slate-700">P10–P90</span>
         </button>
 
         <button
           onClick={() => onNavigate('map')}
-          className="glass-card rounded-2xl py-2.5 px-1 flex flex-col items-center gap-1 active:scale-95 transition"
+          aria-label="Real Mandis"
+          title="Real Mandis"
+          className="glass-card rounded-2xl py-3 px-1 flex flex-col items-center gap-1 active:scale-95 transition"
         >
-          <MapIcon className="w-5 h-5 text-amber-700" />
-          <span className="text-[10px] font-extrabold text-slate-900">
-            {lang === 'ta' ? 'மண்டி' : 'Mandis'}
-          </span>
-          <span className="text-[9px] font-bold text-slate-500">21 TN</span>
+          <MapIcon className="w-6 h-6 text-amber-700" />
+          <span className="text-[10px] font-black text-slate-700">21</span>
         </button>
 
         <button
           onClick={onOpenCalendar}
-          className="glass-card rounded-2xl py-2.5 px-1 flex flex-col items-center gap-1 active:scale-95 transition"
+          aria-label="Sales Calendar"
+          title="Sales Calendar"
+          className="glass-card rounded-2xl py-3 px-1 flex flex-col items-center gap-1 active:scale-95 transition"
         >
-          <CalendarDays className="w-5 h-5 text-indigo-700" />
-          <span className="text-[10px] font-extrabold text-slate-900">
-            {lang === 'ta' ? 'காலண்டர்' : 'Calendar'}
-          </span>
-          <span className="text-[9px] font-bold text-slate-500">D/M/Y</span>
+          <CalendarDays className="w-6 h-6 text-indigo-700" />
+          <span className="text-[10px] font-black text-slate-700">D/M/Y</span>
         </button>
       </div>
     </div>

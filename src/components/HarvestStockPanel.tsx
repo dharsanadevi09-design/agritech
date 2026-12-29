@@ -157,20 +157,22 @@ export const HarvestStockPanel: React.FC<HarvestStockPanelProps> = ({
           <button
             type="button"
             onClick={toggleVoiceWizard}
-            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[10.5px] font-extrabold shadow-sm transition ${
+            aria-label="AI Voice Add"
+            title="AI Voice Add"
+            className={`w-8 h-8 rounded-full flex items-center justify-center shadow-sm transition ${
               listening || wizardStep
                 ? 'bg-red-600 text-white'
                 : 'bg-emerald-600 text-white hover:bg-emerald-700'
             }`}
           >
-            {listening ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
-            {lang === 'ta' ? 'குரல்' : 'AI Add'}
+            {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
           </button>
           <button
             type="button"
             onClick={() => setShowForm((v) => !v)}
-            className="w-7 h-7 rounded-full bg-white/80 border border-slate-200 text-slate-800 flex items-center justify-center"
-            aria-label="Toggle add produce form"
+            className="w-8 h-8 rounded-full bg-white/80 border border-slate-200 text-slate-800 flex items-center justify-center"
+            aria-label="Add produce"
+            title="Add produce"
           >
             <Plus className={`w-4 h-4 transition ${showForm ? 'rotate-45' : ''}`} />
           </button>
@@ -351,10 +353,11 @@ export const HarvestStockPanel: React.FC<HarvestStockPanelProps> = ({
                       <button
                         type="button"
                         onClick={() => onMoveToStore(item.id)}
-                        className="px-2.5 py-1 rounded-xl bg-sky-600 text-white text-[10px] font-extrabold inline-flex items-center gap-1"
+                        aria-label="Move to store"
+                        title="Store"
+                        className="w-8 h-8 rounded-xl bg-sky-600 text-white flex items-center justify-center"
                       >
-                        <Snowflake className="w-3 h-3" />
-                        {lang === 'ta' ? 'சேமி' : 'Store'}
+                        <Snowflake className="w-4 h-4" />
                       </button>
                     )}
 
@@ -362,25 +365,29 @@ export const HarvestStockPanel: React.FC<HarvestStockPanelProps> = ({
                       <button
                         type="button"
                         onClick={() => onListForSale(item)}
-                        className="px-2.5 py-1 rounded-xl bg-emerald-600 text-white text-[10px] font-extrabold inline-flex items-center gap-1"
+                        aria-label="Sell now"
+                        title="Sell"
+                        className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center"
                       >
-                        <Tag className="w-3 h-3" />
-                        {lang === 'ta' ? 'விற்க' : 'Sell'}
+                        <Tag className="w-4 h-4" />
                       </button>
                     ) : (
-                      <span className="px-2 py-1 rounded-xl bg-emerald-100 text-emerald-800 text-[10px] font-extrabold inline-flex items-center gap-1">
-                        <CheckCircle2 className="w-3 h-3" />
-                        {lang === 'ta' ? 'விற்பனையில்' : 'Live'}
+                      <span
+                        title="Listed"
+                        className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center"
+                      >
+                        <CheckCircle2 className="w-4 h-4" />
                       </span>
                     )}
 
                     <button
                       type="button"
                       onClick={() => onDeleteStock(item.id)}
-                      className="p-1 text-slate-400 hover:text-red-600"
+                      className="w-8 h-8 rounded-xl text-slate-400 hover:text-red-600 flex items-center justify-center"
                       aria-label="Remove stock item"
+                      title="Delete"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-4 h-4" />
                     </button>
                   </div>
                 </div>

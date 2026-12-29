@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Phone,
-  MessageCircle,
   BadgeCheck,
   Star,
   Truck,
@@ -48,11 +47,6 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
   const [checkPrice, setCheckPrice] = useState('');
   const [asksAdvance, setAsksAdvance] = useState(false);
   const [checkResult, setCheckResult] = useState<BuyerTrustReport | null>(null);
-
-  const shareOffer = (buyerName: string, net: number, priceKg?: number) => {
-    const text = `Vanakkam ${buyerName}! I have ${crates} ${crop.unitLabel.en} (${forecast.totalKg} kg) of fresh ${crop.name.en} ready. AgriSense matched rate: ₹${priceKg ?? '-'}/kg (est. ₹${net.toLocaleString('en-IN')}). Are you available for pickup?`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-  };
 
   const handleRunScamCheck = () => {
     const offered = Number(checkPrice) || baselinePriceKg;
@@ -298,30 +292,35 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
               ))}
             </div>
 
-            <div className="mt-2.5 bg-[#F4F9F5] rounded-xl p-2.5 flex items-center justify-between border border-emerald-100">
-              <div>
-                <div className="text-[10px] font-bold uppercase text-slate-500">
-                  {isScam
-                    ? lang === 'ta'
-                      ? 'கூறும் தொகை (அபாயம்!)'
-                      : 'Claimed Offer (Risky!)'
-                    : lang === 'ta'
-                    ? 'நிகர வருமானம்'
-                    : 'Est. Net Payout'}
-                </div>
-                <div className="text-lg font-black text-slate-900">
-                  ₹{match.netPayout.toLocaleString('en-IN')}
-                </div>
+            {/* Vertical Stacked Amount Breakdown (line by line) */}
+            <div className="mt-2.5 bg-white/75 rounded-2xl p-3 border border-white/85 flex flex-col gap-1.5 text-xs font-bold">
+              <div className="flex items-center justify-between">
+                <span className="text-slate-500">{lang === 'ta' ? 'விலை' : 'Rate'}</span>
+                <span className="text-slate-900">₹{match.node.pricePerKg ?? baselinePriceKg}/kg</span>
               </div>
-              <div className="text-right text-[11px] font-semibold text-slate-600">
-                <div>
-                  {lang === 'ta' ? 'இழப்பு:' : 'Loss:'}{' '}
-                  <strong className="text-red-600">{match.transitLossPct}%</strong>
-                </div>
-                <div>
-                  {lang === 'ta' ? 'போக்குவரத்து:' : 'Transport:'} ₹
-                  {match.transportCost.toLocaleString('en-IN')}
-                </div>
+              <div className="flex items-center justify-between">
+                <span className="text-slate-500">{lang === 'ta' ? 'மொத்தம்' : 'Gross'}</span>
+                <span className="text-slate-900">
+                  ₹{((match.node.pricePerKg ?? baselinePriceKg) * forecast.totalKg).toLocaleString('en-IN')}
+                </span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-slate-500 inline-flex items-center gap-1">
+                  <Truck className="w-3.5 h-3.5" />
+                </span>
+                <span className="text-slate-700">-₹{match.transportCost.toLocaleString('en-IN')}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-slate-500">{lang === 'ta' ? 'இழப்பு' : 'Loss'}</span>
+                <span className="text-red-600">-{match.transitLossPct}%</span>
+              </div>
+              <div className="flex items-center justify-between border-t border-slate-200 pt-1.5">
+                <span className="text-emerald-900 font-black">
+                  {isScam ? '⚠' : '💰'} {lang === 'ta' ? 'நிகர தொகை' : 'Net Payout'}
+                </span>
+                <span className={`text-lg font-black ${isScam ? 'text-red-700' : 'text-emerald-800'}`}>
+                  ₹{match.netPayout.toLocaleString('en-IN')}
+                </span>
               </div>
             </div>
 
@@ -329,19 +328,16 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
               <button
                 disabled={isReported}
                 onClick={() => setReportedIds((ids) => [...ids, match.node.id])}
+                aria-label="Report suspicious buyer"
                 className="w-full mt-3 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 disabled:bg-slate-400 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition"
               >
-                <Flag className="w-3.5 h-3.5" />
-                {isReported
-                  ? lang === 'ta'
-                    ? '✓ மோசடி புகார் பதிவு செய்யப்பட்டது'
-                    : '✓ Reported to AgriSense Safety Team'
-                  : lang === 'ta'
-                  ? 'போலி வாங்குபவர் என புகார் செய்'
-                  : 'Blocked — Report Suspicious Buyer'}
+                <Flag className="w-4 h-4" />
+                <span>
+                  {isReported ? '✓' : lang === 'ta' ? 'புகார்' : 'Report'}
+                </span>
               </button>
             ) : (
-              <div className="flex flex-col gap-2 mt-3">
+              <div className="flex items-center gap-2 mt-3">
                 <button
                   onClick={() =>
                     onPlaceBuyerOrder({
@@ -352,27 +348,19 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
                       distanceKm: match.node.distanceKm,
                     })
                   }
-                  className="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gradient-to-r from-[#123526] to-[#059669] text-white text-xs font-black shadow transition active:scale-[0.98]"
+                  className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gradient-to-r from-[#123526] to-[#059669] text-white text-xs font-black shadow transition active:scale-[0.98]"
                 >
                   <CheckCircle2 className="w-4 h-4" />
-                  {lang === 'ta' ? 'ஆர்டர் உருவாக்கி லாபம் பார்' : 'Order & View Profit Breakdown'}
+                  <span>{lang === 'ta' ? 'ஆர்டர்' : 'Order'}</span>
                 </button>
-                <div className="grid grid-cols-2 gap-2">
-                  <a
-                    href={`tel:${match.node.phone.replace(/\s/g, '')}`}
-                    className="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition"
-                  >
-                    <Phone className="w-3.5 h-3.5" />
-                    {lang === 'ta' ? 'அழை' : 'Call'}
-                  </a>
-                  <button
-                    onClick={() => shareOffer(match.node.name, match.netPayout, match.node.pricePerKg)}
-                    className="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-[#25D366] hover:brightness-105 text-slate-950 text-xs font-extrabold transition"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    {lang === 'ta' ? 'வாட்ஸ்அப்' : 'WhatsApp'}
-                  </button>
-                </div>
+                <a
+                  href={`tel:${match.node.phone.replace(/\s/g, '')}`}
+                  aria-label={`Call ${match.node.name}`}
+                  title={match.node.phone}
+                  className="w-12 h-10 rounded-xl bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center shrink-0 transition"
+                >
+                  <Phone className="w-4 h-4" />
+                </a>
               </div>
             )}
           </div>
