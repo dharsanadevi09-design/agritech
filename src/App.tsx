@@ -46,7 +46,7 @@ import { AiGuideBar, buildContextualPrompt } from './components/AiGuideBar';
 import { LocationPermissionModal } from './components/LocationPermissionModal';
 import { AnimatedBackground } from './components/AnimatedBackground';
 import { parseVoiceCommand, ParsedCommand } from './engine/voiceParser';
-import { speakText, stopSpeaking } from './services/speech';
+import { speakText, stopSpeaking, unlockSpeech } from './services/speech';
 import {
   DbSyncResult,
   DbSyncState,
@@ -752,7 +752,10 @@ export default function App() {
               </button>
             )}
             <button
-              onClick={() => setWizardOpen((v) => !v)}
+              onClick={() => {
+                unlockSpeech();
+                setWizardOpen((v) => !v);
+              }}
               aria-label="Step-by-step AI voice"
               title="AI Voice"
               className={`w-8 h-8 rounded-full flex items-center justify-center border-2 transition ${

@@ -14,7 +14,7 @@ import { CropId, DistrictInfo, HarvestStockItem, Language } from '../types';
 import { CROP_LIST, CROPS } from '../data/agriData';
 import { detectCrop } from '../engine/voiceParser';
 import { getStorageOpinion, todayIso } from '../engine/orderCalc';
-import { speakText, startVoiceCapture } from '../services/speech';
+import { speakText, startVoiceCapture, stopSpeaking, unlockSpeech } from '../services/speech';
 
 interface HarvestStockPanelProps {
   items: HarvestStockItem[];
@@ -55,16 +55,20 @@ export const HarvestStockPanel: React.FC<HarvestStockPanelProps> = ({
   const [status, setStatus] = useState<'harvested' | 'stored'>('harvested');
 
   const [wizardStep, setWizardStep] = useState<WizardStep | null>(null);
+  const [speaking, setSpeaking] = useState(false);
   const [listening, setListening] = useState(false);
   const [voiceError, setVoiceError] = useState('');
   const stopRef = useRef<(() => void) | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const sessionRef = useRef(0);
 
   useEffect(() => {
     return () => {
       sessionRef.current += 1;
+      if (timerRef.current) clearTimeout(timerRef.current);
       stopRef.current?.();
       stopRef.current = null;
+      stopSpeaking();
     };
   }, []);
 
@@ -98,18 +102,22 @@ export const HarvestStockPanel: React.FC<HarvestStockPanelProps> = ({
   const runWizardStep = (
     step: WizardStep,
     draft: { c: CropId; q: number; p: number },
-    skipTts = false
+    skipTts = false,
+    prefixText = ''
   ) => {
     sessionRef.current += 1;
     const mySession = sessionRef.current;
+    if (timerRef.current) clearTimeout(timerRef.current);
     stopRef.current?.();
     stopRef.current = null;
+    stopSpeaking();
     setShowForm(true);
     setWizardStep(step);
     setVoiceError('');
 
     const beginMic = () => {
       if (mySession !== sessionRef.current) return;
+      setSpeaking(false);
       setListening(true);
       let heard = '';
       stopRef.current = startVoiceCapture(
@@ -127,27 +135,30 @@ export const HarvestStockPanel: React.FC<HarvestStockPanelProps> = ({
           if (step === 'crop') {
             const matched = detectCrop(heard) ?? draft.c;
             setCropId(matched);
-            setTimeout(() => {
-              if (mySession === sessionRef.current) runWizardStep('qty', { ...draft, c: matched });
-            }, 300);
+            const ack = lang === 'ta' ? `${CROPS[matched].name.ta}.` : `${CROPS[matched].name.en}.`;
+            timerRef.current = setTimeout(() => {
+              if (mySession === sessionRef.current) runWizardStep('qty', { ...draft, c: matched }, false, ack);
+            }, 220);
           } else if (step === 'qty') {
             const q = numMatch ? Number(numMatch[0]) : draft.q;
             setQtyKg(String(q));
-            setTimeout(() => {
-              if (mySession === sessionRef.current) runWizardStep('price', { ...draft, q });
-            }, 300);
+            const ack = lang === 'ta' ? `${q} கிலோ.` : `${q} kg.`;
+            timerRef.current = setTimeout(() => {
+              if (mySession === sessionRef.current) runWizardStep('price', { ...draft, q }, false, ack);
+            }, 220);
           } else if (step === 'price') {
             const p = numMatch ? Number(numMatch[0]) : draft.p;
             setPriceKg(String(p));
-            setTimeout(() => {
-              if (mySession === sessionRef.current) runWizardStep('status', { ...draft, p });
-            }, 300);
+            const ack = lang === 'ta' ? `${p} ரூபாய்.` : `${p} rupees.`;
+            timerRef.current = setTimeout(() => {
+              if (mySession === sessionRef.current) runWizardStep('status', { ...draft, p }, false, ack);
+            }, 220);
           } else if (step === 'status') {
             const isStore = /store|cold|kulir|சேமி/i.test(heard);
             const finalSt = isStore ? 'stored' : 'harvested';
             setStatus(finalSt);
             finishAdd(draft.c, draft.q, draft.p || marketRef, finalSt);
-            speakText(lang === 'ta' ? 'சேர்க்கப்பட்டது!' : 'Added!', lang);
+            speakText(lang === 'ta' ? 'சேர்க்கப்பட்டது!' : 'Saved to stock!', lang);
           }
         },
         (msg) => {
@@ -160,20 +171,39 @@ export const HarvestStockPanel: React.FC<HarvestStockPanelProps> = ({
     if (skipTts) {
       beginMic();
     } else {
-      speakText(WIZARD_Q[step][lang], lang, beginMic);
+      setSpeaking(true);
+      const spokenLine = prefixText ? `${prefixText} ${WIZARD_Q[step][lang]}` : WIZARD_Q[step][lang];
+      speakText(spokenLine, lang, () => {
+        if (mySession !== sessionRef.current) return;
+        setSpeaking(false);
+        timerRef.current = setTimeout(beginMic, 200);
+      });
     }
   };
 
   const toggleVoiceWizard = () => {
-    if (listening || wizardStep) {
+    unlockSpeech();
+    if (listening || speaking || wizardStep) {
+      if (speaking && wizardStep) {
+        runWizardStep(
+          wizardStep,
+          { c: cropId, q: Number(qtyKg) || 100, p: Number(priceKg) || marketRef },
+          true
+        );
+        return;
+      }
       sessionRef.current += 1;
+      if (timerRef.current) clearTimeout(timerRef.current);
       stopRef.current?.();
       stopRef.current = null;
+      stopSpeaking();
+      setSpeaking(false);
       setListening(false);
       setWizardStep(null);
       setVoiceError('');
       return;
     }
+    // Always SPEAK the first question ("Which crop?") aloud first!
     runWizardStep(
       'crop',
       {
@@ -181,7 +211,7 @@ export const HarvestStockPanel: React.FC<HarvestStockPanelProps> = ({
         q: Number(qtyKg) || 100,
         p: Number(priceKg) || marketRef,
       },
-      true
+      false
     );
   };
 
@@ -226,8 +256,19 @@ export const HarvestStockPanel: React.FC<HarvestStockPanelProps> = ({
       {/* Live Voice Wizard Prompt Pill */}
       {wizardStep && (
         <div className="flex items-center justify-center gap-1.5 bg-emerald-600 text-white rounded-full py-1.5 px-3 text-xs font-extrabold shadow">
-          <Volume2 className="w-3.5 h-3.5" />
-          <span>{WIZARD_Q[wizardStep][lang]}</span>
+          <Volume2 className={`w-3.5 h-3.5 ${speaking ? 'animate-pulse' : ''}`} />
+          <span>
+            {WIZARD_Q[wizardStep][lang]}
+            {speaking
+              ? lang === 'ta'
+                ? ' • கேட்கிறது'
+                : ' • Asking...'
+              : listening
+              ? lang === 'ta'
+                ? ' • பேசவும்'
+                : ' • Listening...'
+              : ''}
+          </span>
         </div>
       )}
       {voiceError && (

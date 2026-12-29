@@ -217,43 +217,114 @@ export function startVoiceCapture(
   };
 }
 
+// Hold active utterance at module scope so Chrome GC never cuts speech mid-sentence
+let activeUtterance: SpeechSynthesisUtterance | null = null;
+let speechSeq = 0;
+
+if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  // Warm up browser voice list early so the first question speaks immediately
+  try {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.addEventListener?.('voiceschanged', () => {
+      window.speechSynthesis.getVoices();
+    });
+  } catch {
+    // ignore
+  }
+}
+
+export function isSpeechSynthesisSupported(): boolean {
+  return typeof window !== 'undefined' && 'speechSynthesis' in window;
+}
+
+export function unlockSpeech(): void {
+  if (!isSpeechSynthesisSupported()) return;
+  try {
+    window.speechSynthesis.resume();
+  } catch {
+    // ignore
+  }
+}
+
 function pickBestVoice(lang: Language): SpeechSynthesisVoice | undefined {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return undefined;
+  if (!isSpeechSynthesisSupported()) return undefined;
   const voices = window.speechSynthesis.getVoices();
-  const targetPrefix = lang === 'ta' ? 'ta' : 'en-IN';
+  if (!voices.length) return undefined;
+
+  if (lang === 'ta') {
+    return (
+      voices.find((v) => v.lang.toLowerCase() === 'ta-in') ||
+      voices.find((v) => v.lang.toLowerCase().startsWith('ta')) ||
+      voices.find((v) => /tamil|pallavi|valluvar/i.test(v.name)) ||
+      undefined
+    );
+  }
+
   return (
-    voices.find((v) => v.lang.toLowerCase().startsWith(targetPrefix.toLowerCase())) ||
-    voices.find((v) => lang === 'en' && v.lang.toLowerCase().startsWith('en')) ||
-    undefined
+    voices.find((v) => v.lang.toLowerCase() === 'en-in') ||
+    voices.find((v) => v.lang.toLowerCase().startsWith('en-in')) ||
+    voices.find((v) => /heera|neerja|prabhat|india/i.test(v.name)) ||
+    voices.find((v) => v.lang.toLowerCase().startsWith('en-gb')) ||
+    voices.find((v) => v.lang.toLowerCase().startsWith('en')) ||
+    voices[0]
+  );
+}
+
+export function hasTamilVoice(): boolean {
+  if (!isSpeechSynthesisSupported()) return false;
+  const voices = window.speechSynthesis.getVoices();
+  return voices.some(
+    (v) => v.lang.toLowerCase().startsWith('ta') || /tamil|pallavi|valluvar/i.test(v.name)
   );
 }
 
 export function speakText(text: string, lang: Language, onEnd?: () => void): void {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !text.trim()) {
+  const clean = text.trim();
+  if (!isSpeechSynthesisSupported() || !clean) {
     onEnd?.();
     return;
   }
 
+  const mySeq = ++speechSeq;
   let finished = false;
   let startTimer: ReturnType<typeof setTimeout> | null = null;
   let maxTimer: ReturnType<typeof setTimeout> | null = null;
 
-  const done = () => {
+  const clearTimers = () => {
+    if (startTimer) {
+      clearTimeout(startTimer);
+      startTimer = null;
+    }
+    if (maxTimer) {
+      clearTimeout(maxTimer);
+      maxTimer = null;
+    }
+  };
+
+  const done = (notify = true) => {
     if (finished) return;
     finished = true;
-    if (startTimer) clearTimeout(startTimer);
-    if (maxTimer) clearTimeout(maxTimer);
-    onEnd?.();
+    clearTimers();
+    if (mySeq === speechSeq) {
+      activeUtterance = null;
+      if (notify) onEnd?.();
+    }
   };
 
   const runSpeak = () => {
-    if (finished) return;
+    if (finished || mySeq !== speechSeq) return;
     try {
-      const utter = new SpeechSynthesisUtterance(text);
+      window.speechSynthesis.resume();
+      const utter = new SpeechSynthesisUtterance(clean);
       const best = pickBestVoice(lang);
-      if (best) utter.voice = best;
-      utter.lang = lang === 'ta' ? 'ta-IN' : 'en-IN';
-      utter.rate = lang === 'ta' ? 0.94 : 1.02;
+      if (best) {
+        utter.voice = best;
+        utter.lang = best.lang;
+      } else {
+        utter.lang = lang === 'ta' ? 'ta-IN' : 'en-IN';
+      }
+      utter.volume = 1;
+      utter.rate = lang === 'ta' ? 0.92 : 0.98;
       utter.pitch = 1.0;
 
       utter.onstart = () => {
@@ -262,35 +333,42 @@ export function speakText(text: string, lang: Language, onEnd?: () => void): voi
           startTimer = null;
         }
       };
-      utter.onend = done;
-      utter.onerror = done;
+      utter.onend = () => done(true);
+      utter.onerror = () => done(mySeq === speechSeq);
 
-      // Chrome/Edge (especially without ta-IN voice pack or without user gesture)
-      // can silently drop utterances and never fire onend. Never block callers!
-      startTimer = setTimeout(done, 1100);
-      const estMs = Math.min(7500, Math.max(2200, text.length * 85));
-      maxTimer = setTimeout(done, estMs);
+      activeUtterance = utter;
+
+      // Allow first-time Windows/Android voice init up to 3.5s before falling through
+      startTimer = setTimeout(() => {
+        if (!window.speechSynthesis.speaking) {
+          done(true);
+        }
+      }, 3500);
+      const estMs = Math.min(12000, Math.max(3000, clean.length * 105));
+      maxTimer = setTimeout(() => done(true), estMs);
 
       window.speechSynthesis.speak(utter);
     } catch {
-      done();
+      done(true);
     }
   };
 
   try {
     if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
       window.speechSynthesis.cancel();
-      setTimeout(runSpeak, 60);
+      setTimeout(runSpeak, 80);
     } else {
       runSpeak();
     }
   } catch {
-    done();
+    done(true);
   }
 }
 
 export function stopSpeaking(): void {
-  if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+  speechSeq += 1;
+  activeUtterance = null;
+  if (isSpeechSynthesisSupported()) {
     try {
       window.speechSynthesis.cancel();
     } catch {

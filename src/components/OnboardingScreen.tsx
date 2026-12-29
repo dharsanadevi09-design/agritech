@@ -13,7 +13,7 @@ import {
 import { FarmerProfile, Language } from '../types';
 import { DISTRICTS, findNearestDistrict, getDistrictById } from '../data/agriData';
 import { detectDistrictFuzzy } from '../engine/voiceParser';
-import { speakText, startVoiceCapture } from '../services/speech';
+import { speakText, startVoiceCapture, stopSpeaking, unlockSpeech } from '../services/speech';
 import { AnimatedBackground } from './AnimatedBackground';
 
 interface OnboardingScreenProps {
@@ -52,8 +52,10 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
   const [districtId, setDistrictId] = useState('dindigul');
   const [phone, setPhone] = useState('');
   const [voiceStep, setVoiceStep] = useState<StepKey | null>(null);
+  const [isSpeaking, setIsSpeaking] = useState(false);
   const [isListening, setIsListening] = useState(false);
   const stopRef = useRef<(() => void) | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const sessionRef = useRef(0);
   const [voiceUsed, setVoiceUsed] = useState(false);
   const [locating, setLocating] = useState(false);
@@ -62,21 +64,26 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
   useEffect(() => {
     return () => {
       sessionRef.current += 1;
+      if (timerRef.current) clearTimeout(timerRef.current);
       stopRef.current?.();
       stopRef.current = null;
+      stopSpeaking();
     };
   }, []);
 
-  const listenForStep = (step: Exclude<StepKey, 'done'>, skipTts = false) => {
+  const listenForStep = (step: Exclude<StepKey, 'done'>, skipTts = false, prefixText = '') => {
     sessionRef.current += 1;
     const mySession = sessionRef.current;
+    if (timerRef.current) clearTimeout(timerRef.current);
     stopRef.current?.();
     stopRef.current = null;
+    stopSpeaking();
     setError('');
     setVoiceStep(step);
 
     const startMic = () => {
       if (mySession !== sessionRef.current) return;
+      setIsSpeaking(false);
       setIsListening(true);
       let captured = '';
       stopRef.current = startVoiceCapture(
@@ -96,16 +103,22 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
             const clean = cleanNameFromSpeech(captured);
             if (clean) {
               setName(clean);
-              setTimeout(() => {
-                if (mySession === sessionRef.current) listenForStep('district');
-              }, 350);
+              const ack = lang === 'ta' ? `வணக்கம் ${clean}.` : `Hello ${clean}.`;
+              timerRef.current = setTimeout(() => {
+                if (mySession === sessionRef.current) listenForStep('district', false, ack);
+              }, 220);
             }
           } else if (step === 'district') {
             const found = detectDistrictFuzzy(captured);
-            if (found) setDistrictId(found);
-            setTimeout(() => {
-              if (mySession === sessionRef.current) listenForStep('phone');
-            }, 350);
+            let ack = '';
+            if (found) {
+              setDistrictId(found);
+              const d = getDistrictById(found);
+              ack = lang === 'ta' ? `${d.nameTa}.` : `${d.name}.`;
+            }
+            timerRef.current = setTimeout(() => {
+              if (mySession === sessionRef.current) listenForStep('phone', false, ack);
+            }, 220);
           } else if (step === 'phone') {
             const digits = extractPhoneDigits(captured);
             if (digits) setPhone(digits);
@@ -128,15 +141,32 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
     if (skipTts) {
       startMic();
     } else {
-      speakText(STEP_PROMPTS[step][lang], lang, startMic);
+      setIsSpeaking(true);
+      const spokenLine = prefixText
+        ? `${prefixText} ${STEP_PROMPTS[step][lang]}`
+        : STEP_PROMPTS[step][lang];
+      speakText(spokenLine, lang, () => {
+        if (mySession !== sessionRef.current) return;
+        setIsSpeaking(false);
+        timerRef.current = setTimeout(startMic, 200);
+      });
     }
   };
 
   const handleVoiceToggle = () => {
-    if (isListening || voiceStep) {
+    unlockSpeech();
+    if (isListening || isSpeaking || voiceStep) {
+      // If currently speaking the question, tapping mic skips TTS and listens immediately
+      if (isSpeaking && voiceStep && voiceStep !== 'done') {
+        listenForStep(voiceStep, true);
+        return;
+      }
       sessionRef.current += 1;
+      if (timerRef.current) clearTimeout(timerRef.current);
       stopRef.current?.();
       stopRef.current = null;
+      stopSpeaking();
+      setIsSpeaking(false);
       setIsListening(false);
       setVoiceStep(null);
       return;
@@ -146,8 +176,8 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
       : !phone.trim()
       ? 'phone'
       : 'district';
-    // Start listening right inside click gesture so mobile browsers never block the mic
-    listenForStep(target, true);
+    // Always SPEAK the first question aloud first, then open the mic!
+    listenForStep(target, false);
   };
 
   const handleGps = () => {
@@ -245,8 +275,19 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
 
             {activePrompt ? (
               <div className="inline-flex items-center gap-1.5 bg-emerald-600 text-white text-xs font-extrabold px-3 py-1 rounded-full shadow">
-                <Volume2 className="w-3.5 h-3.5" />
-                {activePrompt}
+                <Volume2 className={`w-3.5 h-3.5 ${isSpeaking ? 'animate-pulse' : ''}`} />
+                <span>
+                  {activePrompt}
+                  {isSpeaking
+                    ? lang === 'ta'
+                      ? ' • கேட்கிறது'
+                      : ' • Asking...'
+                    : isListening
+                    ? lang === 'ta'
+                      ? ' • பேசவும்'
+                      : ' • Listening...'
+                    : ''}
+                </span>
               </div>
             ) : (
               <span className="text-xs font-extrabold text-emerald-950">

@@ -31,28 +31,28 @@ type FlowStep =
   | { id: 'district'; q: { en: string; ta: string } }
   | { id: 'buyer_confirm'; q: { en: string; ta: string } };
 
-function getStepsForTab(tab: AppTab): FlowStep[] {
+export function getStepsForTab(tab: AppTab): FlowStep[] {
   switch (tab) {
     case 'home':
       return [
-        { id: 'crop', q: { en: 'Which crop?', ta: 'எந்த பயிர்?' } },
-        { id: 'qty', q: { en: 'How many kg?', ta: 'எத்தனை கிலோ?' } },
-        { id: 'price', q: { en: 'Price ₹/kg?', ta: 'விலை ₹/கிலோ?' } },
-        { id: 'status', q: { en: 'Harvested or Stored?', ta: 'அறுவடை / சேமிப்பு?' } },
+        { id: 'crop', q: { en: 'Which crop do you have?', ta: 'உங்களிடம் எந்த பயிர் உள்ளது?' } },
+        { id: 'qty', q: { en: 'How many kilograms?', ta: 'எத்தனை கிலோ?' } },
+        { id: 'price', q: { en: 'Your price per kg?', ta: 'ஒரு கிலோ விலை என்ன?' } },
+        { id: 'status', q: { en: 'Harvested or Stored?', ta: 'அறுவடையா அல்லது சேமிப்பா?' } },
       ];
     case 'market':
     case 'plan':
       return [
-        { id: 'crop', q: { en: 'Which crop?', ta: 'எந்த பயிர்?' } },
+        { id: 'crop', q: { en: 'Which crop are you checking?', ta: 'எந்த பயிரை பார்க்கிறீர்கள்?' } },
         { id: 'crates', q: { en: 'How many crates?', ta: 'எத்தனை கிரேட்?' } },
-        { id: 'cold', q: { en: 'Cold store? Yes/No', ta: 'குளிர் சேமிப்பு? ஆம்/இல்லை' } },
+        { id: 'cold', q: { en: 'Do you have cold storage? Yes or No.', ta: 'குளிர் சேமிப்பு உள்ளதா? ஆம் அல்லது இல்லை.' } },
       ];
     case 'map':
     case 'profile':
       return [{ id: 'district', q: { en: 'Which district?', ta: 'எந்த மாவட்டம்?' } }];
     case 'match':
       return [
-        { id: 'buyer_confirm', q: { en: 'Order top buyer? Yes/No', ta: 'சிறந்த வாங்குபவருக்கு ஆர்டரா?' } },
+        { id: 'buyer_confirm', q: { en: 'Place order with top buyer? Yes or No.', ta: 'சிறந்த வாங்குபவருக்கு ஆர்டர் செய்யலாமா? ஆம் அல்லது இல்லை.' } },
       ];
   }
 }
@@ -185,17 +185,28 @@ export const TopVoiceWizard: React.FC<TopVoiceWizardProps> = ({
       if (isYes) onConfirmTopBuyer();
     }
 
+    let prefixAck = '';
+    if (st.id === 'crop') {
+      prefixAck = lang === 'ta' ? `${CROPS[nextCrop].name.ta}.` : `${CROPS[nextCrop].name.en}.`;
+    } else if (st.id === 'qty') {
+      prefixAck = lang === 'ta' ? `${nextQty} கிலோ.` : `${nextQty} kg.`;
+    } else if (st.id === 'price') {
+      prefixAck = lang === 'ta' ? `${nextPrice} ரூபாய்.` : `${nextPrice} rupees.`;
+    } else if (st.id === 'crates') {
+      prefixAck = lang === 'ta' ? 'சரி.' : 'Okay.';
+    }
+
     setErrorMsg('');
     setDraftAnswer('');
     if (idx + 1 < steps.length) {
       timerRef.current = setTimeout(
-        () => askAndListen(idx + 1, nextCrop, nextQty, nextPrice, skipTts),
-        300
+        () => askAndListen(idx + 1, nextCrop, nextQty, nextPrice, skipTts, prefixAck),
+        220
       );
     } else {
       setDone(true);
-      speakText(lang === 'ta' ? 'முடிந்தது!' : 'Done!', lang);
-      timerRef.current = setTimeout(onClose, 900);
+      speakText(lang === 'ta' ? 'முடிந்தது!' : 'All done!', lang);
+      timerRef.current = setTimeout(onClose, 1100);
     }
   };
 
@@ -235,7 +246,8 @@ export const TopVoiceWizard: React.FC<TopVoiceWizardProps> = ({
     cropMemo: CropId,
     qtyMemo: number,
     priceMemo: number,
-    directListen = false
+    directListen = false,
+    prefixText = ''
   ) => {
     const st = steps[idx];
     if (!st) {
@@ -253,10 +265,16 @@ export const TopVoiceWizard: React.FC<TopVoiceWizardProps> = ({
       return;
     }
 
+    const spokenLine = prefixText ? `${prefixText} ${st.q[lang]}` : st.q[lang];
     setSpeaking(true);
-    speakText(st.q[lang], lang, () => {
+    speakText(spokenLine, lang, () => {
       if (mySession !== sessionRef.current) return;
-      listenNow(idx, cropMemo, qtyMemo, priceMemo);
+      setSpeaking(false);
+      // Small 200ms breath so mic never records the tail of the AI's own voice
+      timerRef.current = setTimeout(() => {
+        if (mySession !== sessionRef.current) return;
+        listenNow(idx, cropMemo, qtyMemo, priceMemo);
+      }, 200);
     });
   };
 
@@ -288,9 +306,12 @@ export const TopVoiceWizard: React.FC<TopVoiceWizardProps> = ({
       stopRef.current?.();
       stopRef.current = null;
       setListening(false);
-    } else {
-      // Tap directly starts listening INSIDE user gesture (reliable on mobile & Safari/Chrome!)
+    } else if (speaking) {
+      // Skip TTS and start listening immediately inside click gesture
       askAndListen(stepIdx, draftCrop, draftQty, draftPrice, true);
+    } else {
+      // Speak the current question aloud, then automatically listen!
+      askAndListen(stepIdx, draftCrop, draftQty, draftPrice, false);
     }
   };
 
