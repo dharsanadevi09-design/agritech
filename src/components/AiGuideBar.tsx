@@ -55,12 +55,12 @@ export function buildContextualPrompt(
       return {
         id: `home-${district.id}-${crop.id}`,
         question: {
-          en: `Vanakkam ${farmerName}! Which crop are you planning to sell in ${district.name} today?`,
-          ta: `வணக்கம் ${farmerName}! இன்று ${district.nameTa} மண்டியில் எந்த பயிரை விற்கப் போகிறீர்கள்?`,
+          en: `Hi ${farmerName}! Which crop are you selling today?`,
+          ta: `வணக்கம் ${farmerName}! இன்று எந்த பயிர் விற்கிறீர்கள்?`,
         },
         chips: [
           { label: { en: `${crop.name.en} rate?`, ta: `${crop.name.ta} விலை?` }, command: `${district.name} ${crop.name.en} rate` },
-          { label: { en: 'See 64 crops', ta: '64 பயிர்கள்' }, command: 'open market' },
+          { label: { en: '64 crops', ta: '64 பயிர்கள்' }, command: 'open market' },
           { label: { en: 'Rain risk?', ta: 'மழை அபாயம்?' }, command: 'loss risk' },
         ],
       };
@@ -68,13 +68,13 @@ export function buildContextualPrompt(
       return {
         id: `market-${district.id}`,
         question: {
-          en: `Looking for Fruits, Vegetables, or Flowers? Tap any crop or tell me which rate to check!`,
-          ta: `பழங்கள், காய்கறிகள் அல்லது பூக்கள் தேடுகிறீர்களா? எந்த பயிரின் விலை வேண்டும்?`,
+          en: `Tap any crop to check today’s price & profit.`,
+          ta: `விலை & லாபம் பார்க்க எந்த பயிரையும் தட்டவும்.`,
         },
         chips: [
-          { label: { en: 'Jasmine rate', ta: 'மல்லிகை விலை' }, command: `${district.name} jasmine rate` },
-          { label: { en: 'Mango rate', ta: 'மாம்பழம் விலை' }, command: `${district.name} mango rate` },
-          { label: { en: 'Onion rate', ta: 'வெங்காயம் விலை' }, command: `${district.name} onion rate` },
+          { label: { en: 'Jasmine', ta: 'மல்லிகை' }, command: `${district.name} jasmine rate` },
+          { label: { en: 'Mango', ta: 'மாம்பழம்' }, command: `${district.name} mango rate` },
+          { label: { en: 'Onion', ta: 'வெங்காயம்' }, command: `${district.name} onion rate` },
         ],
       };
     case 'plan':
@@ -82,11 +82,11 @@ export function buildContextualPrompt(
         ? {
             id: `plan-expert-${crop.id}`,
             question: {
-              en: `Expert Mode ready for ${crop.name.en}! Want to test a truck delay or cold-storage scenario?`,
-              ta: `${crop.name.ta} நிபுணர் பகுப்பாய்வு தயார்! லாரி தாமதம் அல்லது குளிர் சேமிப்பு சோதிக்கலாமா?`,
+              en: `Try the sliders or check ${crop.name.en} price trends.`,
+              ta: `${crop.name.ta} விலை & லாப சார்ட்டை பாருங்கள்.`,
             },
             chips: [
-              { label: { en: '12 hr delay test', ta: '12 மணி தாமதம்' }, command: `${crop.name.en} 12 hour delay` },
+              { label: { en: '12 hr delay', ta: '12 மணி தாமதம்' }, command: `${crop.name.en} 12 hour delay` },
               { label: { en: 'No cold store', ta: 'குளிர் இல்லை' }, command: 'no cold store' },
               { label: { en: 'Simple mode', ta: 'எளிய முறை' }, command: 'farmer mode' },
             ],
@@ -94,52 +94,52 @@ export function buildContextualPrompt(
         : {
             id: `plan-farmer-${crop.id}-${crates}`,
             question: {
-              en: `You have ${crates} ${crop.unitLabel.en} of ${crop.name.en}. Should we sell today or hold in cold storage?`,
-              ta: `உங்களிடம் ${crates} ${crop.unitLabel.ta} ${crop.name.ta} உள்ளது. இன்று விற்கலாமா, குளிர் சேமிப்பில் வைக்கலாமா?`,
+              en: `Sell ${crop.name.en} today or store it?`,
+              ta: `${crop.name.ta} இன்று விற்கலாமா, சேமிக்கலாமா?`,
             },
             chips: [
               { label: { en: 'What if late?', ta: 'தாமதம் ஆனால்?' }, command: '6 hours late' },
-              { label: { en: 'Find buyers', ta: 'வாங்குபவர்கள்' }, command: 'match buyers' },
-              { label: { en: 'Show charts', ta: 'சார்ட் காட்டு' }, command: 'expert mode' },
+              { label: { en: 'Find buyers', ta: 'வாங்குபவர்' }, command: 'match buyers' },
+              { label: { en: 'Charts', ta: 'சார்ட்' }, command: 'expert mode' },
             ],
           };
     case 'map':
       return {
         id: `map-${district.id}`,
         question: {
-          en: `Need the nearest Cold Storage or safest route from ${district.name} without delay loss?`,
-          ta: `${district.nameTa}-லிருந்து அருகில் உள்ள குளிர் சேமிப்பு அல்லது பாதுகாப்பான பாதை வேண்டுமா?`,
+          en: `Tap any mandi or market pin for price & route.`,
+          ta: `விலை & வழி பார்க்க வரைபட பின்னை தட்டவும்.`,
         },
         chips: [
-          { label: { en: 'Cold store info', ta: 'குளிர் சேமிப்பு' }, command: 'cold storage' },
-          { label: { en: 'Route delay risk', ta: 'பாதை அபாயம்' }, command: 'loss risk' },
-          { label: { en: 'Top buyers', ta: 'சிறந்த வாங்குபவர்' }, command: 'match buyers' },
+          { label: { en: 'Cold store', ta: 'குளிர் சேமிப்பு' }, command: 'cold storage' },
+          { label: { en: 'Delay risk', ta: 'பாதை அபாயம்' }, command: 'loss risk' },
+          { label: { en: 'Buyers', ta: 'வாங்குபவர்' }, command: 'match buyers' },
         ],
       };
     case 'match':
       return {
         id: `match-${crop.id}-${district.id}`,
         question: {
-          en: `Ready to contact a buyer for ${crop.name.en}? Do you prefer fast pickup or highest payout?`,
-          ta: `${crop.name.ta} விற்க தயாரா? விரைவான பிக்கப் வேண்டுமா அல்லது அதிக விலையா?`,
+          en: `Call a trusted buyer for ${crop.name.en}.`,
+          ta: `${crop.name.ta} விற்க நம்பகமான வாங்குபவரை அழைக்கவும்.`,
         },
         chips: [
           { label: { en: 'Best payout', ta: 'அதிக தொகை' }, command: `${district.name} ${crop.name.en} rate` },
-          { label: { en: 'Back to charts', ta: 'சார்ட் பார்க்க' }, command: 'expert mode' },
-          { label: { en: 'Open map', ta: 'வரைபடம்' }, command: 'show map' },
+          { label: { en: 'Charts', ta: 'சார்ட்' }, command: 'expert mode' },
+          { label: { en: 'Map', ta: 'வரைபடம்' }, command: 'show map' },
         ],
       };
     case 'profile':
       return {
         id: `profile-${district.id}`,
         question: {
-          en: `Want to switch your district, log an actual sale price, or update your main crop?`,
-          ta: `மாவட்டம் மாற்ற வேண்டுமா, விற்ற விலையை பதிவு செய்ய வேண்டுமா?`,
+          en: `Change your district or saved sale price here.`,
+          ta: `மாவட்டம் அல்லது விற்ற விலையை இங்கே மாற்றலாம்.`,
         },
         chips: [
-          { label: { en: 'Switch to Madurai', ta: 'மதுரை மாற்று' }, command: 'Madurai' },
-          { label: { en: 'Switch to Salem', ta: 'சேலம் மாற்று' }, command: 'Salem' },
-          { label: { en: 'Check savings', ta: 'லாபம் பார்' }, command: `${crop.name.en} rate` },
+          { label: { en: 'Madurai', ta: 'மதுரை' }, command: 'Madurai' },
+          { label: { en: 'Salem', ta: 'சேலம்' }, command: 'Salem' },
+          { label: { en: 'Savings', ta: 'சேமிப்பு' }, command: `${crop.name.en} rate` },
         ],
       };
   }

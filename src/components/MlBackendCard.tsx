@@ -263,9 +263,7 @@ export const MlBackendCard: React.FC<MlBackendCardProps> = ({
           </div>
           <div className="min-w-0">
             <div className="text-xs font-extrabold text-slate-900 truncate">
-              {lang === 'ta'
-                ? 'விலை கணிப்பு & Python ML (64 பயிர் × 38 மாவட்டம்)'
-                : 'Price Forecast & Python ML (64 Crops × 38 Districts)'}
+              {lang === 'ta' ? 'விலை & ML கணிப்பு' : 'Market Price & ML'}
             </div>
             <div className="text-[10px] font-semibold text-slate-500 truncate">
               {lang === 'ta'
@@ -391,10 +389,12 @@ export const MlBackendCard: React.FC<MlBackendCardProps> = ({
 
         <span className="text-[9.5px] font-bold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">
           {useCsvSnapshot
-            ? `${TENKASI_CHILLI_HISTORICAL.rows} rows • ${TENKASI_CHILLI_HISTORICAL.dateRange}`
+            ? 'Jan–Nov 2025'
             : isLiveMl
-            ? mlResult!.prediction!.algorithm
-            : '2,432 combos ready'}
+            ? mlResult!.prediction!.data_source === 'agmarknet_snapshot_2025'
+              ? '2025-08-25'
+              : mlResult!.prediction!.last_recorded_date
+            : 'Est.'}
         </span>
       </div>
 
@@ -556,21 +556,20 @@ export const MlBackendCard: React.FC<MlBackendCardProps> = ({
         </div>
       )}
 
-      {/* Honest Explanation when not on Live FastAPI ML */}
+      {/* Short 1-Line Source Note */}
       {!isLiveMl && (
-        <p className="text-[10px] font-medium text-slate-500 leading-snug">
+        <p className="text-[10.5px] font-medium text-slate-500 leading-snug">
           {isTenkasiChilli
             ? lang === 'ta'
-              ? 'குறிப்பு: afrin-511/-agrisense-ai-backend Render-ல் deploy ஆனவுடன் Vercel-ல் ML_BACKEND_URL சேர்க்கவும். தற்போது 2025 சரிபார்க்கப்பட்ட தரவு காட்டப்படுகிறது.'
-              : mlResult?.reason ||
-                'Showing verified 2025 Tenkasi Green Chilli CSV snapshot until ML_BACKEND_URL is live.'
-            : lang === 'ta'
-            ? effectiveLiveMandiKg
-              ? 'இன்றைய நேரடி Agmarknet மண்டி விலையை அடிப்படையாகக் கொண்ட 7-நாள் கணிப்பு. Python FastAPI ML தற்போது தென்காசி பச்சை மிளகாய்க்கு மட்டுமே பயிற்சி அளிக்கப்பட்டுள்ளது.'
-              : '64 பயிர்கள் × 38 தமிழக மாவட்டங்களுக்கான அடிப்படை விலை மற்றும் வரத்து அழுத்தத்தைக் கொண்ட மதிப்பீட்டு கணிப்பு. (FastAPI ML தற்போது தென்காசி பச்சை மிளகாய்க்கு மட்டுமே உள்ளது.)'
+              ? '2025 தென்காசி மிளகாய் தரவு காட்டப்படுகிறது.'
+              : 'Showing 2025 Tenkasi Green Chilli data.'
             : effectiveLiveMandiKg
-            ? '7-day forecast anchored to today’s live Agmarknet mandi rate. FastAPI ML backend currently trains Green Chilli + Tenkasi only.'
-            : 'Estimated 7-day trend from verified TN district multipliers, volatility & arrival pressure. FastAPI ML backend currently trains Green Chilli + Tenkasi only.'}
+            ? lang === 'ta'
+              ? 'இன்றைய நேரடி மண்டி விலை அடிப்படையில்.'
+              : 'Based on today’s live mandi rate.'
+            : lang === 'ta'
+            ? 'மாவட்ட அடிப்படை மதிப்பீடு (நேரடி விலை அல்ல).'
+            : 'District estimate (not today’s live price).'}
         </p>
       )}
 

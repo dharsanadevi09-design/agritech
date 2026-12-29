@@ -218,12 +218,6 @@ export const MapTab: React.FC<MapTabProps> = ({
             : m.kind === 'commodity_hub'
             ? '#7C3AED'
             : '#B45309';
-        const tag =
-          m.kind === 'uzhavar_sandhai'
-            ? '🧺 Sandhai'
-            : m.kind === 'commodity_hub'
-            ? '⭐ Hub'
-            : '🏛️ Mandi';
 
         if (isSel) {
           L.polyline(
@@ -241,7 +235,7 @@ export const MapTab: React.FC<MapTabProps> = ({
             pinKind,
             lang === 'ta' ? m.nameTa.split(' ')[0] : shortName,
             isSel ? 'low' : 'medium',
-            `${m.distanceKm}km · ${tag}`
+            `${m.distanceKm}km`
           ),
           iconSize: [0, 0],
           iconAnchor: [0, 0],
@@ -272,12 +266,6 @@ export const MapTab: React.FC<MapTabProps> = ({
             : p.kind === 'farm_shop'
             ? '#0D9488'
             : '#DB2777';
-        const tag =
-          p.kind === 'marketplace'
-            ? '🏪 Market'
-            : p.kind === 'farm_shop'
-            ? '🌱 Farm'
-            : '🛍️ Shop';
         if (isSel) {
           L.polyline(
             [
@@ -291,9 +279,9 @@ export const MapTab: React.FC<MapTabProps> = ({
           className: 'custom-agri-marker',
           html: buildMapPinHtml(
             pinKind,
-            p.name.length > 14 ? `${p.name.slice(0, 13)}…` : p.name,
+            p.name.length > 12 ? `${p.name.slice(0, 11)}…` : p.name,
             'low',
-            `${p.distanceKm}km · ${tag}`
+            `${p.distanceKm}km`
           ),
           iconSize: [0, 0],
           iconAnchor: [0, 0],

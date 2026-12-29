@@ -219,7 +219,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
           <div className="text-center -mt-1">
             <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">
               <Sparkles className="w-3.5 h-3.5" />
-              {lang === 'ta' ? '3 வினாடி எளிய கணக்கு' : '3-Sec Zero-Password Signup'}
+              {lang === 'ta' ? 'எளிய கணக்கு' : 'Easy Start'}
             </span>
             <h2 className="text-xl font-extrabold text-slate-900 mt-2.5 leading-snug">
               {t.voiceCreateTitle}
