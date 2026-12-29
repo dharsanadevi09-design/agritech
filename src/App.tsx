@@ -758,6 +758,10 @@ export default function App() {
           district={district}
           input={input}
           onClose={() => setWizardOpen(false)}
+          onOpenFullVoice={() => {
+            setWizardOpen(false);
+            setVoiceOpen(true);
+          }}
           onAddStock={(item) => {
             setStock((prev) => [item, ...prev]);
             showToast(

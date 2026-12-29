@@ -241,7 +241,10 @@ export const AiGuideBar: React.FC<AiGuideBarProps> = ({
     setListening(true);
     stopRef.current = startVoiceCapture(
       lang,
-      (transcript) => setDraft(transcript),
+      (transcript) => {
+        latestDraftRef.current = transcript;
+        setDraft(transcript);
+      },
       () => {
         setListening(false);
         stopRef.current = null;

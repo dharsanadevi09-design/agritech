@@ -60,32 +60,71 @@ export function startVoiceCapture(
   }
 
   let cancelled = false;
+  let ended = false;
+  let gotResult = false;
+  let hadFatalError = false;
   let recognition: SpeechRecognitionInstance | null = null;
   let silenceTimer: ReturnType<typeof setTimeout> | null = null;
+  let maxListenTimer: ReturnType<typeof setTimeout> | null = null;
 
-  const clearSilence = () => {
+  const clearTimers = () => {
     if (silenceTimer) {
       clearTimeout(silenceTimer);
       silenceTimer = null;
     }
+    if (maxListenTimer) {
+      clearTimeout(maxListenTimer);
+      maxListenTimer = null;
+    }
+  };
+
+  const finish = () => {
+    if (ended) return;
+    ended = true;
+    clearTimers();
+    if (!cancelled && !gotResult && !hadFatalError) {
+      onError(
+        lang === 'ta'
+          ? 'குரல் கேட்கவில்லை — மைக் அழுத்தி மீண்டும் பேசவும்.'
+          : 'No speech detected — tap the mic and speak clearly.'
+      );
+    }
+    onEnd();
   };
 
   const beginRecognition = () => {
-    if (cancelled) return;
-    recognition = new SR();
+    if (cancelled || ended) return;
+    try {
+      recognition = new SR();
+    } catch {
+      hadFatalError = true;
+      onError(
+        lang === 'ta'
+          ? 'மைக் தொடங்க முடியவில்லை — Chrome/Edge பயன்படுத்தவும்.'
+          : 'Could not start mic — try Chrome or Edge.'
+      );
+      finish();
+      return;
+    }
+
     recognition.lang = lang === 'ta' ? 'ta-IN' : 'en-IN';
     recognition.continuous = false;
     recognition.interimResults = true;
     if ('maxAlternatives' in recognition) recognition.maxAlternatives = 3;
 
     recognition.onresult = (event) => {
+      if (cancelled) return;
       let combined = '';
       for (let i = 0; i < event.results.length; i++) {
         combined += event.results[i][0].transcript;
       }
-      onTranscript(combined.trim());
+      const trimmed = combined.trim();
+      if (trimmed) {
+        gotResult = true;
+        onTranscript(trimmed);
+      }
       // Auto-stop smoothly after 1.3s pause so farmer doesn't have to tap Stop
-      clearSilence();
+      if (silenceTimer) clearTimeout(silenceTimer);
       silenceTimer = setTimeout(() => {
         try {
           recognition?.stop();
@@ -96,7 +135,18 @@ export function startVoiceCapture(
     };
 
     recognition.onerror = (event) => {
-      if (event.error === 'no-speech' || event.error === 'aborted') return;
+      if (cancelled) return;
+      if (event.error === 'aborted') return;
+      if (event.error === 'no-speech') {
+        hadFatalError = true;
+        onError(
+          lang === 'ta'
+            ? 'குரல் கேட்கவில்லை — மீண்டும் பேசவும்.'
+            : 'No speech detected — tap mic and speak again.'
+        );
+        return;
+      }
+      hadFatalError = true;
       if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
         onError(
           lang === 'ta'
@@ -107,64 +157,58 @@ export function startVoiceCapture(
         onError(
           lang === 'ta'
             ? 'மைக்ரோஃபோன் கிடைக்கவில்லை — ஹெட்செட் அல்லது மைக் இணைக்கவும்.'
-            : 'No microphone found on this device — connect a mic/headset or use the quick voice buttons.'
+            : 'No microphone found on this device — connect a mic/headset or type your question.'
+        );
+      } else if (event.error === 'network') {
+        onError(
+          lang === 'ta'
+            ? 'இணைய இணைப்பு பிரச்சினை — குரல் அடையாளம் வேலை செய்யவில்லை.'
+            : 'Speech service network error — check internet or type instead.'
         );
       } else {
         onError(
           lang === 'ta'
             ? 'குரல் தெளிவாக கேட்கவில்லை — மீண்டும் பேசவும்.'
-            : 'Could not hear clearly — try speaking again or tap a quick command.'
+            : 'Could not hear clearly — try speaking again or type below.'
         );
       }
     };
 
     recognition.onend = () => {
-      clearSilence();
-      onEnd();
+      finish();
     };
+
+    // Safety guard so UI never hangs forever in "Listening..."
+    maxListenTimer = setTimeout(() => {
+      try {
+        recognition?.stop();
+      } catch {
+        // ignore
+      }
+      setTimeout(finish, 400);
+    }, 10000);
 
     try {
       recognition.start();
     } catch {
-      onError('Mic busy — wait a moment and tap again.');
-      onEnd();
+      hadFatalError = true;
+      onError(
+        lang === 'ta'
+          ? 'மைக் வேறொரு செயல்பாட்டில் உள்ளது — ஒரு நொடி கழித்து தட்டவும்.'
+          : 'Mic busy — wait a moment and tap again.'
+      );
+      finish();
     }
   };
 
-  if (navigator.mediaDevices?.getUserMedia) {
-    navigator.mediaDevices
-      .getUserMedia({ audio: true })
-      .then((stream) => {
-        stream.getTracks().forEach((track) => track.stop());
-        beginRecognition();
-      })
-      .catch((err: { name?: string }) => {
-        if (cancelled) return;
-        if (err?.name === 'NotAllowedError' || err?.name === 'PermissionDeniedError') {
-          onError(
-            lang === 'ta'
-              ? 'மைக் அனுமதி தடுக்கப்பட்டுள்ளது! Address bar → Microphone → Allow கொடுத்து reload செய்யவும்.'
-              : 'Microphone blocked! Address bar → Microphone → Allow → reload page.'
-          );
-        } else if (err?.name === 'NotFoundError') {
-          onError(
-            lang === 'ta'
-              ? 'இந்த PC-ல் மைக்ரோஃபோன் இல்லை — ஹெட்செட் இணைக்கவும் அல்லது கீழே டெமோ பட்டன் தட்டவும்.'
-              : 'No microphone device found on this PC — plug in a mic/headset or tap a demo button below.'
-          );
-        } else {
-          beginRecognition();
-          return;
-        }
-        onEnd();
-      });
-  } else {
-    beginRecognition();
-  }
+  // Start SpeechRecognition directly to preserve user gesture token and avoid
+  // double-locking the microphone device with getUserMedia on Chrome/Android.
+  stopSpeaking();
+  beginRecognition();
 
   return () => {
     cancelled = true;
-    clearSilence();
+    clearTimers();
     try {
       recognition?.stop();
     } catch {
@@ -185,28 +229,72 @@ function pickBestVoice(lang: Language): SpeechSynthesisVoice | undefined {
 }
 
 export function speakText(text: string, lang: Language, onEnd?: () => void): void {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !text.trim()) {
     onEnd?.();
     return;
   }
-  try {
-    window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(text);
-    const best = pickBestVoice(lang);
-    if (best) utter.voice = best;
-    utter.lang = lang === 'ta' ? 'ta-IN' : 'en-IN';
-    utter.rate = lang === 'ta' ? 0.94 : 1.02;
-    utter.pitch = 1.0;
-    utter.onend = () => onEnd?.();
-    utter.onerror = () => onEnd?.();
-    window.speechSynthesis.speak(utter);
-  } catch {
+
+  let finished = false;
+  let startTimer: ReturnType<typeof setTimeout> | null = null;
+  let maxTimer: ReturnType<typeof setTimeout> | null = null;
+
+  const done = () => {
+    if (finished) return;
+    finished = true;
+    if (startTimer) clearTimeout(startTimer);
+    if (maxTimer) clearTimeout(maxTimer);
     onEnd?.();
+  };
+
+  const runSpeak = () => {
+    if (finished) return;
+    try {
+      const utter = new SpeechSynthesisUtterance(text);
+      const best = pickBestVoice(lang);
+      if (best) utter.voice = best;
+      utter.lang = lang === 'ta' ? 'ta-IN' : 'en-IN';
+      utter.rate = lang === 'ta' ? 0.94 : 1.02;
+      utter.pitch = 1.0;
+
+      utter.onstart = () => {
+        if (startTimer) {
+          clearTimeout(startTimer);
+          startTimer = null;
+        }
+      };
+      utter.onend = done;
+      utter.onerror = done;
+
+      // Chrome/Edge (especially without ta-IN voice pack or without user gesture)
+      // can silently drop utterances and never fire onend. Never block callers!
+      startTimer = setTimeout(done, 1100);
+      const estMs = Math.min(7500, Math.max(2200, text.length * 85));
+      maxTimer = setTimeout(done, estMs);
+
+      window.speechSynthesis.speak(utter);
+    } catch {
+      done();
+    }
+  };
+
+  try {
+    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+      window.speechSynthesis.cancel();
+      setTimeout(runSpeak, 60);
+    } else {
+      runSpeak();
+    }
+  } catch {
+    done();
   }
 }
 
 export function stopSpeaking(): void {
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      // ignore
+    }
   }
 }

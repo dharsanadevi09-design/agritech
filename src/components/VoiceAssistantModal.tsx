@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Mic, MicOff, X, Send, Sparkles, PlayCircle, Volume2 } from 'lucide-react';
 import { HarvestInput, Language } from '../types';
 import { parseVoiceCommand, ParsedCommand } from '../engine/voiceParser';
-import { speakText, startVoiceCapture } from '../services/speech';
+import { speakText, startVoiceCapture, stopSpeaking } from '../services/speech';
 
 interface VoiceAssistantModalProps {
   open: boolean;
@@ -45,7 +45,7 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
 }) => {
   const [text, setText] = useState('');
   const [isListening, setIsListening] = useState(false);
-  const [stopFn, setStopFn] = useState<(() => void) | null>(null);
+  const stopRef = useRef<(() => void) | null>(null);
   const [feedback, setFeedback] = useState('');
   const [aiReply, setAiReply] = useState('');
   const [aiSource, setAiSource] = useState<'gemini_live' | 'local'>('local');
@@ -57,6 +57,20 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
   useEffect(() => {
     latestTextRef.current = text;
   }, [text]);
+
+  useEffect(() => {
+    if (!open) {
+      stopRef.current?.();
+      stopRef.current = null;
+      stopSpeaking();
+      setIsListening(false);
+      setSimulating(false);
+    }
+    return () => {
+      stopRef.current?.();
+      stopRef.current = null;
+    };
+  }, [open]);
 
   if (!open) return null;
 
@@ -105,7 +119,8 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
 
   const toggleMic = () => {
     if (isListening) {
-      stopFn?.();
+      stopRef.current?.();
+      stopRef.current = null;
       setIsListening(false);
       return;
     }
@@ -113,19 +128,22 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
     setFeedback('');
     setAiReply('');
     setText('');
-    const stop = startVoiceCapture(
+    stopRef.current = startVoiceCapture(
       lang,
-      (transcript) => setText(transcript),
+      (transcript) => {
+        latestTextRef.current = transcript;
+        setText(transcript);
+      },
       () => {
         setIsListening(false);
-        setStopFn(null);
+        stopRef.current = null;
         if (latestTextRef.current.trim().length > 1) {
-          setTimeout(() => runCommand(latestTextRef.current), 280);
+          const captured = latestTextRef.current;
+          setTimeout(() => runCommand(captured), 200);
         }
       },
       (msg) => setFeedback(msg)
     );
-    setStopFn(() => stop);
   };
 
   const activeWave = isListening || simulating;
@@ -159,7 +177,9 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({
           </div>
           <button
             onClick={() => {
-              stopFn?.();
+              stopRef.current?.();
+              stopRef.current = null;
+              stopSpeaking();
               onClose();
             }}
             className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600"

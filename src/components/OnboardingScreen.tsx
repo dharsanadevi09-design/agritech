@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Mic,
   MicOff,
@@ -53,26 +53,42 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
   const [phone, setPhone] = useState('');
   const [voiceStep, setVoiceStep] = useState<StepKey | null>(null);
   const [isListening, setIsListening] = useState(false);
-  const [stopFn, setStopFn] = useState<(() => void) | null>(null);
+  const stopRef = useRef<(() => void) | null>(null);
+  const sessionRef = useRef(0);
   const [voiceUsed, setVoiceUsed] = useState(false);
   const [locating, setLocating] = useState(false);
   const [error, setError] = useState('');
 
-  const listenForStep = (step: Exclude<StepKey, 'done'>) => {
+  useEffect(() => {
+    return () => {
+      sessionRef.current += 1;
+      stopRef.current?.();
+      stopRef.current = null;
+    };
+  }, []);
+
+  const listenForStep = (step: Exclude<StepKey, 'done'>, skipTts = false) => {
+    sessionRef.current += 1;
+    const mySession = sessionRef.current;
+    stopRef.current?.();
+    stopRef.current = null;
     setError('');
     setVoiceStep(step);
-    const prompt = STEP_PROMPTS[step][lang];
-    speakText(prompt, lang, () => {
+
+    const startMic = () => {
+      if (mySession !== sessionRef.current) return;
       setIsListening(true);
       let captured = '';
-      const stop = startVoiceCapture(
+      stopRef.current = startVoiceCapture(
         lang,
         (transcript) => {
+          if (mySession !== sessionRef.current) return;
           captured = transcript;
         },
         () => {
+          if (mySession !== sessionRef.current) return;
           setIsListening(false);
-          setStopFn(null);
+          stopRef.current = null;
           if (!captured.trim()) return;
 
           setVoiceUsed(true);
@@ -80,12 +96,16 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
             const clean = cleanNameFromSpeech(captured);
             if (clean) {
               setName(clean);
-              setTimeout(() => listenForStep('district'), 350);
+              setTimeout(() => {
+                if (mySession === sessionRef.current) listenForStep('district');
+              }, 350);
             }
           } else if (step === 'district') {
             const found = detectDistrictFuzzy(captured);
             if (found) setDistrictId(found);
-            setTimeout(() => listenForStep('phone'), 350);
+            setTimeout(() => {
+              if (mySession === sessionRef.current) listenForStep('phone');
+            }, 350);
           } else if (step === 'phone') {
             const digits = extractPhoneDigits(captured);
             if (digits) setPhone(digits);
@@ -98,22 +118,36 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
             );
           }
         },
-        (msg) => setError(msg)
+        (msg) => {
+          if (mySession !== sessionRef.current) return;
+          setError(msg);
+        }
       );
-      setStopFn(() => stop);
-    });
+    };
+
+    if (skipTts) {
+      startMic();
+    } else {
+      speakText(STEP_PROMPTS[step][lang], lang, startMic);
+    }
   };
 
   const handleVoiceToggle = () => {
     if (isListening || voiceStep) {
-      stopFn?.();
+      sessionRef.current += 1;
+      stopRef.current?.();
+      stopRef.current = null;
       setIsListening(false);
       setVoiceStep(null);
       return;
     }
-    if (!name.trim()) listenForStep('name');
-    else if (!phone.trim()) listenForStep('phone');
-    else listenForStep('district');
+    const target: Exclude<StepKey, 'done'> = !name.trim()
+      ? 'name'
+      : !phone.trim()
+      ? 'phone'
+      : 'district';
+    // Start listening right inside click gesture so mobile browsers never block the mic
+    listenForStep(target, true);
   };
 
   const handleGps = () => {
