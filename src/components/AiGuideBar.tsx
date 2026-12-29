@@ -258,7 +258,7 @@ export const AiGuideBar: React.FC<AiGuideBarProps> = ({
   return (
     <div
       key={prompt.id}
-      className="bg-white/95 border-2 border-emerald-300/90 rounded-2xl p-2.5 shadow-sm flex flex-col gap-2 screen-enter mb-3"
+      className="glass-card border-2 border-emerald-300/60 rounded-2xl p-2.5 flex flex-col gap-2 screen-enter mb-3"
     >
       {/* Header + 1st Question */}
       <div className="flex items-start gap-2">

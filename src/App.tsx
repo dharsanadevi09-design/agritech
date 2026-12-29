@@ -12,15 +12,20 @@ import {
 } from 'lucide-react';
 import {
   AppTab,
+  BuyerOrder,
   FarmerProfile,
   HarvestInput,
+  HarvestStockItem,
   Language,
   LocationPermissionState,
   SaleHistoryItem,
+  SalesLedgerEntry,
   ViewMode,
   WeatherForecastBundle,
   WeatherLive,
 } from './types';
+import { buildOrderFromOffer, createDemoIncomingOrders, createInitialLedgerEntries, todayIso } from './engine/orderCalc';
+import { SalesCalendarPanel } from './components/SalesCalendarPanel';
 import { getDistrictById, findNearestDistrict, CROPS } from './data/agriData';
 import { backendApi, LiveMandiPrice } from './api/backendApi';
 import { UI_TEXT } from './i18n';
@@ -70,9 +75,61 @@ export default function App() {
   const [locError, setLocError] = useState('');
   const [userCoords, setUserCoords] = useState<{ lat: number; lng: number } | null>(null);
   const [justSaved, setJustSaved] = useState(false);
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const [stock, setStock] = useState<HarvestStockItem[]>(() => {
+    try {
+      const raw = localStorage.getItem('agrisense_stock_v1');
+      if (raw) return JSON.parse(raw) as HarvestStockItem[];
+    } catch {
+      // ignore
+    }
+    return [];
+  });
+  const [orders, setOrders] = useState<BuyerOrder[]>(() => {
+    try {
+      const raw = localStorage.getItem('agrisense_orders_v1');
+      if (raw) return JSON.parse(raw) as BuyerOrder[];
+    } catch {
+      // ignore
+    }
+    return createDemoIncomingOrders(getDistrictById(farmer?.districtId ?? 'dindigul'), farmer?.mainCrop ?? 'tomato');
+  });
+  const [ledger, setLedger] = useState<SalesLedgerEntry[]>(() => {
+    try {
+      const raw = localStorage.getItem('agrisense_ledger_v1');
+      if (raw) return JSON.parse(raw) as SalesLedgerEntry[];
+    } catch {
+      // ignore
+    }
+    return createInitialLedgerEntries(getDistrictById(farmer?.districtId ?? 'dindigul'));
+  });
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(
     null
   );
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('agrisense_stock_v1', JSON.stringify(stock));
+    } catch {
+      // ignore
+    }
+  }, [stock]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('agrisense_orders_v1', JSON.stringify(orders));
+    } catch {
+      // ignore
+    }
+  }, [orders]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('agrisense_ledger_v1', JSON.stringify(ledger));
+    } catch {
+      // ignore
+    }
+  }, [ledger]);
 
   const district = useMemo(
     () => getDistrictById(farmer?.districtId ?? 'dindigul'),
@@ -549,10 +606,10 @@ export default function App() {
   return (
     <div className="h-[100dvh] overflow-hidden bg-gradient-to-b from-[#DCEEE2] via-[#ECF6EE] to-[#F3F7EE] flex justify-center relative">
       <AnimatedBackground variant="app" />
-      {/* Mobile-first App Shell: True locked constant header + scrollable content + locked constant footer */}
-      <div className="w-full max-w-[460px] h-[100dvh] bg-[#F4F7F2]/80 backdrop-blur-[2px] flex flex-col shadow-2xl relative z-10 overflow-hidden">
-        {/* CONSTANT Top Header (never scrolls away) */}
-        <header className="shrink-0 z-30 bg-[#123526] text-white px-4 py-2.5 flex items-center justify-between shadow-md border-b border-emerald-900/40">
+      {/* Mobile-first Glass App Shell: reveals live animated farm background */}
+      <div className="w-full max-w-[460px] h-[100dvh] glass-shell flex flex-col shadow-2xl relative z-10 overflow-hidden">
+        {/* CONSTANT Frosted Glass Header */}
+        <header className="shrink-0 z-30 glass-header text-white px-4 py-2.5 flex items-center justify-between shadow-md">
           <div className="flex items-center gap-2.5">
             <img
               src="/app-icon-192.png"
@@ -643,14 +700,108 @@ export default function App() {
               farmer={farmer}
               district={district}
               weather={weather}
-              weather7d={weather7d}
               liveMandi={liveMandi}
               activeCropId={input.cropId}
               forecast={forecast}
-              history={history}
+              stock={stock}
+              orders={orders}
+              ledger={ledger}
               lang={lang}
               onNavigate={goToTab}
-              onOpenVoice={() => setVoiceOpen(true)}
+              onOpenCalendar={() => setCalendarOpen(true)}
+              onAddStock={(item) => {
+                setStock((prev) => [item, ...prev]);
+                showToast(
+                  lang === 'ta'
+                    ? `${CROPS[item.cropId].name.ta} சேர்க்கப்பட்டது!`
+                    : `Added ${CROPS[item.cropId].name.en}!`
+                );
+              }}
+              onMoveToStore={(id) => {
+                setStock((prev) =>
+                  prev.map((s) =>
+                    s.id === id ? { ...s, status: 'stored', storedAt: todayIso() } : s
+                  )
+                );
+                showToast(lang === 'ta' ? 'சேமிப்பிற்கு மாற்றப்பட்டது ❄️' : 'Moved to Storage ❄️');
+              }}
+              onListForSale={(item) => {
+                setStock((prev) =>
+                  prev.map((s) => (s.id === item.id ? { ...s, status: 'listed' } : s))
+                );
+                const mktRate =
+                  activeLivePriceKg && item.cropId === input.cropId
+                    ? activeLivePriceKg
+                    : Math.max(5, Math.round(CROPS[item.cropId].basePriceKg * district.priceMultiplier));
+                const buyerRate = Math.max(item.farmerPriceKg, Math.round(mktRate * 1.15));
+                const newOrder = buildOrderFromOffer({
+                  stockId: item.id,
+                  cropId: item.cropId,
+                  buyerName: `${district.name} GreenRoots FPO`,
+                  buyerPhone: '+91 94872 33011',
+                  buyerVerified: true,
+                  qtyKg: item.qtyKg,
+                  buyerRateKg: buyerRate,
+                  marketRateKg: mktRate,
+                  distanceKm: 18,
+                  gstPct: 0,
+                  status: 'ordered',
+                });
+                setOrders((prev) => [newOrder, ...prev]);
+                showToast(
+                  lang === 'ta'
+                    ? 'விற்பனைக்கு வெளியிடப்பட்டது — ஆர்டர் வந்தது!'
+                    : 'Listed for buyers — new order received!'
+                );
+              }}
+              onDeleteStock={(id) => setStock((prev) => prev.filter((s) => s.id !== id))}
+              onConfirmOrder={(orderId, gstPct) => {
+                const target = orders.find((o) => o.id === orderId);
+                if (!target) return;
+                const gstAmount = Math.round((target.grossAmount * gstPct) / 100);
+                const netProfit = Math.max(
+                  0,
+                  target.grossAmount - gstAmount - target.transportCost - target.spoilageLossAmount
+                );
+                setOrders((prev) =>
+                  prev.map((o) =>
+                    o.id === orderId
+                      ? { ...o, status: 'confirmed', gstPct, gstAmount, netProfit, confirmedAt: todayIso() }
+                      : o
+                  )
+                );
+                if (target.stockId) {
+                  setStock((prev) =>
+                    prev.map((s) => (s.id === target.stockId ? { ...s, status: 'sold' } : s))
+                  );
+                }
+                setLedger((prev) => [
+                  {
+                    id: `sale-${orderId}`,
+                    date: todayIso(),
+                    cropId: target.cropId,
+                    buyerName: target.buyerName,
+                    qtyKg: target.qtyKg,
+                    crates: target.crates,
+                    buyerRateKg: target.buyerRateKg,
+                    marketRateKg: target.marketRateKg,
+                    gstAmount,
+                    transportCost: target.transportCost,
+                    netProfit,
+                    extraGain: target.extraGainVsMarket,
+                    status: 'order_placed',
+                  },
+                  ...prev,
+                ]);
+                showToast(
+                  lang === 'ta'
+                    ? `✓ Order Placed! நிகர லாபம் ₹${netProfit.toLocaleString('en-IN')}`
+                    : `✓ Order Placed! Net Profit ₹${netProfit.toLocaleString('en-IN')}`
+                );
+              }}
+              onRejectOrder={(orderId) =>
+                setOrders((prev) => prev.filter((o) => o.id !== orderId))
+              }
             />
           )}
           {tab === 'market' && (
@@ -754,12 +905,37 @@ export default function App() {
               baselinePriceKg={
                 activeLivePriceKg ?? Math.round(CROPS[input.cropId].basePriceKg * district.priceMultiplier)
               }
+              onPlaceBuyerOrder={(p) => {
+                const crop = CROPS[input.cropId];
+                const marketRate =
+                  activeLivePriceKg ?? Math.round(crop.basePriceKg * district.priceMultiplier);
+                const ord = buildOrderFromOffer({
+                  cropId: input.cropId,
+                  buyerName: p.buyerName,
+                  buyerPhone: p.buyerPhone,
+                  buyerVerified: p.buyerVerified,
+                  qtyKg: input.crates * crop.crateKg,
+                  buyerRateKg: p.buyerRateKg,
+                  marketRateKg: marketRate,
+                  distanceKm: p.distanceKm,
+                  gstPct: 0,
+                  status: 'ordered',
+                });
+                setOrders((prev) => [ord, ...prev]);
+                setTab('home');
+                showToast(
+                  lang === 'ta'
+                    ? 'ஆர்டர் முகப்பில் வந்தது — உறுதிசெய்!'
+                    : 'Ordered! Confirm sale on Home screen.'
+                );
+              }}
             />
           )}
           {tab === 'profile' && (
             <ProfileTab
               farmer={farmer}
               history={history}
+              ledger={ledger}
               lang={lang}
               onChangeDistrict={handleChangeDistrict}
               onFeedbackSubmit={handleFeedback}
@@ -785,8 +961,8 @@ export default function App() {
           <span>{t.voiceFab}</span>
         </button>
 
-        {/* CONSTANT Bottom Footer Navigation Bar (never scrolls away) */}
-        <footer className="shrink-0 z-30 bg-white/95 backdrop-blur border-t border-slate-200 px-2 pt-2 safe-pb shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
+        {/* CONSTANT Frosted Glass Footer Navigation Bar */}
+        <footer className="shrink-0 z-30 glass-footer px-2 pt-2 safe-pb shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
           <nav className="flex justify-around">
           {navItems.map((item) => {
             const active = tab === item.id;
@@ -830,6 +1006,19 @@ export default function App() {
           onAllow={handleAllowLocation}
           onDeny={handleDenyLocation}
         />
+
+        {/* Daily / Monthly / Yearly Sales Calendar Modal */}
+        {calendarOpen && (
+          <div className="fixed inset-0 z-50 bg-slate-950/45 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="w-full max-w-[420px] max-h-[88dvh] overflow-y-auto">
+              <SalesCalendarPanel
+                ledger={ledger}
+                lang={lang}
+                onClose={() => setCalendarOpen(false)}
+              />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

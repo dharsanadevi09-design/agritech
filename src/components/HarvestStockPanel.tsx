@@ -1,0 +1,394 @@
+import React, { useState } from 'react';
+import {
+  Mic,
+  MicOff,
+  Plus,
+  Snowflake,
+  Flame,
+  Tag,
+  CheckCircle2,
+  Volume2,
+  Trash2,
+} from 'lucide-react';
+import { CropId, DistrictInfo, HarvestStockItem, Language } from '../types';
+import { CROP_LIST, CROPS } from '../data/agriData';
+import { detectCrop } from '../engine/voiceParser';
+import { getStorageOpinion, todayIso } from '../engine/orderCalc';
+import { speakText, startVoiceCapture } from '../services/speech';
+
+interface HarvestStockPanelProps {
+  items: HarvestStockItem[];
+  district: DistrictInfo;
+  tempC: number;
+  humidityPct: number;
+  lang: Language;
+  onAddStock: (item: HarvestStockItem) => void;
+  onMoveToStore: (id: string) => void;
+  onListForSale: (item: HarvestStockItem) => void;
+  onDeleteStock: (id: string) => void;
+}
+
+type WizardStep = 'crop' | 'qty' | 'price' | 'status';
+
+const WIZARD_Q: Record<WizardStep, { en: string; ta: string }> = {
+  crop: { en: 'Which crop?', ta: 'எந்த பயிர்?' },
+  qty: { en: 'How many kg?', ta: 'எத்தனை கிலோ?' },
+  price: { en: 'Your price ₹/kg?', ta: 'உங்கள் விலை ₹/கிலோ?' },
+  status: { en: 'Harvested or Stored?', ta: 'அறுவடை / சேமிப்பு?' },
+};
+
+export const HarvestStockPanel: React.FC<HarvestStockPanelProps> = ({
+  items,
+  district,
+  tempC,
+  humidityPct,
+  lang,
+  onAddStock,
+  onMoveToStore,
+  onListForSale,
+  onDeleteStock,
+}) => {
+  const [showForm, setShowForm] = useState(items.length === 0);
+  const [cropId, setCropId] = useState<CropId>('tomato');
+  const [qtyKg, setQtyKg] = useState('100');
+  const [priceKg, setPriceKg] = useState('');
+  const [status, setStatus] = useState<'harvested' | 'stored'>('harvested');
+
+  const [wizardStep, setWizardStep] = useState<WizardStep | null>(null);
+  const [listening, setListening] = useState(false);
+  const [stopFn, setStopFn] = useState<(() => void) | null>(null);
+
+  const selectedCrop = CROPS[cropId];
+  const marketRef = Math.max(5, Math.round(selectedCrop.basePriceKg * district.priceMultiplier));
+
+  const finishAdd = (
+    cId: CropId,
+    qVal: number,
+    pVal: number,
+    st: 'harvested' | 'stored'
+  ) => {
+    const c = CROPS[cId];
+    const safeQty = Math.max(1, Math.round(qVal));
+    const safePrice = Math.max(1, Math.round(pVal));
+    onAddStock({
+      id: `stk-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      cropId: cId,
+      qtyKg: safeQty,
+      crates: Math.max(1, Math.round(safeQty / c.crateKg)),
+      farmerPriceKg: safePrice,
+      status: st,
+      addedAt: todayIso(),
+      storedAt: st === 'stored' ? todayIso() : undefined,
+    });
+    setShowForm(false);
+    setWizardStep(null);
+    setPriceKg('');
+  };
+
+  const runWizardStep = (step: WizardStep, draft: { c: CropId; q: number; p: number }) => {
+    setShowForm(true);
+    setWizardStep(step);
+    speakText(WIZARD_Q[step][lang], lang, () => {
+      setListening(true);
+      let heard = '';
+      const stop = startVoiceCapture(
+        lang,
+        (t) => {
+          heard = t;
+        },
+        () => {
+          setListening(false);
+          setStopFn(null);
+          if (!heard.trim()) return;
+          const numMatch = heard.replace(/,/g, '').match(/\d+/);
+          if (step === 'crop') {
+            const matched = detectCrop(heard) ?? draft.c;
+            setCropId(matched);
+            setTimeout(() => runWizardStep('qty', { ...draft, c: matched }), 300);
+          } else if (step === 'qty') {
+            const q = numMatch ? Number(numMatch[0]) : draft.q;
+            setQtyKg(String(q));
+            setTimeout(() => runWizardStep('price', { ...draft, q }), 300);
+          } else if (step === 'price') {
+            const p = numMatch ? Number(numMatch[0]) : draft.p;
+            setPriceKg(String(p));
+            setTimeout(() => runWizardStep('status', { ...draft, p }), 300);
+          } else if (step === 'status') {
+            const isStore = /store|cold|kulir|சேமி/i.test(heard);
+            const finalSt = isStore ? 'stored' : 'harvested';
+            setStatus(finalSt);
+            finishAdd(draft.c, draft.q, draft.p || marketRef, finalSt);
+            speakText(lang === 'ta' ? 'சேர்க்கப்பட்டது!' : 'Added!', lang);
+          }
+        },
+        () => setListening(false)
+      );
+      setStopFn(() => stop);
+    });
+  };
+
+  const toggleVoiceWizard = () => {
+    if (listening || wizardStep) {
+      stopFn?.();
+      setListening(false);
+      setWizardStep(null);
+      return;
+    }
+    runWizardStep('crop', {
+      c: cropId,
+      q: Number(qtyKg) || 100,
+      p: Number(priceKg) || marketRef,
+    });
+  };
+
+  const activeItems = items.filter((i) => i.status !== 'sold');
+
+  return (
+    <div className="glass-card rounded-3xl p-3.5 flex flex-col gap-3">
+      {/* Header Row */}
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <span className="text-lg">🌾</span>
+          <h3 className="text-sm font-black text-slate-900">
+            {lang === 'ta' ? 'என் பயிர் இருப்பு' : 'My Harvest Stock'}
+          </h3>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={toggleVoiceWizard}
+            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[10.5px] font-extrabold shadow-sm transition ${
+              listening || wizardStep
+                ? 'bg-red-600 text-white'
+                : 'bg-emerald-600 text-white hover:bg-emerald-700'
+            }`}
+          >
+            {listening ? <MicOff className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
+            {lang === 'ta' ? 'குரல்' : 'AI Add'}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowForm((v) => !v)}
+            className="w-7 h-7 rounded-full bg-white/80 border border-slate-200 text-slate-800 flex items-center justify-center"
+            aria-label="Toggle add produce form"
+          >
+            <Plus className={`w-4 h-4 transition ${showForm ? 'rotate-45' : ''}`} />
+          </button>
+        </div>
+      </div>
+
+      {/* Live Voice Wizard Prompt Pill */}
+      {wizardStep && (
+        <div className="flex items-center justify-center gap-1.5 bg-emerald-600 text-white rounded-full py-1.5 px-3 text-xs font-extrabold shadow">
+          <Volume2 className="w-3.5 h-3.5" />
+          <span>{WIZARD_Q[wizardStep][lang]}</span>
+        </div>
+      )}
+
+      {/* Compact Add Form */}
+      {showForm && (
+        <div className="bg-white/75 rounded-2xl p-3 border border-white/80 flex flex-col gap-2.5">
+          <div className="grid grid-cols-2 gap-2">
+            <label className="flex flex-col gap-0.5 col-span-2">
+              <span className="text-[10px] font-bold text-slate-500">
+                {lang === 'ta' ? 'பயிர் (காய்கறி / பழம் / பூ)' : 'Veg / Fruit / Flower'}
+              </span>
+              <select
+                value={cropId}
+                onChange={(e) => setCropId(e.target.value as CropId)}
+                className="bg-white/90 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-900 outline-none"
+              >
+                {CROP_LIST.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.emoji} {lang === 'ta' ? c.name.ta : c.name.en}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="flex flex-col gap-0.5">
+              <span className="text-[10px] font-bold text-slate-500">
+                {lang === 'ta' ? 'அளவு (கிலோ)' : 'Qty (kg)'}
+              </span>
+              <input
+                type="number"
+                min={1}
+                value={qtyKg}
+                onChange={(e) => setQtyKg(e.target.value)}
+                className="bg-white/90 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-900 outline-none"
+              />
+            </label>
+
+            <label className="flex flex-col gap-0.5">
+              <span className="text-[10px] font-bold text-slate-500">
+                {lang === 'ta' ? `விலை (சந்தை ₹${marketRef})` : `Price ₹/kg (Mkt ₹${marketRef})`}
+              </span>
+              <input
+                type="number"
+                min={1}
+                placeholder={String(marketRef)}
+                value={priceKg}
+                onChange={(e) => setPriceKg(e.target.value)}
+                className="bg-white/90 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-900 outline-none"
+              />
+            </label>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => setStatus('harvested')}
+              className={`py-1.5 rounded-xl text-[11px] font-extrabold border ${
+                status === 'harvested'
+                  ? 'bg-amber-500 text-white border-amber-500'
+                  : 'bg-white/80 text-slate-700 border-slate-200'
+              }`}
+            >
+              🌾 {lang === 'ta' ? 'அறுவடை' : 'Harvested'}
+            </button>
+            <button
+              type="button"
+              onClick={() => setStatus('stored')}
+              className={`py-1.5 rounded-xl text-[11px] font-extrabold border ${
+                status === 'stored'
+                  ? 'bg-sky-600 text-white border-sky-600'
+                  : 'bg-white/80 text-slate-700 border-slate-200'
+              }`}
+            >
+              ❄️ {lang === 'ta' ? 'சேமிப்பில்' : 'Stored'}
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={() =>
+              finishAdd(
+                cropId,
+                Number(qtyKg) || 100,
+                Number(priceKg) || marketRef,
+                status
+              )
+            }
+            className="w-full py-2.5 rounded-xl bg-[#123526] text-white text-xs font-black shadow"
+          >
+            + {lang === 'ta' ? 'சேர்க்கவும்' : 'Add to Stock'}
+          </button>
+        </div>
+      )}
+
+      {/* Stock Cards with Sell Now vs Store Opinion */}
+      {activeItems.length === 0 ? (
+        <div className="text-center py-3 text-xs font-semibold text-slate-600">
+          {lang === 'ta' ? '+ அழுத்தி பயிர் சேர்க்கவும்' : 'Tap AI Add or + to add produce'}
+        </div>
+      ) : (
+        <div className="flex flex-col gap-2">
+          {activeItems.map((item) => {
+            const crop = CROPS[item.cropId];
+            const op = getStorageOpinion(crop, tempC, humidityPct);
+            const mkt = Math.max(5, Math.round(crop.basePriceKg * district.priceMultiplier));
+
+            return (
+              <div
+                key={item.id}
+                className="bg-white/75 rounded-2xl p-2.5 border border-white/85 flex flex-col gap-2 shadow-sm"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-2xl shrink-0">{crop.emoji}</span>
+                    <div className="min-w-0">
+                      <div className="text-xs font-black text-slate-900 truncate">
+                        {lang === 'ta' ? crop.name.ta : crop.name.en} • {item.qtyKg} kg
+                      </div>
+                      <div className="text-[10.5px] font-bold text-slate-600">
+                        ₹{item.farmerPriceKg}/kg{' '}
+                        <span className="text-slate-400">
+                          ({lang === 'ta' ? 'சந்தை' : 'Mkt'} ₹{mkt})
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Crisp PS-04 Opinion Badge */}
+                  <span
+                    className={`inline-flex items-center gap-1 text-[10px] font-extrabold px-2 py-1 rounded-full shrink-0 ${
+                      op.action === 'sell_now'
+                        ? 'bg-red-100 text-red-800 border border-red-200'
+                        : 'bg-sky-100 text-sky-800 border border-sky-200'
+                    }`}
+                  >
+                    {op.action === 'sell_now' ? (
+                      <Flame className="w-3 h-3" />
+                    ) : (
+                      <Snowflake className="w-3 h-3" />
+                    )}
+                    {op.badge[lang]}
+                  </span>
+                </div>
+
+                {/* Tiny Info Row + Actions */}
+                <div className="flex items-center justify-between gap-1.5 flex-wrap">
+                  <div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-600">
+                    <span className="bg-slate-100/90 px-2 py-0.5 rounded-full">
+                      {item.status === 'listed'
+                        ? lang === 'ta'
+                          ? '● விற்பனையில்'
+                          : '● Listed'
+                        : item.status === 'stored'
+                        ? lang === 'ta'
+                          ? '❄️ சேமிப்பு'
+                          : '❄️ Stored'
+                        : lang === 'ta'
+                        ? '🌾 அறுவடை'
+                        : '🌾 Harvested'}
+                    </span>
+                    <span className="text-emerald-800">{op.windowLabel[lang]}</span>
+                    <span className="text-red-700">~{op.lossPct}%</span>
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    {item.status === 'harvested' && (
+                      <button
+                        type="button"
+                        onClick={() => onMoveToStore(item.id)}
+                        className="px-2.5 py-1 rounded-xl bg-sky-600 text-white text-[10px] font-extrabold inline-flex items-center gap-1"
+                      >
+                        <Snowflake className="w-3 h-3" />
+                        {lang === 'ta' ? 'சேமி' : 'Store'}
+                      </button>
+                    )}
+
+                    {item.status !== 'listed' ? (
+                      <button
+                        type="button"
+                        onClick={() => onListForSale(item)}
+                        className="px-2.5 py-1 rounded-xl bg-emerald-600 text-white text-[10px] font-extrabold inline-flex items-center gap-1"
+                      >
+                        <Tag className="w-3 h-3" />
+                        {lang === 'ta' ? 'விற்க' : 'Sell'}
+                      </button>
+                    ) : (
+                      <span className="px-2 py-1 rounded-xl bg-emerald-100 text-emerald-800 text-[10px] font-extrabold inline-flex items-center gap-1">
+                        <CheckCircle2 className="w-3 h-3" />
+                        {lang === 'ta' ? 'விற்பனையில்' : 'Live'}
+                      </span>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => onDeleteStock(item.id)}
+                      className="p-1 text-slate-400 hover:text-red-600"
+                      aria-label="Remove stock item"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+};

@@ -254,7 +254,7 @@ export const MlBackendCard: React.FC<MlBackendCardProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-2xl border-2 border-teal-200 p-3.5 shadow-sm flex flex-col gap-2.5">
+    <div className="glass-card rounded-2xl border-2 border-teal-200/70 p-3.5 flex flex-col gap-2.5">
       {/* Header */}
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">

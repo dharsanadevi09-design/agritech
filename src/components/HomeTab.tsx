@@ -4,31 +4,28 @@ import {
   Droplets,
   MapPin,
   Volume2,
-  ArrowRight,
-  Sparkles,
-  Mic,
+  CalendarDays,
+  TrendingUp,
+  Store,
+  Map as MapIcon,
+  Bell,
 } from 'lucide-react';
 import {
-  HarvestScene,
-  MandiMarketScene,
-  BuyerHandshakeScene,
-  ProfitShieldScene,
-} from './AgriIllustrations';
-import {
   AppTab,
+  BuyerOrder,
   CropId,
   DistrictInfo,
   FarmerProfile,
   ForecastOutput,
+  HarvestStockItem,
   Language,
-  SaleHistoryItem,
-  WeatherForecastBundle,
+  SalesLedgerEntry,
   WeatherLive,
 } from '../types';
 import { CROPS, CROP_LIST } from '../data/agriData';
-import { calculateTotalSavedRecursive } from '../engine/aiEngine';
 import type { LiveMandiPrice } from '../api/backendApi';
-import { WeatherForecastCard } from './WeatherForecastCard';
+import { HarvestStockPanel } from './HarvestStockPanel';
+import { OrderConfirmCard } from './OrderConfirmCard';
 import { UI_TEXT } from '../i18n';
 import { speakText } from '../services/speech';
 
@@ -36,28 +33,42 @@ interface HomeTabProps {
   farmer: FarmerProfile;
   district: DistrictInfo;
   weather: WeatherLive;
-  weather7d: WeatherForecastBundle | null;
   liveMandi: LiveMandiPrice;
   activeCropId: CropId;
   forecast: ForecastOutput;
-  history: SaleHistoryItem[];
+  stock: HarvestStockItem[];
+  orders: BuyerOrder[];
+  ledger: SalesLedgerEntry[];
   lang: Language;
   onNavigate: (tab: AppTab) => void;
-  onOpenVoice: () => void;
+  onOpenCalendar: () => void;
+  onAddStock: (item: HarvestStockItem) => void;
+  onMoveToStore: (id: string) => void;
+  onListForSale: (item: HarvestStockItem) => void;
+  onDeleteStock: (id: string) => void;
+  onConfirmOrder: (orderId: string, gstPct: number) => void;
+  onRejectOrder: (orderId: string) => void;
 }
 
 export const HomeTab: React.FC<HomeTabProps> = ({
   farmer,
   district,
   weather,
-  weather7d,
   liveMandi,
   activeCropId,
   forecast,
-  history,
+  stock,
+  orders,
+  ledger,
   lang,
   onNavigate,
-  onOpenVoice,
+  onOpenCalendar,
+  onAddStock,
+  onMoveToStore,
+  onListForSale,
+  onDeleteStock,
+  onConfirmOrder,
+  onRejectOrder,
 }) => {
   const t = UI_TEXT[lang];
   const crop = CROPS[activeCropId];
@@ -66,32 +77,40 @@ export const HomeTab: React.FC<HomeTabProps> = ({
     liveMandi.cropId === activeCropId &&
     liveMandi.district === district.name &&
     Boolean(liveMandi.modalPriceKg);
-  const totalSaved = calculateTotalSavedRecursive(history);
   const displayRate =
     isLiveForCrop && liveMandi.modalPriceKg
       ? liveMandi.modalPriceKg
       : Math.round(crop.basePriceKg * district.priceMultiplier);
   const heatHigh = weather.tempC >= 32;
 
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayEarned = ledger
+    .filter((e) => e.date === todayIso)
+    .reduce((s, e) => s + e.netProfit, 0);
+  const totalEarned = ledger.reduce((s, e) => s + e.netProfit, 0);
+
+  const pendingOrders = orders.filter((o) => o.status === 'ordered');
+  const recentConfirmed = orders.filter((o) => o.status === 'confirmed').slice(0, 2);
+
   const handleGreetSpeak = () => {
     const msg =
       lang === 'ta'
-        ? `வணக்கம் ${farmer.name}. ${district.nameTa} வெப்பம் ${weather.tempC} டிகிரி. ${forecast.headlineAdvice.ta}`
-        : `Welcome ${farmer.name}. ${district.name}, ${weather.tempC} degrees. ${forecast.headlineAdvice.en}`;
+        ? `வணக்கம் ${farmer.name}. ${pendingOrders.length} ஆர்டர் உள்ளது. ${forecast.headlineAdvice.ta}`
+        : `Hi ${farmer.name}. ${pendingOrders.length} order waiting. ${forecast.headlineAdvice.en}`;
     speakText(msg, lang);
   };
 
   return (
     <div className="flex flex-col gap-3 pb-4">
-      {/* Clean Hero Greeting + Today's Snapshot */}
-      <div className="bg-gradient-to-br from-[#123526] via-[#1B533A] to-[#2D6A4F] rounded-3xl p-4 text-white shadow-lg">
+      {/* Frosted Glass Dark Hero */}
+      <div className="glass-dark rounded-3xl p-4 text-white">
         <div className="flex items-center justify-between gap-2">
           <div>
             <p className="text-[11px] text-emerald-200 font-semibold flex items-center gap-1">
               <MapPin className="w-3 h-3" />
               {lang === 'ta' ? district.nameTa : district.name}
             </p>
-            <h2 className="text-xl font-extrabold mt-0.5 tracking-tight">
+            <h2 className="text-xl font-black mt-0.5 tracking-tight">
               {t.vanakkam}, {farmer.name}!
             </h2>
           </div>
@@ -104,21 +123,15 @@ export const HomeTab: React.FC<HomeTabProps> = ({
           </button>
         </div>
 
-        {/* Simple 3-Stat Strip: Rate • Weather • Saved */}
-        <div className="grid grid-cols-3 gap-2 mt-3.5 text-center">
+        {/* Clean 3-Stat Strip: Rate • Weather • Today/Total Sales */}
+        <div className="grid grid-cols-3 gap-2 mt-3 text-center">
           <div className="bg-white/12 border border-white/15 rounded-2xl py-2 px-1">
             <div className="text-[10px] text-emerald-100 font-semibold truncate">
               {crop.emoji} {crop.name[lang]}
             </div>
             <div className="text-sm font-black text-white mt-0.5">₹{displayRate}/kg</div>
             <div className="text-[9px] font-bold text-amber-200">
-              {isLiveForCrop
-                ? lang === 'ta'
-                  ? 'நேரடி'
-                  : 'LIVE'
-                : lang === 'ta'
-                ? 'மதிப்பீடு'
-                : 'EST.'}
+              {isLiveForCrop ? 'LIVE' : 'EST.'}
             </div>
           </div>
 
@@ -132,116 +145,134 @@ export const HomeTab: React.FC<HomeTabProps> = ({
               {weather.humidityPct}%
             </div>
             <div className={`text-[9px] font-bold ${heatHigh ? 'text-red-200' : 'text-emerald-200'}`}>
-              {heatHigh
-                ? lang === 'ta'
-                  ? 'வெயில் அதிகம்'
-                  : 'High Heat'
-                : lang === 'ta'
-                ? 'சாதாரணம்'
-                : 'Normal'}
+              {heatHigh ? (lang === 'ta' ? 'வெயில்' : 'Hot') : lang === 'ta' ? 'நலம்' : 'OK'}
             </div>
           </div>
 
-          <div className="bg-white/12 border border-white/15 rounded-2xl py-2 px-1">
-            <div className="text-[10px] text-emerald-100 font-semibold truncate">
-              {lang === 'ta' ? 'சேமிப்பு' : 'Saved'}
+          <button
+            type="button"
+            onClick={onOpenCalendar}
+            className="bg-white/12 hover:bg-white/20 border border-white/15 rounded-2xl py-2 px-1 transition"
+          >
+            <div className="text-[10px] text-emerald-100 font-semibold flex items-center justify-center gap-0.5">
+              <CalendarDays className="w-3 h-3 text-amber-300" />
+              {lang === 'ta' ? 'காலண்டர்' : 'Sales'}
             </div>
             <div className="text-sm font-black text-amber-300 mt-0.5">
-              ₹{totalSaved.toLocaleString('en-IN')}
+              ₹{(todayEarned || totalEarned).toLocaleString('en-IN')}
             </div>
             <div className="text-[9px] font-bold text-emerald-200">
-              {history.length} {lang === 'ta' ? 'திட்டம்' : 'saved'}
+              {todayEarned > 0
+                ? lang === 'ta'
+                  ? 'இன்று'
+                  : 'Today'
+                : lang === 'ta'
+                ? 'மொத்தம்'
+                : 'Total'}
             </div>
-          </div>
+          </button>
         </div>
       </div>
 
-      {/* One Clear Primary Call-to-Action */}
-      <button
-        onClick={() => onNavigate('plan')}
-        className="w-full text-left bg-emerald-50 border-2 border-emerald-500/70 hover:border-emerald-600 rounded-2xl p-3.5 shadow-sm transition active:scale-[0.99] flex items-center justify-between gap-3"
-      >
-        <div className="flex items-center gap-2.5 min-w-0">
-          <ProfitShieldScene className="w-11 h-11 shrink-0" />
-          <div className="min-w-0">
-            <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wide text-emerald-700">
-              <Sparkles className="w-3 h-3" />
-              {lang === 'ta' ? 'இன்றைய சிறந்த முடிவு' : 'Best Action Today'}
-            </span>
-            <p className="text-[13.5px] font-extrabold text-emerald-950 leading-snug mt-0.5 line-clamp-2">
-              {forecast.headlineAdvice[lang]}
-            </p>
+      {/* ===== INCOMING BUYER ORDERS (Ordered -> Confirm -> Order Placed) ===== */}
+      {(pendingOrders.length > 0 || recentConfirmed.length > 0) && (
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between px-1">
+            <div className="flex items-center gap-1.5">
+              <Bell className="w-4 h-4 text-amber-600" />
+              <span className="text-xs font-black text-slate-900">
+                {pendingOrders.length > 0
+                  ? lang === 'ta'
+                    ? `புதிய ஆர்டர் (${pendingOrders.length})`
+                    : `Orders to Confirm (${pendingOrders.length})`
+                  : lang === 'ta'
+                  ? 'உறுதிப்படுத்திய ஆர்டர்கள்'
+                  : 'Confirmed Orders'}
+              </span>
+            </div>
           </div>
-        </div>
-        <ArrowRight className="w-5 h-5 text-emerald-700 shrink-0" />
-      </button>
 
-      {/* Clean 2x2 Big Action Grid — Zero Clutter */}
-      <div className="grid grid-cols-2 gap-2.5">
+          {pendingOrders.map((ord) => (
+            <OrderConfirmCard
+              key={ord.id}
+              order={ord}
+              lang={lang}
+              onConfirm={onConfirmOrder}
+              onReject={onRejectOrder}
+            />
+          ))}
+
+          {pendingOrders.length === 0 &&
+            recentConfirmed.map((ord) => (
+              <OrderConfirmCard
+                key={ord.id}
+                order={ord}
+                lang={lang}
+                onConfirm={onConfirmOrder}
+              />
+            ))}
+        </div>
+      )}
+
+      {/* ===== MY HARVEST STOCK (Add Crop + Qty + Price + AI Voice Wizard + Sell/Store Opinion) ===== */}
+      <HarvestStockPanel
+        items={stock}
+        district={district}
+        tempC={weather.tempC}
+        humidityPct={weather.humidityPct}
+        lang={lang}
+        onAddStock={onAddStock}
+        onMoveToStore={onMoveToStore}
+        onListForSale={onListForSale}
+        onDeleteStock={onDeleteStock}
+      />
+
+      {/* ===== CLEAN 4-ICON SHORTCUT STRIP (Glass) ===== */}
+      <div className="grid grid-cols-4 gap-2">
         <button
           onClick={() => onNavigate('market')}
-          className="bg-white rounded-2xl border border-slate-200 hover:border-emerald-500 p-3 flex flex-col items-center text-center gap-1.5 shadow-sm active:scale-[0.98] transition"
+          className="glass-card rounded-2xl py-2.5 px-1 flex flex-col items-center gap-1 active:scale-95 transition"
         >
-          <HarvestScene className="w-12 h-12" />
-          <div className="text-[13px] font-extrabold text-slate-900 leading-tight">
-            {lang === 'ta' ? `சந்தை (${CROP_LIST.length})` : `Market (${CROP_LIST.length})`}
-          </div>
-          <div className="text-[10.5px] text-slate-500 font-semibold">
-            {lang === 'ta' ? 'காய்கறி, பழம், பூ' : 'Veg, Fruits, Flowers'}
-          </div>
+          <Store className="w-5 h-5 text-emerald-700" />
+          <span className="text-[10px] font-extrabold text-slate-900">
+            {lang === 'ta' ? `சந்தை` : `Market`}
+          </span>
+          <span className="text-[9px] font-bold text-slate-500">{CROP_LIST.length}</span>
+        </button>
+
+        <button
+          onClick={() => onNavigate('plan')}
+          className="glass-card rounded-2xl py-2.5 px-1 flex flex-col items-center gap-1 active:scale-95 transition"
+        >
+          <TrendingUp className="w-5 h-5 text-teal-700" />
+          <span className="text-[10px] font-extrabold text-slate-900">
+            {lang === 'ta' ? 'அபாயம்' : 'Risk'}
+          </span>
+          <span className="text-[9px] font-bold text-slate-500">P10–P90</span>
         </button>
 
         <button
           onClick={() => onNavigate('map')}
-          className="bg-white rounded-2xl border border-slate-200 hover:border-amber-500 p-3 flex flex-col items-center text-center gap-1.5 shadow-sm active:scale-[0.98] transition"
+          className="glass-card rounded-2xl py-2.5 px-1 flex flex-col items-center gap-1 active:scale-95 transition"
         >
-          <MandiMarketScene className="w-12 h-12" />
-          <div className="text-[13px] font-extrabold text-slate-900 leading-tight">
-            {t.openMap}
-          </div>
-          <div className="text-[10.5px] text-slate-500 font-semibold">
-            {t.openMapSub}
-          </div>
+          <MapIcon className="w-5 h-5 text-amber-700" />
+          <span className="text-[10px] font-extrabold text-slate-900">
+            {lang === 'ta' ? 'மண்டி' : 'Mandis'}
+          </span>
+          <span className="text-[9px] font-bold text-slate-500">21 TN</span>
         </button>
 
         <button
-          onClick={() => onNavigate('match')}
-          className="bg-white rounded-2xl border border-slate-200 hover:border-teal-500 p-3 flex flex-col items-center text-center gap-1.5 shadow-sm active:scale-[0.98] transition"
+          onClick={onOpenCalendar}
+          className="glass-card rounded-2xl py-2.5 px-1 flex flex-col items-center gap-1 active:scale-95 transition"
         >
-          <BuyerHandshakeScene className="w-12 h-12" />
-          <div className="text-[13px] font-extrabold text-slate-900 leading-tight">
-            {t.findBuyers}
-          </div>
-          <div className="text-[10.5px] text-slate-500 font-semibold">
-            {t.findBuyersSub}
-          </div>
-        </button>
-
-        <button
-          onClick={onOpenVoice}
-          className="bg-gradient-to-br from-[#123526] to-[#1E6B47] rounded-2xl p-3 flex flex-col items-center text-center justify-center gap-1.5 shadow-sm text-white active:scale-[0.98] transition"
-        >
-          <div className="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center">
-            <Mic className="w-6 h-6 text-amber-300" />
-          </div>
-          <div className="text-[13px] font-extrabold leading-tight">
-            {t.voiceFab}
-          </div>
-          <div className="text-[10.5px] text-emerald-100 font-semibold">
-            {lang === 'ta' ? 'தமிழ் / English' : 'Tamil / English'}
-          </div>
+          <CalendarDays className="w-5 h-5 text-indigo-700" />
+          <span className="text-[10px] font-extrabold text-slate-900">
+            {lang === 'ta' ? 'காலண்டர்' : 'Calendar'}
+          </span>
+          <span className="text-[9px] font-bold text-slate-500">D/M/Y</span>
         </button>
       </div>
-
-      {/* Compact 7-Day Weather Alert */}
-      {weather7d && (
-        <WeatherForecastCard
-          bundle={weather7d}
-          districtName={lang === 'ta' ? district.nameTa : district.name}
-          lang={lang}
-          showChart={false}
-        />
-      )}
     </div>
   );
 };

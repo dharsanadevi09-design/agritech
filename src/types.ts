@@ -235,3 +235,56 @@ export interface SaleHistoryItem {
   savedAmount: number;
   actualPriceKg?: number;
 }
+
+export type StockStatus = 'harvested' | 'stored' | 'listed' | 'sold';
+
+export interface HarvestStockItem {
+  id: string;
+  cropId: CropId;
+  qtyKg: number;
+  crates: number;
+  farmerPriceKg: number;
+  status: StockStatus;
+  addedAt: string; // YYYY-MM-DD
+  storedAt?: string;
+}
+
+export interface BuyerOrder {
+  id: string;
+  stockId?: string;
+  cropId: CropId;
+  buyerName: string;
+  buyerPhone: string;
+  buyerVerified: boolean;
+  qtyKg: number;
+  crates: number;
+  buyerRateKg: number;
+  marketRateKg: number;
+  gstPct: number; // 0% fresh agri exempt, 5% optional packed/processed
+  gstAmount: number;
+  transportCost: number;
+  spoilageLossAmount: number;
+  grossAmount: number;
+  marketEquivalent: number;
+  extraGainVsMarket: number;
+  netProfit: number;
+  status: 'ordered' | 'confirmed' | 'rejected';
+  createdAt: string; // YYYY-MM-DD
+  confirmedAt?: string; // YYYY-MM-DD
+}
+
+export interface SalesLedgerEntry {
+  id: string;
+  date: string; // YYYY-MM-DD
+  cropId: CropId;
+  buyerName: string;
+  qtyKg: number;
+  crates: number;
+  buyerRateKg: number;
+  marketRateKg: number;
+  gstAmount: number;
+  transportCost: number;
+  netProfit: number;
+  extraGain: number;
+  status: 'order_placed';
+}

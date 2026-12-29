@@ -8,7 +8,8 @@ import {
   Check,
 } from 'lucide-react';
 import { ProfitShieldScene } from './AgriIllustrations';
-import { FarmerProfile, Language, SaleHistoryItem } from '../types';
+import { SalesCalendarPanel } from './SalesCalendarPanel';
+import { FarmerProfile, Language, SaleHistoryItem, SalesLedgerEntry } from '../types';
 import { CROPS, DISTRICTS } from '../data/agriData';
 import { calculateTotalSavedRecursive } from '../engine/aiEngine';
 import { UI_TEXT } from '../i18n';
@@ -18,6 +19,7 @@ import { startVoiceCapture } from '../services/speech';
 interface ProfileTabProps {
   farmer: FarmerProfile;
   history: SaleHistoryItem[];
+  ledger: SalesLedgerEntry[];
   lang: Language;
   onChangeDistrict: (districtId: string) => void;
   onFeedbackSubmit: (id: string, actualPriceKg: number) => void;
@@ -27,6 +29,7 @@ interface ProfileTabProps {
 export const ProfileTab: React.FC<ProfileTabProps> = ({
   farmer,
   history,
+  ledger,
   lang,
   onChangeDistrict,
   onFeedbackSubmit,
@@ -143,8 +146,11 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({
         </div>
       </div>
 
+      {/* Daily / Monthly / Yearly Sales Calendar */}
+      <SalesCalendarPanel ledger={ledger} lang={lang} />
+
       {/* Saved Harvest Plans & Feedback Loop */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col gap-3">
+      <div className="glass-card rounded-2xl p-4 flex flex-col gap-3">
         <div className="flex items-center gap-2">
           <History className="w-4 h-4 text-emerald-700" />
           <h3 className="text-sm font-extrabold text-slate-900">

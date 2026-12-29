@@ -122,7 +122,7 @@ function normalizeWordNumbers(text: string): string {
   return out;
 }
 
-function detectCrop(text: string): CropId | undefined {
+export function detectCrop(text: string): CropId | undefined {
   const lower = text.toLowerCase();
   // Sort aliases longest-first so "green chilli" / "ladies finger" match before generic substrings
   for (const crop of CROP_LIST) {

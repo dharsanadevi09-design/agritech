@@ -120,8 +120,8 @@ export const AnimatedBackground: React.FC<AnimatedBackgroundProps> = ({
       <svg
         viewBox="0 0 1440 280"
         preserveAspectRatio="xMidYMax slice"
-        className={`absolute bottom-0 left-0 w-full h-64 ${
-          isHero ? 'opacity-45' : 'opacity-80'
+        className={`absolute bottom-0 left-0 w-full h-72 ${
+          isHero ? 'opacity-75' : 'opacity-95'
         }`}
       >
         {/* Distant Green Rolling Hills */}

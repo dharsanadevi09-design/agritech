@@ -24,6 +24,13 @@ interface BuyersTabProps {
   crates: number;
   lang: Language;
   baselinePriceKg: number;
+  onPlaceBuyerOrder: (params: {
+    buyerName: string;
+    buyerPhone: string;
+    buyerVerified: boolean;
+    buyerRateKg: number;
+    distanceKm: number;
+  }) => void;
 }
 
 export const BuyersTab: React.FC<BuyersTabProps> = ({
@@ -32,6 +39,7 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
   crates,
   lang,
   baselinePriceKg,
+  onPlaceBuyerOrder,
 }) => {
   const crop = CROPS[cropId];
   const [reportedIds, setReportedIds] = useState<string[]>([]);
@@ -333,21 +341,38 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
                   : 'Blocked — Report Suspicious Buyer'}
               </button>
             ) : (
-              <div className="grid grid-cols-2 gap-2 mt-3">
-                <a
-                  href={`tel:${match.node.phone.replace(/\s/g, '')}`}
-                  className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition"
-                >
-                  <Phone className="w-3.5 h-3.5" />
-                  {lang === 'ta' ? 'அழைக்கவும்' : 'Call Buyer'}
-                </a>
+              <div className="flex flex-col gap-2 mt-3">
                 <button
-                  onClick={() => shareOffer(match.node.name, match.netPayout, match.node.pricePerKg)}
-                  className="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#25D366] hover:brightness-105 text-slate-950 text-xs font-extrabold transition"
+                  onClick={() =>
+                    onPlaceBuyerOrder({
+                      buyerName: match.node.name,
+                      buyerPhone: match.node.phone,
+                      buyerVerified: match.node.verified,
+                      buyerRateKg: match.node.pricePerKg ?? baselinePriceKg,
+                      distanceKm: match.node.distanceKm,
+                    })
+                  }
+                  className="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-gradient-to-r from-[#123526] to-[#059669] text-white text-xs font-black shadow transition active:scale-[0.98]"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  {lang === 'ta' ? 'வாட்ஸ்அப் சலுகை' : 'WhatsApp Offer'}
+                  <CheckCircle2 className="w-4 h-4" />
+                  {lang === 'ta' ? 'ஆர்டர் உருவாக்கி லாபம் பார்' : 'Order & View Profit Breakdown'}
                 </button>
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href={`tel:${match.node.phone.replace(/\s/g, '')}`}
+                    className="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition"
+                  >
+                    <Phone className="w-3.5 h-3.5" />
+                    {lang === 'ta' ? 'அழை' : 'Call'}
+                  </a>
+                  <button
+                    onClick={() => shareOffer(match.node.name, match.netPayout, match.node.pricePerKg)}
+                    className="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-[#25D366] hover:brightness-105 text-slate-950 text-xs font-extrabold transition"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    {lang === 'ta' ? 'வாட்ஸ்அப்' : 'WhatsApp'}
+                  </button>
+                </div>
               </div>
             )}
           </div>
