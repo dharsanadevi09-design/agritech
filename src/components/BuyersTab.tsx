@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Phone,
-  BadgeCheck,
   Star,
   Truck,
   ShieldCheck,
@@ -59,17 +58,27 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
 
   return (
     <div className="flex flex-col gap-3 pb-4">
+      {/* Demo Sample Data Banner (Honest Labeling) */}
+      <div className="bg-amber-50/90 border border-amber-300 rounded-2xl px-3 py-2 flex items-center gap-2 text-xs font-extrabold text-amber-950">
+        <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0" />
+        <span>
+          {lang === 'ta'
+            ? 'Demo மாதிரி வாங்குபவர்கள் — உண்மையான சரிபார்க்கப்பட்ட பட்டியல் அல்ல.'
+            : 'Demo sample buyers — not real verified businesses.'}
+        </span>
+      </div>
+
       {/* AI Security Header */}
       <div className="bg-gradient-to-r from-[#123526] to-[#0F766E] text-white rounded-3xl p-4 shadow-md flex flex-col gap-2">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-1.5 text-emerald-200 text-[10.5px] font-extrabold uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4" />
-            {lang === 'ta' ? 'AI வாங்குபவர் பாதுகாப்பு' : 'AI Buyer Security Shield'}
+            {lang === 'ta' ? 'AI வாங்குபவர் பாதுகாப்பு (Demo)' : 'Buyer Check (Demo)'}
           </div>
           <span className="text-[10px] font-bold bg-white/15 px-2.5 py-0.5 rounded-full">
             {lang === 'ta'
-              ? `${verifiedCount} பாதுகாப்பு • ${flaggedCount} எச்சரிக்கை`
-              : `${verifiedCount} Safe • ${flaggedCount} Flagged`}
+              ? `${verifiedCount} மாதிரி • ${flaggedCount} எச்சரிக்கை`
+              : `${verifiedCount} Demo • ${flaggedCount} Flagged`}
           </span>
         </div>
         <h2 className="text-base font-extrabold leading-tight">
@@ -207,7 +216,7 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
                   <div className="flex items-center gap-1.5 flex-wrap">
                     {!isScam && idx === 0 && (
                       <span className="text-[9.5px] font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-full">
-                        {lang === 'ta' ? '#1 சிறந்த பாதுகாப்பு' : '#1 BEST SAFE MATCH'}
+                        {lang === 'ta' ? '#1 Demo தேர்வு' : '#1 DEMO PICK'}
                       </span>
                     )}
                     <span
@@ -235,9 +244,9 @@ export const BuyersTab: React.FC<BuyersTabProps> = ({
                   </div>
                   <h3 className="text-[14.5px] font-extrabold text-slate-900 mt-1.5 flex items-center gap-1 leading-tight">
                     <span className="truncate">{match.node.name}</span>
-                    {match.node.verified && (
-                      <BadgeCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                    )}
+                    <span className="text-[9px] font-black bg-amber-100 text-amber-900 border border-amber-300 px-1.5 py-0.5 rounded-full shrink-0">
+                      DEMO
+                    </span>
                   </h3>
                   <div className="flex items-center gap-2 text-[11px] font-semibold text-slate-500 mt-0.5">
                     <span

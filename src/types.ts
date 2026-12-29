@@ -157,6 +157,9 @@ export interface ScenarioResult {
   transportCost: number;
   deltaVsToday: number;
   deltaPct: number;
+  downsideRiskAmount: number; // p10Net - todayExpectedNet (negative when falling price causes loss vs selling today)
+  available: boolean; // false when cold storage is unavailable or city price has no real data
+  priceUsedLabel: string;
   risk: RiskLevel;
   recommended: boolean;
   avoid: boolean;
@@ -208,12 +211,18 @@ export interface BuyerMatch {
   trust: BuyerTrustReport;
 }
 
+export type ConfidenceLevel = 'low' | 'medium' | 'high';
+export type DemandTrend = 'rising' | 'steady' | 'falling' | 'unknown';
+
 export interface ForecastOutput {
   totalKg: number;
   spoilageCurve: SpoilagePoint[];
   priceFan: PriceForecastPoint[];
   bottlenecks: BottleneckStage[];
   topBottleneck: BottleneckStage;
+  weakestPoint: 'storage' | 'transport';
+  priceRiskLevel: RiskLevel;
+  priceRiskPct: number; // abs(p10 change %)
   scenarios: ScenarioResult[];
   winner: ScenarioResult;
   todayScenario: ScenarioResult;
@@ -222,6 +231,17 @@ export interface ForecastOutput {
   headlineAdvice: { en: string; ta: string };
   voiceScript: { en: string; ta: string };
   whatsappText: string;
+  // Honesty / Provenance metadata
+  confidence: ConfidenceLevel;
+  dataDate: string;
+  priceSourceLabel: string;
+  mlUsed: boolean;
+  mlNote: string;
+  demandTrend: DemandTrend;
+  arrivalsAvailable: boolean;
+  cityPriceSource: string;
+  todayRateKg: number;
+  sampleCount: number;
 }
 
 export interface SaleHistoryItem {

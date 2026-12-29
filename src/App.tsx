@@ -9,6 +9,8 @@ import {
   Mic,
   Globe,
   Download,
+  Menu,
+  ArrowLeft,
 } from 'lucide-react';
 import {
   AppTab,
@@ -27,6 +29,8 @@ import {
 import { buildOrderFromOffer, createDemoIncomingOrders, createInitialLedgerEntries, todayIso } from './engine/orderCalc';
 import { SalesCalendarPanel } from './components/SalesCalendarPanel';
 import { TopVoiceWizard } from './components/TopVoiceWizard';
+import { ForecastFlow } from './components/ForecastFlow';
+import { MoreMenu, MoreSection } from './components/MoreMenu';
 import { getDistrictById, findNearestDistrict, CROPS } from './data/agriData';
 import { backendApi, LiveMandiPrice } from './api/backendApi';
 import { UI_TEXT } from './i18n';
@@ -51,7 +55,13 @@ interface BeforeInstallPromptEvent extends Event {
 export default function App() {
   const [lang, setLang] = useState<Language>('en');
   const [viewMode, setViewMode] = useState<ViewMode>('farmer');
-  const [tab, setTab] = useState<AppTab>('home');
+  const [tab, setTab] = useState<AppTab>('plan');
+  const [showMoreMenu, setShowMoreMenu] = useState(false);
+  const [isOffline, setIsOffline] = useState(
+    typeof navigator !== 'undefined' ? !navigator.onLine : false
+  );
+  const [mandiLoading, setMandiLoading] = useState(false);
+  const [mandiError, setMandiError] = useState('');
   const [farmer, setFarmer] = useState<FarmerProfile | null>(() =>
     backendApi.getFarmerProfile()
   );
@@ -163,14 +173,22 @@ export default function App() {
     hasColdStoreAccess: true,
   });
 
-  // Listen for PWA install prompt
+  // Listen for PWA install prompt & online/offline status
   useEffect(() => {
     const handler = (e: Event) => {
       e.preventDefault();
       setInstallPrompt(e as BeforeInstallPromptEvent);
     };
+    const onOnline = () => setIsOffline(false);
+    const onOffline = () => setIsOffline(true);
     window.addEventListener('beforeinstallprompt', handler);
-    return () => window.removeEventListener('beforeinstallprompt', handler);
+    window.addEventListener('online', onOnline);
+    window.addEventListener('offline', onOffline);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handler);
+      window.removeEventListener('online', onOnline);
+      window.removeEventListener('offline', onOffline);
+    };
   }, []);
 
   // Fetch real live weather + 7-day rain/heat forecast whenever district changes
@@ -198,11 +216,25 @@ export default function App() {
   // Reset live price immediately when crop or district changes so stale prices can NEVER leak across crops!
   useEffect(() => {
     let active = true;
+    setMandiLoading(true);
+    setMandiError('');
     setLiveMandi({ source: 'estimated', cropId: input.cropId, district: district.name, modalPriceKg: null });
-    backendApi.fetchLiveMandiPrice(district, input.cropId).then((res) => {
-      if (!active) return;
-      setLiveMandi({ ...res, cropId: input.cropId, district: district.name });
-    });
+    backendApi
+      .fetchLiveMandiPrice(district, input.cropId)
+      .then((res) => {
+        if (!active) return;
+        setLiveMandi({ ...res, cropId: input.cropId, district: district.name });
+        if (res.source !== 'live_agmarknet') {
+          setMandiError('');
+        }
+      })
+      .catch(() => {
+        if (!active) return;
+        setMandiError('Could not load live mandi rate — using saved data.');
+      })
+      .finally(() => {
+        if (active) setMandiLoading(false);
+      });
     return () => {
       active = false;
     };
@@ -597,13 +629,33 @@ export default function App() {
   }
 
   const t = UI_TEXT[lang];
-  const navItems: { id: AppTab; label: string; icon: React.ReactNode }[] = [
-    { id: 'home', label: t.tabHome, icon: <Home className="w-5 h-5" /> },
+  const pendingOrdersCount = orders.filter((o) => o.status === 'ordered').length;
+  const openMoreSection = (section: MoreSection) => {
+    setShowMoreMenu(false);
+    if (section === 'calendar') {
+      setCalendarOpen(true);
+    } else if (section === 'orders') {
+      setTab('home');
+    } else if (section === 'buyers') {
+      setTab('match');
+    } else if (section === 'map') {
+      setTab('map');
+    } else if (section === 'ml') {
+      setViewMode('expert');
+      setTab('plan');
+    } else if (section === 'profile') {
+      setTab('profile');
+    }
+  };
+  const navItems: { id: 'check' | 'market' | 'more'; label: string; icon: React.ReactNode }[] = [
+    { id: 'check', label: lang === 'ta' ? 'கணக்கிடு' : 'Check', icon: <Calculator className="w-5 h-5" /> },
     { id: 'market', label: lang === 'ta' ? 'சந்தை' : 'Market', icon: <Store className="w-5 h-5" /> },
-    { id: 'plan', label: lang === 'ta' ? 'சார்ட்' : 'Charts', icon: <Calculator className="w-5 h-5" /> },
-    { id: 'map', label: t.tabMap, icon: <MapPin className="w-5 h-5" /> },
-    { id: 'match', label: t.tabMatch, icon: <Users className="w-5 h-5" /> },
+    { id: 'more', label: lang === 'ta' ? 'மேலும்' : 'More', icon: <Menu className="w-5 h-5" /> },
   ];
+  // Silence unused icon lint if Home/MapPin/Users are referenced elsewhere
+  void Home;
+  void MapPin;
+  void Users;
 
   return (
     <div className="h-[100dvh] overflow-hidden bg-gradient-to-b from-[#DCEEE2] via-[#ECF6EE] to-[#F3F7EE] flex justify-center relative">
@@ -741,16 +793,53 @@ export default function App() {
         />
 
         {/* ONLY Middle Content Scrolls */}
-        <main key={tab} className="flex-1 min-h-0 px-3.5 pt-3.5 pb-6 overflow-y-auto overscroll-contain screen-enter">
-          {/* Persistent Smart Context-Aware AI 1st Question Bar on EVERY page & click */}
-          <AiGuideBar
-            prompt={aiPrompt}
-            lang={lang}
-            autoSpeak={autoVoiceGuide}
-            onToggleAutoSpeak={() => setAutoVoiceGuide((v) => !v)}
-            onUserReply={handleQuickPromptReply}
-            onOpenFullVoice={() => setVoiceOpen(true)}
-          />
+        <main key={showMoreMenu ? 'more' : `${tab}-${viewMode}`} className="flex-1 min-h-0 px-3.5 pt-3.5 pb-6 overflow-y-auto overscroll-contain screen-enter">
+          {showMoreMenu ? (
+            <MoreMenu
+              lang={lang}
+              pendingOrdersCount={pendingOrdersCount}
+              onSelect={openMoreSection}
+            />
+          ) : (
+            <>
+              {/* Quick back-to-More bar when inside a More sub-page */}
+              {['home', 'map', 'match', 'profile'].includes(tab) && (
+                <button
+                  type="button"
+                  onClick={() => setShowMoreMenu(true)}
+                  className="mb-2 inline-flex items-center gap-1.5 glass-card rounded-full px-3 py-1 text-xs font-extrabold text-slate-900"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>{lang === 'ta' ? 'மேலும்' : 'More'}</span>
+                </button>
+              )}
+
+              {/* Default 3-Step PS-04 Flow (Farmer mode on Check tab) */}
+              {tab === 'plan' && viewMode === 'farmer' && (
+                <ForecastFlow
+                  input={input}
+                  district={district}
+                  forecast={forecast}
+                  lang={lang}
+                  isOffline={isOffline}
+                  mandiLoading={mandiLoading}
+                  mandiError={mandiError}
+                  onChangeInput={(patch) => setInput((prev) => ({ ...prev, ...patch }))}
+                  onChangeDistrict={handleChangeDistrict}
+                />
+              )}
+
+              {/* Optional AI Guide Bar shown inside Expert & sub-pages (keeps 3-step Check ultra-clean!) */}
+              {!(tab === 'plan' && viewMode === 'farmer') && (
+                <AiGuideBar
+                  prompt={aiPrompt}
+                  lang={lang}
+                  autoSpeak={autoVoiceGuide}
+                  onToggleAutoSpeak={() => setAutoVoiceGuide((v) => !v)}
+                  onUserReply={handleQuickPromptReply}
+                  onOpenFullVoice={() => setVoiceOpen(true)}
+                />
+              )}
 
           {tab === 'home' && (
             <HomeTab
@@ -883,7 +972,7 @@ export default function App() {
               onOpenDistrictSwitcher={() => setTab('profile')}
             />
           )}
-          {tab === 'plan' && (
+          {tab === 'plan' && viewMode === 'expert' && (
             <PlanTab
               input={input}
               onChangeInput={(patch) => {
@@ -999,6 +1088,8 @@ export default function App() {
               onResetFarmer={handleResetFarmer}
             />
           )}
+            </>
+          )}
         </main>
 
         {/* Toast Notification */}
@@ -1008,25 +1099,44 @@ export default function App() {
           </div>
         )}
 
-        {/* CONSTANT Frosted Glass Footer Navigation Bar */}
-        <footer className="shrink-0 z-30 glass-footer px-2 pt-2 safe-pb shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
-          <nav className="flex justify-around">
+        {/* CONSTANT Frosted Glass 3-Tab Bottom Navigation */}
+        <footer className="shrink-0 z-30 glass-footer px-3 pt-2 safe-pb shadow-[0_-4px_20px_rgba(15,23,42,0.06)]">
+          <nav className="grid grid-cols-3 gap-2">
           {navItems.map((item) => {
-            const active = tab === item.id;
+            const active =
+              item.id === 'more'
+                ? showMoreMenu || ['home', 'map', 'match', 'profile'].includes(tab)
+                : item.id === 'check'
+                ? !showMoreMenu && tab === 'plan'
+                : !showMoreMenu && tab === 'market';
             return (
               <button
                 key={item.id}
-                onClick={() => goToTab(item.id)}
-                className={`flex flex-col items-center gap-0.5 px-3 py-1 rounded-2xl transition ${
+                onClick={() => {
+                  if (item.id === 'more') {
+                    setShowMoreMenu(true);
+                  } else if (item.id === 'check') {
+                    setShowMoreMenu(false);
+                    setViewMode('farmer');
+                    setTab('plan');
+                  } else {
+                    setShowMoreMenu(false);
+                    goToTab('market');
+                  }
+                }}
+                className={`relative flex flex-col items-center gap-0.5 py-1.5 rounded-2xl transition ${
                   active
-                    ? 'text-[#123526] bg-emerald-50'
-                    : 'text-slate-400 hover:text-slate-600'
+                    ? 'text-[#123526] bg-emerald-100/90'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <span className={active ? 'scale-105 transition' : ''}>
-                  {item.icon}
-                </span>
-                <span className="text-[10.5px] font-extrabold">{item.label}</span>
+                <span>{item.icon}</span>
+                <span className="text-[11px] font-black">{item.label}</span>
+                {item.id === 'more' && pendingOrdersCount > 0 && (
+                  <span className="absolute top-1 right-6 bg-amber-500 text-white text-[9px] font-black px-1.5 rounded-full">
+                    {pendingOrdersCount}
+                  </span>
+                )}
               </button>
             );
           })}

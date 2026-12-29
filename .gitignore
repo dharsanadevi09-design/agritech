@@ -25,3 +25,6 @@ Thumbs.db
 backend/.venv/
 __pycache__/
 *.py[cod]
+
+# Office temp lock files
+~$*
