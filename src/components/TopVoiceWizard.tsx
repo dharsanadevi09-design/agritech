@@ -38,7 +38,7 @@ export function getStepsForTab(tab: AppTab): FlowStep[] {
         { id: 'crop', q: { en: 'Which crop do you have?', ta: 'உங்களிடம் எந்த பயிர் உள்ளது?' } },
         { id: 'qty', q: { en: 'How many kilograms?', ta: 'எத்தனை கிலோ?' } },
         { id: 'price', q: { en: 'Your price per kg?', ta: 'ஒரு கிலோ விலை என்ன?' } },
-        { id: 'status', q: { en: 'Harvested or Stored?', ta: 'அறுவடையா அல்லது சேமிப்பா?' } },
+        { id: 'status', q: { en: 'Store or Sell?', ta: 'சேமிப்பு அல்லது விற்கவா?' } },
       ];
     case 'market':
     case 'plan':
@@ -147,7 +147,7 @@ export const TopVoiceWizard: React.FC<TopVoiceWizardProps> = ({
       nextPrice = numMatch ? Math.max(1, Number(numMatch[0])) : priceMemo;
       setDraftPrice(nextPrice);
     } else if (st.id === 'status') {
-      const isStore = /store|cold|kulir|சேமி/i.test(clean);
+      const isSell = /sell|sale|list|virk|vikk|விற்/i.test(clean);
       const c = CROPS[nextCrop];
       onAddStock({
         id: `stk-${Date.now()}`,
@@ -155,12 +155,21 @@ export const TopVoiceWizard: React.FC<TopVoiceWizardProps> = ({
         qtyKg: nextQty,
         crates: Math.max(1, Math.round(nextQty / c.crateKg)),
         farmerPriceKg: nextPrice,
-        status: isStore ? 'stored' : 'harvested',
+        status: isSell ? 'listed' : 'stored',
         addedAt: todayIso(),
-        storedAt: isStore ? todayIso() : undefined,
+        storedAt: isSell ? undefined : todayIso(),
       });
       setDone(true);
-      speakText(lang === 'ta' ? 'சேர்க்கப்பட்டது!' : 'Saved!', lang);
+      speakText(
+        isSell
+          ? lang === 'ta'
+            ? 'விற்பனைக்கு சேர்க்கப்பட்டது!'
+            : 'Listed for sale!'
+          : lang === 'ta'
+          ? 'சேமிப்பில் சேர்க்கப்பட்டது!'
+          : 'Saved to storage!',
+        lang
+      );
       timerRef.current = setTimeout(onClose, 1000);
       return;
     } else if (st.id === 'crates') {

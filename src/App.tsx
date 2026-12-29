@@ -298,6 +298,47 @@ export default function App() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [farmer?.id]);
 
+  const handleAddStockItem = (item: HarvestStockItem) => {
+    setStock((prev) => [item, ...prev]);
+    if (item.status === 'listed') {
+      const mktRate =
+        activeLivePriceKg && item.cropId === input.cropId
+          ? activeLivePriceKg
+          : Math.max(5, Math.round(CROPS[item.cropId].basePriceKg * district.priceMultiplier));
+      const buyerRate = Math.max(item.farmerPriceKg, Math.round(mktRate * 1.15));
+      const newOrder = buildOrderFromOffer({
+        stockId: item.id,
+        cropId: item.cropId,
+        buyerName: `${district.name} GreenRoots FPO`,
+        buyerPhone: '+91 94872 33011',
+        buyerVerified: true,
+        qtyKg: item.qtyKg,
+        buyerRateKg: buyerRate,
+        marketRateKg: mktRate,
+        distanceKm: 18,
+        gstPct: 0,
+        status: 'ordered',
+      });
+      setOrders((prev) => [newOrder, ...prev]);
+      void syncStockUpsert(item).then((sr) => {
+        applyDbResult(sr);
+        if (sr.ok) void syncOrderUpsert(newOrder).then(applyDbResult);
+      });
+      showToast(
+        lang === 'ta'
+          ? `${CROPS[item.cropId].name.ta} விற்பனைக்கு — ஆர்டர் வந்தது!`
+          : `${CROPS[item.cropId].name.en} listed — new order received!`
+      );
+    } else {
+      void syncStockUpsert(item).then(applyDbResult);
+      showToast(
+        lang === 'ta'
+          ? `${CROPS[item.cropId].name.ta} சேமிப்பில் சேர்க்கப்பட்டது!`
+          : `${CROPS[item.cropId].name.en} saved to storage!`
+      );
+    }
+  };
+
   const handleManualDbSync = async () => {
     if (!farmer) return;
     setDbState('syncing');
@@ -825,15 +866,7 @@ export default function App() {
             setWizardOpen(false);
             setVoiceOpen(true);
           }}
-          onAddStock={(item) => {
-            setStock((prev) => [item, ...prev]);
-            void syncStockUpsert(item).then(applyDbResult);
-            showToast(
-              lang === 'ta'
-                ? `${CROPS[item.cropId].name.ta} சேர்க்கப்பட்டது!`
-                : `Added ${CROPS[item.cropId].name.en}!`
-            );
-          }}
+          onAddStock={handleAddStockItem}
           onUpdateInput={(patch) => setInput((prev) => ({ ...prev, ...patch }))}
           onChangeDistrict={handleChangeDistrict}
           onConfirmTopBuyer={() => {
@@ -924,15 +957,7 @@ export default function App() {
               lang={lang}
               onNavigate={goToTab}
               onOpenCalendar={() => setCalendarOpen(true)}
-              onAddStock={(item) => {
-                setStock((prev) => [item, ...prev]);
-                void syncStockUpsert(item).then(applyDbResult);
-                showToast(
-                  lang === 'ta'
-                    ? `${CROPS[item.cropId].name.ta} சேர்க்கப்பட்டது!`
-                    : `Added ${CROPS[item.cropId].name.en}!`
-                );
-              }}
+              onAddStock={handleAddStockItem}
               onMoveToStore={(id) => {
                 const updatedStock = stock.map((s) =>
                   s.id === id ? { ...s, status: 'stored' as const, storedAt: todayIso() } : s

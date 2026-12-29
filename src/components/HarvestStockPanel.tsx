@@ -34,7 +34,7 @@ const WIZARD_Q: Record<WizardStep, { en: string; ta: string }> = {
   crop: { en: 'Which crop?', ta: 'எந்த பயிர்?' },
   qty: { en: 'How many kg?', ta: 'எத்தனை கிலோ?' },
   price: { en: 'Your price ₹/kg?', ta: 'உங்கள் விலை ₹/கிலோ?' },
-  status: { en: 'Harvested or Stored?', ta: 'அறுவடை / சேமிப்பு?' },
+  status: { en: 'Store or Sell?', ta: 'சேமிப்பு அல்லது விற்கவா?' },
 };
 
 export const HarvestStockPanel: React.FC<HarvestStockPanelProps> = ({
@@ -52,7 +52,7 @@ export const HarvestStockPanel: React.FC<HarvestStockPanelProps> = ({
   const [cropId, setCropId] = useState<CropId>('tomato');
   const [qtyKg, setQtyKg] = useState('100');
   const [priceKg, setPriceKg] = useState('');
-  const [status, setStatus] = useState<'harvested' | 'stored'>('harvested');
+  const [status, setStatus] = useState<'stored' | 'listed'>('stored');
 
   const [wizardStep, setWizardStep] = useState<WizardStep | null>(null);
   const [speaking, setSpeaking] = useState(false);
@@ -79,7 +79,7 @@ export const HarvestStockPanel: React.FC<HarvestStockPanelProps> = ({
     cId: CropId,
     qVal: number,
     pVal: number,
-    st: 'harvested' | 'stored'
+    st: 'stored' | 'listed'
   ) => {
     const c = CROPS[cId];
     const safeQty = Math.max(1, Math.round(qVal));
@@ -154,11 +154,20 @@ export const HarvestStockPanel: React.FC<HarvestStockPanelProps> = ({
               if (mySession === sessionRef.current) runWizardStep('status', { ...draft, p }, false, ack);
             }, 220);
           } else if (step === 'status') {
-            const isStore = /store|cold|kulir|சேமி/i.test(heard);
-            const finalSt = isStore ? 'stored' : 'harvested';
+            const isSell = /sell|sale|list|virk|vikk|விற்/i.test(heard);
+            const finalSt: 'stored' | 'listed' = isSell ? 'listed' : 'stored';
             setStatus(finalSt);
             finishAdd(draft.c, draft.q, draft.p || marketRef, finalSt);
-            speakText(lang === 'ta' ? 'சேர்க்கப்பட்டது!' : 'Saved to stock!', lang);
+            speakText(
+              finalSt === 'listed'
+                ? lang === 'ta'
+                  ? 'விற்பனைக்கு சேர்க்கப்பட்டது!'
+                  : 'Listed for sale!'
+                : lang === 'ta'
+                ? 'சேமிப்பில் சேர்க்கப்பட்டது!'
+                : 'Saved to storage!',
+              lang
+            );
           }
         },
         (msg) => {
@@ -329,25 +338,25 @@ export const HarvestStockPanel: React.FC<HarvestStockPanelProps> = ({
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
-              onClick={() => setStatus('harvested')}
-              className={`py-1.5 rounded-xl text-[11px] font-extrabold border ${
-                status === 'harvested'
-                  ? 'bg-amber-500 text-white border-amber-500'
+              onClick={() => setStatus('stored')}
+              className={`py-2 rounded-xl text-[11px] font-extrabold border transition ${
+                status === 'stored'
+                  ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
                   : 'bg-white/80 text-slate-700 border-slate-200'
               }`}
             >
-              🌾 {lang === 'ta' ? 'அறுவடை' : 'Harvested'}
+              ❄️ {lang === 'ta' ? 'சேமிப்பு' : 'Store'}
             </button>
             <button
               type="button"
-              onClick={() => setStatus('stored')}
-              className={`py-1.5 rounded-xl text-[11px] font-extrabold border ${
-                status === 'stored'
-                  ? 'bg-sky-600 text-white border-sky-600'
+              onClick={() => setStatus('listed')}
+              className={`py-2 rounded-xl text-[11px] font-extrabold border transition ${
+                status === 'listed'
+                  ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
                   : 'bg-white/80 text-slate-700 border-slate-200'
               }`}
             >
-              ❄️ {lang === 'ta' ? 'சேமிப்பில்' : 'Stored'}
+              🏷️ {lang === 'ta' ? 'விற்க' : 'Sell'}
             </button>
           </div>
 
@@ -363,7 +372,13 @@ export const HarvestStockPanel: React.FC<HarvestStockPanelProps> = ({
             }
             className="w-full py-2.5 rounded-xl bg-[#123526] text-white text-xs font-black shadow"
           >
-            + {lang === 'ta' ? 'சேர்க்கவும்' : 'Add to Stock'}
+            {status === 'listed'
+              ? lang === 'ta'
+                ? '🏷️ விற்பனைக்கு சேர்க்கவும்'
+                : '🏷️ List for Sale'
+              : lang === 'ta'
+              ? '❄️ சேமிப்பில் சேர்க்கவும்'
+              : '❄️ Add to Storage'}
           </button>
         </div>
       )}
@@ -424,15 +439,11 @@ export const HarvestStockPanel: React.FC<HarvestStockPanelProps> = ({
                     <span className="bg-slate-100/90 px-2 py-0.5 rounded-full">
                       {item.status === 'listed'
                         ? lang === 'ta'
-                          ? '● விற்பனையில்'
-                          : '● Listed'
-                        : item.status === 'stored'
-                        ? lang === 'ta'
-                          ? '❄️ சேமிப்பு'
-                          : '❄️ Stored'
+                          ? '🏷️ விற்க'
+                          : '🏷️ For Sale'
                         : lang === 'ta'
-                        ? '🌾 அறுவடை'
-                        : '🌾 Harvested'}
+                        ? '❄️ சேமிப்பு'
+                        : '❄️ Stored'}
                     </span>
                     <span className="text-emerald-800">{op.windowLabel[lang]}</span>
                     <span className="text-red-700">~{op.lossPct}%</span>
